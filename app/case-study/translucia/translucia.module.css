@@ -1,0 +1,10 @@
+/*
+ * Translucia-only hero overrides.
+ * Positions the desktop mockup using Figma values (1920px baseline).
+ * !important is required to beat the inline styles applied by CaseStudyLayoutV1.
+ */
+.wrapper :global(section:first-of-type > div:last-child) {
+  bottom: 0 !important;
+  top: auto !important;
+  transform: none !important;
+}

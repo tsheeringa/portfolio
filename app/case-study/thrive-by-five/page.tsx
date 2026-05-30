@@ -106,6 +106,8 @@ export default function ThriveByFivePage() {
       reflection="I had strong ownership of specific work streams but limited visibility into the broader product strategy. In hindsight, I'd have pushed harder to understand the research findings upstream, not just to execute better, but to bring more consideration to the decisions I was already influencing."
       screenCards={screenCards}
       workSections={workSections}
+      nextProjectTitle="Translucia"
+      nextProjectHref="/case-study/translucia"
     />
   );
 }

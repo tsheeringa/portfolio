@@ -3,7 +3,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-const links = ["Home", "Projects", "About", "Contact"];
+const links = ["Home", "About", "Contact"];
+
+const linkHrefs: Record<string, string> = {
+  Home: "/",
+  About: "/about",
+  Contact: "/contact",
+};
 
 const pillClass =
   "border border-[#fccf9a] text-[#fccf9a] px-[16px] py-[8px] rounded-[8px] " +
@@ -75,7 +81,7 @@ export default function Nav() {
           {links.map((label) => (
             <a
               key={label}
-              href={label === "Home" ? "/" : `#${label.toLowerCase()}`}
+              href={linkHrefs[label]}
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
               className={desktopPillClass}
             >
@@ -107,7 +113,7 @@ export default function Nav() {
           {links.map((label) => (
             <a
               key={label}
-              href={label === "Home" ? "/" : `#${label.toLowerCase()}`}
+              href={linkHrefs[label]}
               onClick={() => setOpen(false)}
               className="text-[#fccf9a] text-3xl font-light tracking-[3px] uppercase font-serif hover:opacity-70 transition-opacity"
             >

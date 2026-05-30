@@ -67,6 +67,8 @@ export default function EcosystemPage() {
       //   />
       // }
       workSections={workSections}
+      nextProjectTitle="Homemade"
+      nextProjectHref="/case-study/homemade"
     />
   );
 }

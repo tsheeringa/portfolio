@@ -80,6 +80,8 @@ export default function CircuitiPage() {
         />
       }
       workSections={workSections}
+      nextProjectTitle="Thrive By Five"
+      nextProjectHref="/case-study/thrive-by-five"
     />
   );
 }

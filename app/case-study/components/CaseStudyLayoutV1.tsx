@@ -436,6 +436,10 @@ export interface CaseStudyLayoutProps {
 
   // Work section rows — 2 to 4 items
   workSections: WorkSectionData[];
+
+  // Next project CTA
+  nextProjectTitle?: string;
+  nextProjectHref?: string;
 }
 
 // ─── CaseStudyLayout ─────────────────────────────────────────────────────────
@@ -478,6 +482,8 @@ export default function CaseStudyLayout({
   screenCards,
   beforeWorkSections,
   workSections,
+  nextProjectTitle,
+  nextProjectHref = "#",
 }: CaseStudyLayoutProps) {
   const { ref: headerLogoRef, handleMouseMove: headerLogoMove, handleMouseLeave: headerLogoLeave } = useTilt();
   const { ref: headerPhoneRef, handleMouseMove: headerPhoneMove, handleMouseLeave: headerPhoneLeave } = useTilt();
@@ -688,6 +694,35 @@ export default function CaseStudyLayout({
           <WorkRow key={i} {...section} />
         ))}
       </div>
+
+      {nextProjectTitle && (
+        <section className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[60px] pb-[120px]">
+          <div className="h-px bg-[#fccf9a]/20" />
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-[40px] pt-[80px]">
+            <div className="flex flex-col gap-[16px]">
+              <p
+                className="text-[#fccf9a]/60 text-[13px] tracking-[4px] uppercase"
+                style={{ fontFamily: "var(--font-overused-grotesk)" }}
+              >
+                Next project
+              </p>
+              <h2
+                className="text-[#fccf9a] font-light"
+                style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(28px, 3vw, 48px)" }}
+              >
+                {nextProjectTitle}
+              </h2>
+            </div>
+            <a
+              href={nextProjectHref}
+              className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+              style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            >
+              View Case Study
+            </a>
+          </div>
+        </section>
+      )}
 
       <Footer />
     </div>

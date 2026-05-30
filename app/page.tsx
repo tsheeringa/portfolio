@@ -5,20 +5,51 @@ const projects = [
   {
     id: "homemade",
     name: "Homemade",
-    description: "Lorem ipsum dolor sit amet, sed consectetur adipiscing elit",
-    buttonText: "View Case Study",
+    description: "Helping older Australians make sense of their Support at Home care.",
+    href: "/case-study/homemade",
   },
   {
     id: "mable",
     name: "Mable",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit tempor",
-    buttonText: "View Case Study",
+    description: "Customer experience design for disability support platform Mable.",
+    href: "/case-study/mable",
   },
   {
     id: "circuiti",
     name: "Circuiti",
-    description: "Lorem ipsum dolor sit amet, eiusmod tempor consectetur adipiscing elit eiusmod tempor",
-    buttonText: "View Case Study",
+    description: "Supporting circular economy solution procurement to eliminate waste and reduce emissions.",
+    href: "/case-study/circuiti",
+    bgSrc: "/images/circuiti/circuiti-background.webp",
+    mockupSrc: "/images/circuiti/circuiti_hero_image.webp",
+    mockupBottomAnchor: false,
+    mockupInset: "14%",
+  },
+  {
+    id: "thrive-by-five",
+    name: "Thrive By Five",
+    description: "Providing culturally relevant educational resources for parents of infant children.",
+    href: "/case-study/thrive-by-five",
+    bgSrc: "/images/thrive-by-five/tb5-bg.webp",
+    mockupSrc: "/images/thrive-by-five/tb5-hero-mockup.webp",
+    mockupBottomAnchor: false,
+  },
+  {
+    id: "translucia",
+    name: "Translucia",
+    description: "A universe on a scale like no other, the next frontier in digital entertainment.",
+    href: "/case-study/translucia",
+    bgSrc: "/images/translucia/translucia-bg.webp",
+    mockupSrc: "/images/translucia/translucia-hero-mockup.webp",
+    mockupBottomAnchor: true,
+  },
+  {
+    id: "ecosystem",
+    name: "Ecosystem by Farmwall",
+    description: "Connecting people to nature with educational urban farming and regenerative agriculture content.",
+    href: "/case-study/ecosystem",
+    bgSrc: "/images/ecosystem/ecosystem%20background.webp",
+    mockupSrc: "/images/ecosystem/ecosystem%20hero%20image.webp",
+    mockupBottomAnchor: true,
   },
 ];
 
@@ -124,11 +155,50 @@ function Hero() {
 function ProjectCard({
   name,
   description,
-  buttonText,
+  href,
+  bgSrc,
+  mockupSrc,
+  mockupBottomAnchor,
+  mockupInset = "5%",
 }: (typeof projects)[number]) {
   return (
     <div className="flex flex-col lg:flex-row gap-10 lg:gap-[100px] items-start lg:items-center w-full">
-      <div className="bg-[#717171] rounded-[32px] shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]" />
+      {bgSrc ? (
+        <div className="relative rounded-[32px] overflow-hidden shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]">
+          <Image
+            src={bgSrc}
+            alt=""
+            fill
+            unoptimized
+            className="object-cover object-center"
+          />
+          {mockupSrc && (
+            mockupBottomAnchor ? (
+              <div className="absolute inset-x-[5%] bottom-0 top-[5%]">
+                <Image
+                  src={mockupSrc}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-contain object-bottom"
+                />
+              </div>
+            ) : (
+              <div className="absolute" style={{ inset: mockupInset }}>
+                <Image
+                  src={mockupSrc}
+                  alt=""
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
+            )
+          )}
+        </div>
+      ) : (
+        <div className="bg-[#717171] rounded-[32px] shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]" />
+      )}
       <div className="flex flex-col gap-[48px] items-start flex-1 min-w-0">
         <div className="flex flex-col gap-[16px] items-start w-full">
           <p
@@ -145,11 +215,11 @@ function ProjectCard({
           </h2>
         </div>
         <a
-          href="#"
+          href={href}
           className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
-          {buttonText}
+          View Case Study
         </a>
       </div>
     </div>
@@ -194,7 +264,7 @@ export default function Home() {
               className="text-[#fff5ed] text-[20px] tracking-[4px] uppercase text-center whitespace-nowrap font-light"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
-              Project Spotlight
+              Case Studies
             </p>
             <div className="h-px bg-[#fccf9a]/20" />
           </div>

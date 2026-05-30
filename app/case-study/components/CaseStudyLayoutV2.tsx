@@ -1,20 +1,25 @@
+import type { ReactNode } from "react";
 import Nav from "../../components/Nav";
+import Image from "next/image";
 
-// ─── Shared primitives ────────────────────────────────────────────────────────
+// ─── ImagePlaceholder ─────────────────────────────────────────────────────────
 
 function ImagePlaceholder({
   className = "",
   label = "Image placeholder",
+  style,
 }: {
   className?: string;
   label?: string;
+  style?: React.CSSProperties;
 }) {
   return (
     <div
-      className={`bg-[#1a1a1a] border border-[#fccf9a]/20 rounded-[16px] flex items-center justify-center ${className}`}
+      className={`bg-[#1a1a1a] border border-[#fccf9a]/20 flex items-center justify-center ${className}`}
+      style={style}
     >
       <span
-        className="text-[#fff5ed]/30 text-[13px] tracking-[2px] uppercase"
+        className="text-[#fff5ed]/30 text-[12px] tracking-[2px] uppercase text-center px-4"
         style={{ fontFamily: "var(--font-overused-grotesk)" }}
       >
         {label}
@@ -23,94 +28,76 @@ function ImagePlaceholder({
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+// ─── Tag ──────────────────────────────────────────────────────────────────────
+
+function Tag({ label, gold = false }: { label: string; gold?: boolean }) {
   return (
-    <p
-      className="text-[#fccf9a] text-[13px] tracking-[4px] uppercase"
-      style={{ fontFamily: "var(--font-overused-grotesk)" }}
+    <span
+      className={`border px-[15px] py-[5px] rounded-[20px] text-[14px] md:text-[16px] whitespace-nowrap ${
+        gold ? "border-[#fccf9a] text-[#fccf9a]" : "border-[#f2f2f2] text-[#f2f2f2]"
+      }`}
+      style={{ fontFamily: "var(--font-raleway)" }}
     >
-      {children}
-    </p>
+      {label}
+    </span>
   );
 }
 
-function Divider() {
-  return <div className="h-px bg-[#fccf9a]/20" />;
-}
+// ─── CategoriesContainer ──────────────────────────────────────────────────────
 
-function ContentRow({
-  label,
-  heading,
-  body,
-  reversed = false,
+function CategoriesContainer({
+  craftTags,
+  skillsTags,
 }: {
-  label: string;
-  heading: string;
-  body: string;
-  reversed?: boolean;
+  craftTags: string[];
+  skillsTags: string[];
 }) {
   return (
-    <div
-      className={`flex flex-col gap-10 lg:gap-[80px] items-start lg:items-center ${
-        reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-      }`}
-    >
-      <div className="flex flex-col gap-[28px] flex-1">
-        <SectionLabel>{label}</SectionLabel>
-        <h2
-          className="text-[#fccf9a] font-light leading-[1.1]"
-          style={{ fontSize: "clamp(28px, 3.5vw, 48px)", fontFamily: "var(--font-nyght-serif)" }}
-        >
-          {heading}
-        </h2>
-        <p
-          className="text-[#fff5ed] text-[18px] leading-[1.8] font-light"
-          style={{ fontFamily: "var(--font-overused-grotesk)" }}
-        >
-          {body}
-        </p>
+    <div className="flex flex-col gap-[16px] items-start w-full">
+      <div
+        className="flex items-start gap-[1rem] w-full"
+        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
+      >
+        <p className="text-[#fccf9a] text-[20px] leading-normal shrink-0" style={{ width: "60px" }}>Craft</p>
+        <div className="flex flex-wrap gap-[12px] items-start">
+          {craftTags.map((t) => <Tag key={t} label={t} gold />)}
+        </div>
       </div>
-      <div className="flex-1 w-full min-w-0">
-        <ImagePlaceholder className="aspect-[4/3]" />
+      <div
+        className="flex items-start gap-[1rem] w-full"
+        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
+      >
+        <p className="text-white text-[20px] leading-normal shrink-0" style={{ width: "60px" }}>Skills</p>
+        <div className="flex flex-wrap gap-[12px] items-start">
+          {skillsTags.map((t) => <Tag key={t} label={t} />)}
+        </div>
       </div>
     </div>
   );
 }
 
-function MetaItem({ label, value }: { label: string; value: string }) {
+// ─── InfoPanel ────────────────────────────────────────────────────────────────
+
+function InfoPanel({ label, body }: { label: string; body: string }) {
   return (
-    <div className="flex flex-col gap-[8px]">
+    <div className="flex flex-col gap-[8px] items-start">
       <p
-        className="text-[#fccf9a]/50 text-[12px] tracking-[3px] uppercase"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        className="text-[#fccf9a] text-[20px] leading-normal"
+        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
       >
         {label}
       </p>
-      <p className="text-[#fff5ed] text-[16px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-        {value}
+      <p
+        className="text-[#f2f2f2] text-[20px] leading-[1.74]"
+        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+      >
+        {body}
       </p>
     </div>
   );
 }
 
-function StatItem({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="flex flex-col gap-[12px] items-center text-center">
-      <p
-        className="text-[#fccf9a] font-light leading-[1]"
-        style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(48px, 6vw, 96px)" }}
-      >
-        {value}
-      </p>
-      <p
-        className="text-[#fff5ed]/50 text-[15px] tracking-[1px]"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
+// ─── CaseStudyFooter ──────────────────────────────────────────────────────────
 
 function CaseStudyFooter() {
   return (
@@ -127,43 +114,184 @@ function CaseStudyFooter() {
   );
 }
 
-// ─── Prop types ───────────────────────────────────────────────────────────────
+// ─── Exported primitives ──────────────────────────────────────────────────────
 
-export interface StatData {
-  value: string;
-  label: string;
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p
+      className="text-[#fccf9a] text-[13px] tracking-[4px] uppercase"
+      style={{ fontFamily: "var(--font-overused-grotesk)" }}
+    >
+      {children}
+    </p>
+  );
 }
 
+export function Divider() {
+  return <div className="h-px bg-[#fccf9a]/20" />;
+}
+
+export function ContentRow({
+  label,
+  heading,
+  body,
+  children,
+  reversed = false,
+}: {
+  label?: string;
+  heading: string;
+  body: string;
+  children?: ReactNode;
+  reversed?: boolean;
+}) {
+  return (
+    <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
+      <div
+        className={`flex flex-col gap-10 lg:gap-[80px] items-start lg:items-center ${
+          reversed ? "lg:flex-row-reverse" : "lg:flex-row"
+        }`}
+      >
+        <div className="flex flex-col gap-[28px] flex-1">
+          {label && <SectionLabel>{label}</SectionLabel>}
+          <h2
+            className="text-[#fccf9a] leading-[1.2]"
+            style={{ fontSize: "clamp(24px, 2.5vw, 36px)", fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
+          >
+            {heading}
+          </h2>
+          <p
+            className="text-[#fff5ed] text-[18px] leading-[1.8] font-light"
+            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+          >
+            {body}
+          </p>
+        </div>
+        <div className="flex-1 w-full min-w-0">
+          {children ?? <ImagePlaceholder className="aspect-[4/3] rounded-[16px]" />}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Quote({
+  text,
+  attribution,
+}: {
+  text: string;
+  attribution: string;
+}) {
+  return (
+    <div className="flex flex-col gap-[20px] border-l-2 border-[#fccf9a]/40 pl-[32px] py-[8px]">
+      <p
+        className="text-[#fff5ed] leading-[1.7] font-light"
+        style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(20px, 2.5vw, 28px)" }}
+      >
+        {text}
+      </p>
+      <p
+        className="text-[#fccf9a]/70 text-[14px] tracking-[1px]"
+        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+      >
+        {attribution}
+      </p>
+    </div>
+  );
+}
+
+export function ProcessStep({
+  heading,
+  body,
+  imageSrc,
+  imageAlt,
+  iconSrc,
+  iconAlt,
+}: {
+  heading: string;
+  body: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  iconSrc?: string;
+  iconAlt?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-[24px]">
+      {iconSrc ? (
+        <Image
+          src={iconSrc}
+          alt={iconAlt ?? ""}
+          width={80}
+          height={80}
+          unoptimized
+          className="w-[80px] h-auto shrink-0"
+        />
+      ) : (
+        <div className="w-[48px] h-[48px] rounded-[12px] bg-[#fccf9a]/10 border border-[#fccf9a]/20 flex items-center justify-center shrink-0">
+          <div className="w-[20px] h-[20px] rounded-full border border-[#fccf9a]/40" />
+        </div>
+      )}
+      <h3
+        className="text-[#fccf9a] leading-[1.3]"
+        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300, fontSize: "clamp(18px, 1.8vw, 24px)" }}
+      >
+        {heading}
+      </h3>
+      <p
+        className="text-[#fff5ed] text-[16px] leading-[1.8] font-light"
+        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+      >
+        {body}
+      </p>
+      {imageSrc && (
+        <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden">
+          <Image src={imageSrc} alt={imageAlt ?? heading} fill unoptimized className="object-cover" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── Prop types ───────────────────────────────────────────────────────────────
+
 export interface CaseStudyLayoutV2Props {
-  // Hero
+  // Hero — background
+  heroBgSrc?: string;
+  heroBgColor?: string;
+
+  // Hero — logo (hidden on mobile)
+  heroLogoSrc?: string;
+  heroLogoAlt?: string;
+  heroLogoLeft?: string;
+  heroLogoWidthStyle?: string;
+
+  // Hero — mockup (no tilt)
+  heroMockupSrc?: string;
+  heroMockupAlt?: string;
+  heroMockupWidth?: number;
+  heroMockupHeight?: number;
+  heroMockupDesktopLeft?: string;
+  heroMockupDesktopWidthStyle?: string;
+  heroMockupMobileHeightStyle?: string;
+  heroMockupDesktopBottomAnchor?: boolean;
+  heroMockupMobileBottomAnchor?: boolean;
+  heroMockupDesktopTransform?: string;
+  heroOverflow?: string;
+
+  // Metadata / title
   title: string;
-  heroBgColor?: string;    // soft-light overlay colour, default #ff4afc
+  date: string;
+  client?: string;
+  workplace?: string;
 
   // Intro
   description: string;
-  tags?: string[];
+  craftTags?: string[];
+  skillsTags?: string[];
+  briefLabel?: string;
+  brief?: string;
 
-  // Metadata row
-  client: string;
-  year: string;
-  role?: string;
-  workplace?: string;
-
-  // Challenge section
-  challengeHeading: string;
-  challengeBody: string;
-
-  // Process section
-  processHeading: string;
-  processBody: string;
-
-  // Solution section
-  solutionHeading: string;
-  solutionBody: string;
-
-  // Outcome / results section
-  outcomeHeading: string;
-  stats?: StatData[];
+  // Body
+  children?: ReactNode;
 
   // Next project CTA
   nextProjectTitle?: string;
@@ -173,185 +301,231 @@ export interface CaseStudyLayoutV2Props {
 // ─── CaseStudyLayoutV2 ────────────────────────────────────────────────────────
 
 export default function CaseStudyLayoutV2({
-  title,
+  heroBgSrc,
   heroBgColor = "#ff4afc",
-  description,
-  tags = [],
+  heroMockupSrc,
+  heroMockupAlt = "",
+  heroMockupWidth = 260,
+  heroMockupHeight = 470,
+  heroMockupDesktopLeft = "calc(50% + clamp(160px, 18vw, 361px))",
+  heroMockupDesktopWidthStyle,
+  heroMockupMobileHeightStyle = "clamp(200px, 36vh, 576px)",
+  heroMockupDesktopTransform,
+  heroMockupDesktopBottomAnchor = false,
+  heroMockupMobileBottomAnchor = false,
+  heroOverflow = "hidden",
+  heroLogoSrc,
+  heroLogoAlt = "",
+  heroLogoLeft = "clamp(40px, 17vw, 333px)",
+  heroLogoWidthStyle,
+  title,
+  date,
   client,
-  year,
-  role = "Product Designer",
   workplace,
-  challengeHeading,
-  challengeBody,
-  processHeading,
-  processBody,
-  solutionHeading,
-  solutionBody,
-  outcomeHeading,
-  stats = [],
-  nextProjectTitle = "Next Project Title",
+  description,
+  craftTags = [],
+  skillsTags = [],
+  briefLabel = "Brief",
+  brief,
+  children,
+  nextProjectTitle,
   nextProjectHref = "#",
 }: CaseStudyLayoutV2Props) {
   return (
-    <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
+    <div className="bg-[#00030c] text-[#f2f2f2] min-h-screen">
 
-      {/* ── HERO ──────────────────────────────────────────────────────────────── */}
-      <section className="relative h-[500px] md:h-[720px] bg-[#000b26] overflow-hidden">
-        <div
-          className="absolute inset-0 mix-blend-soft-light opacity-50"
-          style={{ backgroundColor: heroBgColor }}
-        />
-        <Nav />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <ImagePlaceholder
-            className="w-[160px] h-[290px] md:w-[260px] md:h-[470px]"
-            label="Hero image"
+      {/* ── Hero section ────────────────────────────────────────────────── */}
+      <section
+        className="relative bg-[#000b26]"
+        style={{ minHeight: "clamp(250px, 45vh, 720px)", overflow: heroOverflow }}
+      >
+        {heroBgSrc ? (
+          <Image
+            src={heroBgSrc}
+            alt=""
+            fill
+            unoptimized
+            priority
+            className="object-cover object-center"
           />
+        ) : (
+          <div
+            className="absolute inset-0 mix-blend-soft-light opacity-50"
+            style={{ backgroundColor: heroBgColor }}
+          />
+        )}
+
+        <Nav />
+
+        {/* Logo — hidden on mobile */}
+        {heroLogoSrc && (
+          <div
+            className="absolute top-1/2 -translate-y-1/2 hidden md:flex"
+            style={{ left: heroLogoLeft }}
+          >
+            <Image
+              src={heroLogoSrc}
+              alt={heroLogoAlt}
+              width={613}
+              height={117}
+              unoptimized
+              priority
+              style={{ width: heroLogoWidthStyle ?? "auto", height: "auto" }}
+            />
+          </div>
+        )}
+
+        {/* Mockup — mobile */}
+        <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
+          {heroMockupSrc ? (
+            <Image
+              src={heroMockupSrc}
+              alt={heroMockupAlt}
+              width={heroMockupWidth}
+              height={heroMockupHeight}
+              unoptimized
+              priority
+              style={{ height: heroMockupMobileHeightStyle, width: "auto", ...(heroMockupMobileBottomAnchor ? {} : { objectFit: "contain" }) }}
+            />
+          ) : (
+            <ImagePlaceholder
+              className="rounded-[32px]"
+              style={{
+                height: "clamp(200px, 36vh, 576px)",
+                aspectRatio: `${heroMockupWidth} / ${heroMockupHeight}`,
+                width: "auto",
+              }}
+            />
+          )}
         </div>
-        <div className="absolute bottom-8 left-6 md:bottom-[80px] md:left-[80px] flex flex-col gap-[12px]">
-          <p
-            className="text-[#fccf9a]/60 text-[11px] md:text-[13px] tracking-[4px] uppercase"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
-          >
-            Case study
-          </p>
-          <h1
-            className="text-[#fccf9a] font-light leading-[1.05]"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(32px, 5vw, 80px)" }}
-          >
-            {title}
-          </h1>
+
+        {/* Mockup — desktop, no tilt */}
+        <div
+          className="absolute hidden md:flex"
+          style={{
+            left: heroMockupDesktopLeft,
+            ...(heroMockupDesktopBottomAnchor
+              ? { bottom: 0 }
+              : { top: "50%", transform: "translateY(-50%)" }),
+          }}
+        >
+          {heroMockupSrc ? (
+            <Image
+              src={heroMockupSrc}
+              alt={heroMockupAlt}
+              width={heroMockupWidth}
+              height={heroMockupHeight}
+              unoptimized
+              priority
+              style={{
+                width: heroMockupDesktopWidthStyle ?? heroMockupWidth,
+                height: "auto",
+                ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
+              }}
+            />
+          ) : (
+            <ImagePlaceholder
+              className="rounded-[32px]"
+              style={{
+                width: heroMockupWidth,
+                height: heroMockupHeight,
+                ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
+              }}
+            />
+          )}
         </div>
       </section>
 
-      {/* ── PROJECT INTRO ─────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[80px] pb-[60px]">
-        <div className="flex flex-col gap-[36px] max-w-[800px]">
+      {/* ── Title / intro section ────────────────────────────────────────── */}
+      <div className="flex flex-col gap-[80px] lg:gap-[160px] items-center w-full pt-[40px] pb-[80px] md:py-[80px] lg:py-[160px] max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
+        <div className="flex flex-col gap-[32px] md:gap-[64px] items-start w-full">
+
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[18px] md:gap-[36px] w-full">
+            <h1
+              className="text-[#fccf9a] font-light shrink-0"
+              style={{
+                fontFamily: "var(--font-nyght-serif)",
+                fontSize: "clamp(32px, 4vw, 48px)",
+                lineHeight: "67.2px",
+              }}
+            >
+              {title}
+            </h1>
+
+            <div
+              className="flex flex-wrap justify-start gap-[16px] md:gap-x-[36px] items-start py-[16px] pr-[16px]"
+              style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
+            >
+              {workplace && (
+                <div className="flex flex-col items-start">
+                  <p className="text-white text-[12px] leading-[22px]">Workplace</p>
+                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{workplace}</p>
+                </div>
+              )}
+              {client && (
+                <div className="flex flex-col items-start">
+                  <p className="text-white text-[12px] leading-[22px]">Client</p>
+                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{client}</p>
+                </div>
+              )}
+              <div className="flex flex-col items-start">
+                <p className="text-white text-[12px] leading-[22px]">Date</p>
+                <p className="text-[#fccf9a] text-[16px] leading-[22px]">{date}</p>
+              </div>
+            </div>
+          </div>
+
           <p
-            className="text-[#fff5ed] text-[20px] leading-[1.8] font-light"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            className="text-[#f2f2f2] leading-[1.6] w-full"
+            style={{
+              fontFamily: "var(--font-overused-grotesk)",
+              fontWeight: 300,
+              fontSize: "clamp(24px, 3vw, 36px)",
+            }}
           >
             {description}
           </p>
-          {tags.length > 0 && (
-            <div className="flex flex-wrap gap-[12px]">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-[#fccf9a]/40 text-[#fccf9a] text-[12px] tracking-[2px] uppercase px-[16px] py-[8px] rounded-[6px]"
-                  style={{ fontFamily: "var(--font-overused-grotesk)" }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+
+          {(craftTags.length > 0 || skillsTags.length > 0) && (
+            <CategoriesContainer craftTags={craftTags} skillsTags={skillsTags} />
           )}
+
+          {brief && <InfoPanel label={briefLabel} body={brief} />}
         </div>
-      </section>
+      </div>
 
-      {/* ── METADATA ──────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[60px]">
-        <Divider />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-[40px] py-[60px]">
-          <MetaItem label="Client" value={client} />
-          <MetaItem label="Year" value={year} />
-          <MetaItem label="Role" value={role} />
-          {workplace && <MetaItem label="Workplace" value={workplace} />}
-        </div>
-        <Divider />
-      </section>
+      {/* ── Body children ────────────────────────────────────────────────── */}
+      {children}
 
-      {/* ── CHALLENGE ─────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
-        <ContentRow
-          label="The Challenge"
-          heading={challengeHeading}
-          body={challengeBody}
-        />
-      </section>
-
-      {/* ── PROCESS ───────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
-        <div className="flex flex-col gap-[60px]">
-          <div className="flex flex-col gap-[24px] max-w-[680px]">
-            <SectionLabel>The Process</SectionLabel>
-            <h2
-              className="text-[#fccf9a] font-light leading-[1.1]"
-              style={{ fontSize: "clamp(28px, 3.5vw, 48px)", fontFamily: "var(--font-nyght-serif)" }}
-            >
-              {processHeading}
-            </h2>
-            <p
-              className="text-[#fff5ed] text-[18px] leading-[1.8] font-light"
+      {/* ── Next Project CTA ─────────────────────────────────────────────── */}
+      {nextProjectTitle && (
+        <section className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[60px] pb-[120px]">
+          <div className="h-px bg-[#fccf9a]/20" />
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-[40px] pt-[80px]">
+            <div className="flex flex-col gap-[16px]">
+              <p
+                className="text-[#fccf9a]/60 text-[13px] tracking-[4px] uppercase"
+                style={{ fontFamily: "var(--font-overused-grotesk)" }}
+              >
+                Next project
+              </p>
+              <h2
+                className="text-[#fccf9a] font-light"
+                style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(28px, 3vw, 48px)" }}
+              >
+                {nextProjectTitle}
+              </h2>
+            </div>
+            <a
+              href={nextProjectHref}
+              className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
-              {processBody}
-            </p>
+              View Case Study
+            </a>
           </div>
-          <ImagePlaceholder className="w-full aspect-[16/7]" label="Process overview image" />
-        </div>
-      </section>
-
-      {/* ── SOLUTION ──────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
-        <ContentRow
-          label="The Solution"
-          heading={solutionHeading}
-          body={solutionBody}
-          reversed
-        />
-      </section>
-
-      {/* ── RESULTS ───────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
-        <div className="flex flex-col gap-[80px]">
-          <div className="flex flex-col gap-[24px] items-center text-center">
-            <SectionLabel>The Outcome</SectionLabel>
-            <h2
-              className="text-[#fccf9a] font-light leading-[1.1]"
-              style={{ fontSize: "clamp(28px, 3.5vw, 48px)", fontFamily: "var(--font-nyght-serif)" }}
-            >
-              {outcomeHeading}
-            </h2>
-          </div>
-          {stats.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-[60px]">
-              {stats.map((s, i) => (
-                <StatItem key={i} value={s.value} label={s.label} />
-              ))}
-            </div>
-          )}
-          <ImagePlaceholder className="w-full aspect-[16/7]" label="Results / final screens image" />
-        </div>
-      </section>
-
-      {/* ── NEXT PROJECT CTA ──────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[60px] pb-[120px]">
-        <Divider />
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-[40px] pt-[80px]">
-          <div className="flex flex-col gap-[16px]">
-            <p
-              className="text-[#fccf9a]/60 text-[13px] tracking-[4px] uppercase"
-              style={{ fontFamily: "var(--font-overused-grotesk)" }}
-            >
-              Next project
-            </p>
-            <h2
-              className="text-[#fccf9a] font-light"
-              style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(28px, 3vw, 48px)" }}
-            >
-              {nextProjectTitle}
-            </h2>
-          </div>
-          <a
-            href={nextProjectHref}
-            className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
-          >
-            View Case Study
-          </a>
-        </div>
-      </section>
+        </section>
+      )}
 
       <CaseStudyFooter />
     </div>
