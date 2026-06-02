@@ -27,6 +27,9 @@ const projects = [
     name: "Mable",
     description: "Customer experience design for disability support platform Mable.",
     href: "/case-study/mable",
+    bgSrc: "/images/mable/mable-bg.webp",
+    mockupSrc: "/images/mable/mable-hero-mockup.webp",
+    mockupBottomAnchor: true,
   },
   {
     id: "circuiti",
