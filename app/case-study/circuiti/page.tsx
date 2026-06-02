@@ -5,6 +5,7 @@ export const metadata: Metadata = {
 };
 
 
+import CaseStudyLayoutV1, {
   type ScreenCardData,
   type WorkSectionData,
 } from "../components/CaseStudyLayoutV1";
