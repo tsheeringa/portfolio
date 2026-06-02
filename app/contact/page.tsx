@@ -1,31 +1,11 @@
+import type { Metadata } from "next";
 import Nav from "../components/Nav";
+import Footer from "../components/Footer";
 
-function Footer() {
-  return (
-    <footer className="flex flex-col items-center gap-5 pt-28 pb-12 px-16">
-      <div className="flex gap-8">
-        <a
-          href="mailto:tsheeringa@gmail.com"
-          className="text-[#fccf9a] text-[18px] hover:underline"
-        >
-          Email
-        </a>
-        <a
-          href="https://www.linkedin.com/in/tobias-heeringa/"
-          className="text-[#fccf9a] text-[18px] hover:underline"
-        >
-          LinkedIn
-        </a>
-        <a href="#" className="text-[#fccf9a] text-[18px] hover:underline">
-          Resume
-        </a>
-      </div>
-      <p className="text-[#fccf9a] text-[14px] opacity-60">
-        © Tobias Heeringa 2026
-      </p>
-    </footer>
-  );
-}
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch with Tobias Heeringa — open to new product design opportunities.",
+};
 
 export default function ContactPage() {
   return (
@@ -80,7 +60,7 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <Footer />
+      <Footer minimal />
     </div>
   );
 }

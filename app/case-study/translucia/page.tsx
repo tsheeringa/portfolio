@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CaseStudyLayoutV1, {
   type ScreenCardData,
   type WorkSectionData,
@@ -29,6 +30,11 @@ const workSections: WorkSectionData[] = [
   },
 ];
 
+
+export const metadata: Metadata = {
+  title: "Translucia",
+  description: "A universe on a scale like no other — UX design for Translucia's metaverse entertainment platform.",
+};
 
 export default function TransluciaPage() {
   return (

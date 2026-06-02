@@ -32,8 +32,34 @@ const overusedGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Tobias Heeringa — Product Designer",
-  description: "Meaningful work, impactful products.",
+  title: {
+    default: "Tobias Heeringa — Product Designer",
+    template: "%s — Tobias Heeringa",
+  },
+  description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+  openGraph: {
+    title: "Tobias Heeringa — Product Designer",
+    description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+    url: "https://tobiasheeringa.com",
+    siteName: "Tobias Heeringa",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Tobias Heeringa — Product Designer",
+      },
+    ],
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tobias Heeringa — Product Designer",
+    description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+    images: ["/og-image.png"],
+  },
+  metadataBase: new URL("https://tobiasheeringa.com"),
 };
 
 export default function RootLayout({

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Nav from "../../components/Nav";
+import Footer from "../../components/Footer";
 import Image from "next/image";
 
 // ─── ImagePlaceholder ─────────────────────────────────────────────────────────
@@ -97,22 +98,6 @@ function InfoPanel({ label, body }: { label: string; body: string }) {
   );
 }
 
-// ─── CaseStudyFooter ──────────────────────────────────────────────────────────
-
-function CaseStudyFooter() {
-  return (
-    <footer id="contact" className="flex flex-col items-center gap-5 pt-28 pb-12 px-16">
-      <div className="flex gap-8">
-        <a href="mailto:tsheeringa@gmail.com" className="text-[#fccf9a] text-[18px] hover:underline">
-          Email
-        </a>
-        <a href="#" className="text-[#fccf9a] text-[18px] hover:underline">LinkedIn</a>
-        <a href="#" className="text-[#fccf9a] text-[18px] hover:underline">Resume</a>
-      </div>
-      <p className="text-[#fccf9a] text-[14px] opacity-60">© Tobias Heeringa 2026</p>
-    </footer>
-  );
-}
 
 // ─── Exported primitives ──────────────────────────────────────────────────────
 
@@ -357,25 +342,7 @@ export default function CaseStudyLayoutV2({
 
         <Nav />
 
-        {/* Logo — hidden on mobile */}
-        {heroLogoSrc && (
-          <div
-            className="absolute top-1/2 -translate-y-1/2 hidden md:flex"
-            style={{ left: heroLogoLeft }}
-          >
-            <Image
-              src={heroLogoSrc}
-              alt={heroLogoAlt}
-              width={613}
-              height={117}
-              unoptimized
-              priority
-              style={{ width: heroLogoWidthStyle ?? "auto", height: "auto" }}
-            />
-          </div>
-        )}
-
-        {/* Mockup — mobile */}
+        {/* Mobile: mockup only */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
           {heroMockupSrc ? (
             <Image
@@ -390,49 +357,55 @@ export default function CaseStudyLayoutV2({
           ) : (
             <ImagePlaceholder
               className="rounded-[32px]"
-              style={{
-                height: "clamp(200px, 36vh, 576px)",
-                aspectRatio: `${heroMockupWidth} / ${heroMockupHeight}`,
-                width: "auto",
-              }}
+              style={{ height: "clamp(200px, 36vh, 576px)", aspectRatio: `${heroMockupWidth} / ${heroMockupHeight}`, width: "auto" }}
             />
           )}
         </div>
 
-        {/* Mockup — desktop, no tilt */}
-        <div
-          className="absolute hidden md:flex"
-          style={{
-            left: heroMockupDesktopLeft,
-            ...(heroMockupDesktopBottomAnchor
-              ? { bottom: 0 }
-              : { top: "50%", transform: "translateY(-50%)" }),
-          }}
-        >
-          {heroMockupSrc ? (
-            <Image
-              src={heroMockupSrc}
-              alt={heroMockupAlt}
-              width={heroMockupWidth}
-              height={heroMockupHeight}
-              unoptimized
-              priority
-              style={{
-                width: heroMockupDesktopWidthStyle ?? heroMockupWidth,
-                height: "auto",
-                ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
-              }}
-            />
-          ) : (
-            <ImagePlaceholder
-              className="rounded-[32px]"
-              style={{
-                width: heroMockupWidth,
-                height: heroMockupHeight,
-                ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
-              }}
-            />
-          )}
+        {/* Desktop: mockup (right col), centred within max-width container */}
+        <div className="absolute inset-0 hidden md:flex items-center justify-center">
+          <div className="grid grid-cols-2 w-full max-w-[1920px] px-[5vw] h-full">
+
+            {/* Left col — empty or logo if provided */}
+            <div className="flex items-center justify-center">
+              {heroLogoSrc && (
+                <Image
+                  src={heroLogoSrc}
+                  alt={heroLogoAlt}
+                  width={613}
+                  height={117}
+                  unoptimized
+                  priority
+                  style={{ width: heroLogoWidthStyle ?? "auto", height: "auto" }}
+                />
+              )}
+            </div>
+
+            {/* Right col — mockup, centred or bottom-anchored */}
+            <div className={`flex justify-center ${heroMockupDesktopBottomAnchor ? "items-end" : "items-center"}`}>
+              {heroMockupSrc ? (
+                <Image
+                  src={heroMockupSrc}
+                  alt={heroMockupAlt}
+                  width={heroMockupWidth}
+                  height={heroMockupHeight}
+                  unoptimized
+                  priority
+                  style={{
+                    width: heroMockupDesktopWidthStyle ?? heroMockupWidth,
+                    height: "auto",
+                    ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
+                  }}
+                />
+              ) : (
+                <ImagePlaceholder
+                  className="rounded-[32px]"
+                  style={{ width: heroMockupWidth, height: heroMockupHeight }}
+                />
+              )}
+            </div>
+
+          </div>
         </div>
       </section>
 
@@ -446,7 +419,7 @@ export default function CaseStudyLayoutV2({
               style={{
                 fontFamily: "var(--font-nyght-serif)",
                 fontSize: "clamp(32px, 4vw, 48px)",
-                lineHeight: "67.2px",
+                lineHeight: 1.4,
               }}
             >
               {title}
@@ -527,7 +500,7 @@ export default function CaseStudyLayoutV2({
         </section>
       )}
 
-      <CaseStudyFooter />
+      <Footer />
     </div>
   );
 }

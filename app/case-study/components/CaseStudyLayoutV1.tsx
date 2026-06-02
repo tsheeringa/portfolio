@@ -1,6 +1,7 @@
 "use client";
 
 import Nav from "../../components/Nav";
+import Footer from "../../components/Footer";
 import Image from "next/image";
 import { useRef, useCallback, useEffect } from "react";
 
@@ -356,20 +357,6 @@ function WorkRow({
   );
 }
 
-// ─── Footer ───────────────────────────────────────────────────────────────────
-
-function Footer() {
-  return (
-    <footer className="w-full flex items-center justify-center px-8 md:px-[360px] py-[48px]">
-      <p
-        className="text-[#fccf9a] text-[14px] leading-[1.8]"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
-      >
-        © Tobias Heeringa 2026
-      </p>
-    </footer>
-  );
-}
 
 // ─── Prop types ───────────────────────────────────────────────────────────────
 
@@ -514,38 +501,7 @@ export default function CaseStudyLayout({
 
         <Nav />
 
-        {/* Logo — hidden on mobile */}
-        <div
-          className="absolute top-1/2 -translate-y-1/2 hidden md:flex"
-          style={{ left: heroLogoLeft }}
-        >
-          <div
-            ref={headerLogoRef}
-            onMouseMove={headerLogoMove}
-            onMouseLeave={headerLogoLeave}
-            style={{ transition: "transform 0.3s ease-out" }}
-          >
-            {heroLogoSrc ? (
-              <Image
-                src={heroLogoSrc}
-                alt={heroLogoAlt}
-                width={heroLogoWidth}
-                height={heroLogoHeight}
-                unoptimized
-                priority
-                style={{ width: heroLogoWidthStyle ?? heroLogoWidth, height: "auto", ...(heroLogoMaxHeight ? { maxHeight: heroLogoMaxHeight, width: "auto" } : {}) }}
-              />
-            ) : (
-              <ImagePlaceholder
-                className="rounded-[8px]"
-                style={{ width: heroLogoWidth, height: heroLogoHeight }}
-                label={heroLogoPlaceholderLabel}
-              />
-            )}
-          </div>
-        </div>
-
-        {/* Mockup — mobile: centred or bottom-anchored */}
+        {/* Mobile: mockup only, centred or bottom-anchored */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
           {heroMockupSrc ? (
             <Image
@@ -570,22 +526,46 @@ export default function CaseStudyLayout({
           )}
         </div>
 
-        {/* Mockup — desktop: positioned */}
-        <div
-          className="absolute hidden md:flex"
-          style={{
-            left: heroMockupDesktopLeft,
-            ...(heroMockupDesktopBottomAnchor
-              ? { bottom: 0 }
-              : { top: "50%", transform: "translateY(-50%)" }),
-          }}
-        >
-          <div
-            ref={headerPhoneRef}
-            onMouseMove={headerPhoneMove}
-            onMouseLeave={headerPhoneLeave}
-            style={{ transition: "transform 0.3s ease-out" }}
-          >
+        {/* Desktop: logo + mockup, centred pair within max-width container */}
+        <div className="absolute inset-0 hidden md:flex items-center justify-center">
+          <div className="grid grid-cols-2 w-full max-w-[1920px] px-[5vw] h-full items-center">
+
+            {/* Left col — logo, vertically centred */}
+            <div className="flex items-center justify-center overflow-hidden">
+              <div
+                ref={headerLogoRef}
+                onMouseMove={headerLogoMove}
+                onMouseLeave={headerLogoLeave}
+                style={{ transition: "transform 0.3s ease-out" }}
+              >
+                {heroLogoSrc ? (
+                  <Image
+                    src={heroLogoSrc}
+                    alt={heroLogoAlt}
+                    width={heroLogoWidth}
+                    height={heroLogoHeight}
+                    unoptimized
+                    priority
+                    style={{ width: heroLogoWidthStyle ?? heroLogoWidth, height: "auto", maxHeight: "70%", ...(heroLogoMaxHeight ? { maxHeight: heroLogoMaxHeight, width: "auto" } : {}) }}
+                  />
+                ) : (
+                  <ImagePlaceholder
+                    className="rounded-[8px]"
+                    style={{ width: heroLogoWidth, height: heroLogoHeight }}
+                    label={heroLogoPlaceholderLabel}
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Right col — mockup, centred or bottom-anchored */}
+            <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end" : "items-center"}`}>
+              <div
+                ref={headerPhoneRef}
+                onMouseMove={headerPhoneMove}
+                onMouseLeave={headerPhoneLeave}
+                style={{ transition: "transform 0.3s ease-out" }}
+              >
             {heroMockupSrc ? (
               <Image
                 src={heroMockupSrc}
@@ -613,7 +593,9 @@ export default function CaseStudyLayout({
               />
             )}
           </div>
-        </div>
+          </div>{/* end right col */}
+          </div>{/* end grid */}
+        </div>{/* end centred container */}
       </section>
 
       {/* ── Section container ────────────────────────────────────────────── */}
@@ -628,7 +610,7 @@ export default function CaseStudyLayout({
               style={{
                 fontFamily: "var(--font-nyght-serif)",
                 fontSize: "clamp(32px, 4vw, 48px)",
-                lineHeight: "67.2px",
+                lineHeight: 1.4,
               }}
             >
               {title}

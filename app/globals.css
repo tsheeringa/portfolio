@@ -20,9 +20,6 @@ h1, h2, h3 {
   font-weight: 300;
 }
 
-h4, h5, h6, p, span {
-  font-family: var(--font-raleway), sans-serif;
-}
 
 * {
   box-sizing: border-box;

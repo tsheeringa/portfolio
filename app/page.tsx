@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "./components/Nav";
+import Footer from "./components/Footer";
+
+export const metadata: Metadata = {
+  title: "Tobias Heeringa — Product Designer",
+  description: "Sydney-based Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
+};
 
 const projects = [
   {
@@ -7,6 +14,10 @@ const projects = [
     name: "Homemade",
     description: "Helping older Australians make sense of their Support at Home care.",
     href: "/case-study/homemade",
+    bgSrc: "/images/homemade/hm-hero-background.webp",
+    mockupSrc: "/images/homemade/HM_mockup.webp",
+    mockupBottomAnchor: false,
+    mockupInset: "14%",
   },
   {
     id: "mable",
@@ -201,18 +212,18 @@ function ProjectCard({
       )}
       <div className="flex flex-col gap-[48px] items-start flex-1 min-w-0">
         <div className="flex flex-col gap-[16px] items-start w-full">
-          <p
+          <h3
             className="text-[#fccf9a] text-[32px] leading-normal font-light"
             style={{ fontFamily: "var(--font-nyght-serif)" }}
           >
             {name}
-          </p>
-          <h2
+          </h3>
+          <p
             className="text-[#fff5ed] text-[28px] lg:text-[40px] leading-[1.4] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             {description}
-          </h2>
+          </p>
         </div>
         <a
           href={href}
@@ -227,29 +238,6 @@ function ProjectCard({
 }
 
 
-function Footer() {
-  return (
-    <footer id="contact" className="flex flex-col items-center gap-5 pt-28 pb-12 px-16">
-      <div className="flex gap-8">
-        <a
-          href="mailto:tsheeringa@gmail.com"
-          className="text-[#fccf9a] text-[18px] hover:underline"
-        >
-          Email
-        </a>
-        <a href="#" className="text-[#fccf9a] text-[18px] hover:underline">
-          LinkedIn
-        </a>
-        <a href="#" className="text-[#fccf9a] text-[18px] hover:underline">
-          Resume
-        </a>
-      </div>
-      <p className="text-[#fccf9a] text-[14px] opacity-60">
-        © Tobias Heeringa 2026
-      </p>
-    </footer>
-  );
-}
 
 export default function Home() {
   return (

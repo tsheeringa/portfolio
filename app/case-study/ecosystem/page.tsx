@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CaseStudyLayoutV1, {
   type ScreenCardData,
   type WorkSectionData,
@@ -27,6 +28,11 @@ const workSections: WorkSectionData[] = [
     imageSrc: "/images/ecosystem/ecosystem-product.webp",
   },
 ];
+
+export const metadata: Metadata = {
+  title: "Ecosystem by Farmwall",
+  description: "Connecting people to nature through educational urban farming and regenerative agriculture content.",
+};
 
 export default function EcosystemPage() {
   return (

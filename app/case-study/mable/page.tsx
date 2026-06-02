@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import CaseStudyLayoutV2, { ContentRow } from "../components/CaseStudyLayoutV2";
+
+export const metadata: Metadata = {
+  title: "Mable",
+  description: "Customer experience design for disability support platform Mable.",
+};
 
 export default function MablePage() {
   return (

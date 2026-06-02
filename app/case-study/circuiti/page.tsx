@@ -1,4 +1,10 @@
-import CaseStudyLayoutV1, {
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Circuiti",
+  description: "Supporting circular economy solution procurement to eliminate waste and reduce emissions.",
+};
+
+
   type ScreenCardData,
   type WorkSectionData,
 } from "../components/CaseStudyLayoutV1";

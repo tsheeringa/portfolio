@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Homemade",
+  description: "Redesigning the Homemade customer portal to help older Australians understand their Support at Home funding.",
+};
 import CaseStudyLayoutV2, {
   SectionLabel,
   ContentRow,
