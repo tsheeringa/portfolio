@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
     images: ["/og-image.png"],
   },
-  metadataBase: new URL("https://tobiasheeringa.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tobiasheeringa.com"),
 };
 
 export default function RootLayout({

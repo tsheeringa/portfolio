@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import LightboxImage from "../../components/LightboxImage";
 import { useRef, useCallback } from "react";
 
 function useTilt(multiplier = 8) {
@@ -46,34 +46,34 @@ export default function WireframeStrip() {
   return (
     <div className="flex flex-col w-full gap-2">
       <TiltCard className="w-full overflow-hidden rounded-[8px] bg-[#1a1a1a]">
-        <Image
+        <LightboxImage
           src="/images/translucia/translucia-splash.webp"
           alt="Translucia splash screen wireframe"
           width={1280}
           height={827}
-          unoptimized
           style={{ width: "100%", height: "auto", display: "block" }}
+          wrapStyle={{ width: "100%", display: "block" }}
         />
       </TiltCard>
       <div className="flex gap-2 w-full">
         <TiltCard className="flex-1 overflow-hidden rounded-[8px] bg-[#1a1a1a]" style={{ aspectRatio: "628/410" }}>
-          <Image
+          <LightboxImage
             src="/images/translucia/translucia-arc-lf.webp"
             alt="Translucia Arc map view wireframe"
             width={628}
             height={410}
-            unoptimized
             style={{ width: "100%", height: "auto", display: "block" }}
+            wrapStyle={{ width: "100%", display: "block" }}
           />
         </TiltCard>
         <TiltCard className="flex-1 overflow-hidden rounded-[8px] bg-[#1a1a1a]" style={{ aspectRatio: "628/410" }}>
-          <Image
+          <LightboxImage
             src="/images/translucia/translucia-arc-hf.webp"
             alt="Translucia Arc hi-fi scene wireframe"
             width={628}
             height={410}
-            unoptimized
             style={{ width: "100%", height: "auto", display: "block" }}
+            wrapStyle={{ width: "100%", display: "block" }}
           />
         </TiltCard>
       </div>

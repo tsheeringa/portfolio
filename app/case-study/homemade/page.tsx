@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import LightboxImage from "../../components/LightboxImage";
 
 export const metadata: Metadata = {
   title: "Homemade",
@@ -56,13 +56,14 @@ export default function HomemadePage() {
         label="Problem"
         heading="Users didn't understand their funding streams or how they were spent"
         body="The value proposition of Homemade is to help older Australians and their representatives access Support at Home funding. But users couldn't understand what funding they had or where it was going through the existing customer portal, generating avoidable failure demand for the business. Senior stakeholders were also misaligned on how to solve for it, causing an impact to the business. My task was to redesign the portal's information architecture to resolve the user confusion and unblock the team."
+        lightboxSrc="/images/homemade/hm_problem.webp"
+        lightboxAlt="Older woman using laptop"
       >
         <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "603 / 401" }}>
-          <Image
+          <LightboxImage
             src="/images/homemade/hm_problem.webp"
             alt="Older woman using laptop"
             fill
-            unoptimized
             className="object-cover"
           />
         </div>
@@ -95,14 +96,15 @@ export default function HomemadePage() {
         label="Solution"
         heading="A clearer architecture to answer user's key questions"
         body={`The solution centred on restructuring how funding information was surfaced and communicated throughout the platform, reducing cognitive load for users and putting the answers to the questions "How much funding do I have left?" and "Where is it being spent?" front and centre. Working from low to high fidelity, I developed a concept through multiple iterations and validation with senior stakeholders and internal SMEs.`}
+        lightboxSrc="/images/homemade/hm_budget_summary_HiFi_v0.3.webp"
+        lightboxAlt="Budget summary hi-fi screen"
       >
         <div className="flex flex-col gap-[16px]">
           <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "600 / 664" }}>
-            <Image
+            <LightboxImage
               src="/images/homemade/hm_budget_summary_HiFi_v0.3.webp"
               alt="Budget summary hi-fi screen"
               fill
-              unoptimized
               className="object-cover object-top"
             />
           </div>
@@ -125,11 +127,10 @@ export default function HomemadePage() {
           ].map(({ src, caption }) => (
             <div key={caption} className="flex flex-col gap-[16px]">
               <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "400 / 650" }}>
-                <Image
+                <LightboxImage
                   src={src}
                   alt={caption}
                   fill
-                  unoptimized
                   className="object-cover object-top"
                 />
               </div>
@@ -176,13 +177,14 @@ export default function HomemadePage() {
         label="Reflection"
         heading="Designing within constraints"
         body="This project demanded strong design conviction. As well as having to learn the complexities of the Support at Home scheme, the project's direction and priorities shifted frequently. Despite efforts to get user research on the agenda, it wasn't given the green light during the design phase. The experience sharpened how I'd advocate for research: earlier, and with a clearer case for the risk of skipping it."
+        lightboxSrc="/images/homemade/hm_ongoing_services_reconcilled_hifi_v0.3.webp"
+        lightboxAlt="Ongoing services reconciliation hi-fi screen"
       >
         <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "616 / 428" }}>
-          <Image
+          <LightboxImage
             src="/images/homemade/hm_ongoing_services_reconcilled_hifi_v0.3.webp"
             alt="Ongoing services reconciliation hi-fi screen"
             fill
-            unoptimized
             className="object-cover object-top"
           />
         </div>
