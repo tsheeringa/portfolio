@@ -1,7 +1,26 @@
-import type { ReactNode } from "react";
+"use client";
+import { type ReactNode, useRef, useCallback, useState } from "react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
+import Lightbox from "../../components/Lightbox";
+
+function useTilt(multiplier = 6) {
+  const ref = useRef<HTMLDivElement>(null);
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    if (window.innerWidth < 768) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.transform = `perspective(900px) rotateX(${(y * multiplier).toFixed(2)}deg) rotateY(${(-x * multiplier).toFixed(2)}deg) scale(1.01)`;
+  }, [multiplier]);
+  const handleMouseLeave = useCallback(() => {
+    if (!ref.current) return;
+    ref.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+  }, []);
+  return { ref, handleMouseMove, handleMouseLeave };
+}
 
 // ─── ImagePlaceholder ─────────────────────────────────────────────────────────
 
@@ -122,13 +141,20 @@ export function ContentRow({
   body,
   children,
   reversed = false,
+  lightboxSrc,
+  lightboxAlt = "",
 }: {
   label?: string;
   heading: string;
   body: string;
   children?: ReactNode;
   reversed?: boolean;
+  lightboxSrc?: string;
+  lightboxAlt?: string;
 }) {
+  const { ref: tiltRef, handleMouseMove, handleMouseLeave } = useTilt();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   return (
     <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
       <div
@@ -151,10 +177,18 @@ export function ContentRow({
             {body}
           </p>
         </div>
-        <div className="flex-1 w-full min-w-0">
+        <div
+          ref={tiltRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onClick={() => lightboxSrc && setLightboxOpen(true)}
+          className="flex-1 w-full min-w-0"
+          style={{ transition: "transform 0.3s ease-out", cursor: lightboxSrc ? "zoom-in" : "default" }}
+        >
           {children ?? <ImagePlaceholder className="aspect-[4/3] rounded-[16px]" />}
         </div>
       </div>
+      {lightboxOpen && lightboxSrc && <Lightbox src={lightboxSrc} alt={lightboxAlt} onClose={() => setLightboxOpen(false)} />}
     </section>
   );
 }
@@ -199,6 +233,9 @@ export function ProcessStep({
   iconSrc?: string;
   iconAlt?: string;
 }) {
+  const { ref: imgRef, handleMouseMove, handleMouseLeave } = useTilt();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   return (
     <div className="flex flex-col gap-[24px]">
       {iconSrc ? (
@@ -228,10 +265,18 @@ export function ProcessStep({
         {body}
       </p>
       {imageSrc && (
-        <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden">
+        <div
+          ref={imgRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          onClick={() => setLightboxOpen(true)}
+          className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden"
+          style={{ transition: "transform 0.3s ease-out", cursor: "zoom-in" }}
+        >
           <Image src={imageSrc} alt={imageAlt ?? heading} fill unoptimized className="object-cover" />
         </div>
       )}
+      {lightboxOpen && imageSrc && <Lightbox src={imageSrc} alt={imageAlt ?? heading} onClose={() => setLightboxOpen(false)} />}
     </div>
   );
 }

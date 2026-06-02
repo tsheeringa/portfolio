@@ -1,0 +1,97 @@
+"use client";
+import Image from "next/image";
+import { useRef, useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+
+function useTilt(multiplier = 5) {
+  const ref = useRef<HTMLDivElement>(null);
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    if (window.innerWidth < 768) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.transform = `perspective(900px) rotateX(${(y * multiplier).toFixed(2)}deg) rotateY(${(-x * multiplier).toFixed(2)}deg) scale(1.01)`;
+  }, [multiplier]);
+  const handleMouseLeave = useCallback(() => {
+    if (!ref.current) return;
+    ref.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+  }, []);
+  return { ref, handleMouseMove, handleMouseLeave };
+}
+
+export interface ProjectCardProps {
+  name: string;
+  description: string;
+  href: string;
+  bgSrc?: string;
+  mockupSrc?: string;
+  mockupBottomAnchor?: boolean;
+  mockupInset?: string;
+}
+
+export default function ProjectCard({ name, description, href, bgSrc, mockupSrc, mockupBottomAnchor, mockupInset = "5%" }: ProjectCardProps) {
+  const router = useRouter();
+  const { ref: tiltRef, handleMouseMove, handleMouseLeave: handleTiltLeave } = useTilt();
+  const [pressed, setPressed] = useState(false);
+
+  return (
+    <div
+      className="flex flex-col lg:flex-row gap-10 lg:gap-[100px] items-start lg:items-center w-full cursor-pointer"
+      style={{ transform: pressed ? "scale(0.98)" : "scale(1)", transition: "transform 0.15s ease" }}
+      onClick={() => router.push(href)}
+      onMouseDown={() => setPressed(true)}
+      onMouseUp={() => setPressed(false)}
+      onMouseLeave={() => setPressed(false)}
+    >
+      {bgSrc ? (
+        <div
+          ref={tiltRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleTiltLeave}
+          className="relative rounded-[32px] overflow-hidden shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]"
+          style={{ transition: "transform 0.3s ease-out" }}
+        >
+          <Image src={bgSrc} alt="" fill unoptimized className="object-cover object-center" />
+          {mockupSrc && (
+            mockupBottomAnchor ? (
+              <div className="absolute inset-x-[5%] bottom-0 top-[5%]">
+                <Image src={mockupSrc} alt="" fill unoptimized className="object-contain object-bottom" />
+              </div>
+            ) : (
+              <div className="absolute" style={{ inset: mockupInset }}>
+                <Image src={mockupSrc} alt="" fill unoptimized className="object-contain" />
+              </div>
+            )
+          )}
+        </div>
+      ) : (
+        <div className="bg-[#717171] rounded-[32px] shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]" />
+      )}
+      <div className="flex flex-col gap-[48px] items-start flex-1 min-w-0">
+        <div className="flex flex-col gap-[16px] items-start w-full">
+          <h3
+            className="text-[#fccf9a] text-[32px] leading-normal font-light"
+            style={{ fontFamily: "var(--font-nyght-serif)" }}
+          >
+            {name}
+          </h3>
+          <p
+            className="text-[#fff5ed] text-[28px] lg:text-[40px] leading-[1.4] font-light"
+            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+          >
+            {description}
+          </p>
+        </div>
+        <a
+          href={href}
+          onClick={(e) => e.stopPropagation()}
+          className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+          style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        >
+          View Case Study
+        </a>
+      </div>
+    </div>
+  );
+}

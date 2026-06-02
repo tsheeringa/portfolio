@@ -3,7 +3,8 @@
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
-import { useRef, useCallback, useEffect } from "react";
+import { useRef, useCallback, useEffect, useState } from "react";
+import Lightbox from "../../components/Lightbox";
 
 // ─── useTilt hook ─────────────────────────────────────────────────────────────
 
@@ -13,7 +14,7 @@ function useTilt(multiplier = 8) {
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!ref.current) return;
-      if (window.innerWidth < 1024) return;
+      if (window.innerWidth < 768) return;
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       const rect = ref.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -229,6 +230,7 @@ function ScreenCard({
   imageSrc,
 }: ScreenCardData) {
   const { ref, handleMouseMove, handleMouseLeave } = useTilt();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <div
@@ -238,15 +240,9 @@ function ScreenCard({
       className={`flex flex-col items-center w-full ${xlWidthClass}`}
       style={{ gap: "clamp(1rem, 3vw, 3rem)", transition: "transform 0.3s ease-out" }}
     >
-      <div
-        className="flex items-center justify-center w-full overflow-hidden"
-        style={{
-          maxWidth: width,
-          aspectRatio: `${width} / ${height}`,
-          background: bg,
-          borderRadius,
-          position: "relative",
-        }}
+      <button
+        onClick={() => imageSrc && setLightboxOpen(true)}
+        style={{ cursor: imageSrc ? "zoom-in" : "default", display: "block", width: "100%", maxWidth: width, aspectRatio: `${width} / ${height}`, background: bg, borderRadius, position: "relative", border: "none", padding: 0 }}
       >
         {imageSrc ? (
           <Image
@@ -259,13 +255,13 @@ function ScreenCard({
           />
         ) : (
           <span
-            className="text-[#fff5ed]/40 text-[12px] tracking-[2px] uppercase text-center px-4"
+            className="absolute inset-0 flex items-center justify-center text-[#fff5ed]/40 text-[12px] tracking-[2px] uppercase text-center px-4"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Image placeholder
           </span>
         )}
-      </div>
+      </button>
       <div
         className="flex flex-col items-center text-center leading-[1.7] w-full"
         style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "clamp(13px, 1.25vw, 16px)" }}
@@ -273,6 +269,7 @@ function ScreenCard({
         <p className="text-[#fccf9a]">{label}</p>
         <p className="text-[#f2f2f2]">{caption}</p>
       </div>
+      {lightboxOpen && imageSrc && <Lightbox src={imageSrc} alt={label} onClose={() => setLightboxOpen(false)} />}
     </div>
   );
 }
@@ -303,6 +300,7 @@ function WorkRow({
   extra,
 }: WorkSectionData) {
   const { ref: imageRef, handleMouseMove, handleMouseLeave } = useTilt();
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <div className="flex flex-col lg:flex-row items-start lg:items-center gap-[48px] lg:gap-[clamp(40px,5vw,110px)] w-full">
@@ -328,6 +326,7 @@ function WorkRow({
         ref={imageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        onClick={() => imageSrc && !videoSrc && setLightboxOpen(true)}
         className="w-full lg:w-[440px] lg:shrink-0 rounded-[16px] overflow-hidden"
         style={{
           background: imageBg ?? "#1a1a1a",
@@ -335,6 +334,7 @@ function WorkRow({
           aspectRatio: "1 / 1",
           transition: "transform 0.3s ease-out",
           position: "relative",
+          cursor: imageSrc && !videoSrc ? "zoom-in" : "default",
         }}
       >
         {videoSrc ? (
@@ -353,6 +353,7 @@ function WorkRow({
         )}
       </div>
       {extra && <div className="w-full mt-[48px]">{extra}</div>}
+      {lightboxOpen && imageSrc && <Lightbox src={imageSrc} alt={heading} onClose={() => setLightboxOpen(false)} />}
     </div>
   );
 }
@@ -472,9 +473,6 @@ export default function CaseStudyLayout({
   nextProjectTitle,
   nextProjectHref = "#",
 }: CaseStudyLayoutProps) {
-  const { ref: headerLogoRef, handleMouseMove: headerLogoMove, handleMouseLeave: headerLogoLeave } = useTilt();
-  const { ref: headerPhoneRef, handleMouseMove: headerPhoneMove, handleMouseLeave: headerPhoneLeave } = useTilt();
-
   return (
     <div className="bg-[#00030c] text-[#f2f2f2] min-h-screen">
 
@@ -532,12 +530,7 @@ export default function CaseStudyLayout({
 
             {/* Left col — logo, vertically centred */}
             <div className="flex items-center justify-center overflow-hidden">
-              <div
-                ref={headerLogoRef}
-                onMouseMove={headerLogoMove}
-                onMouseLeave={headerLogoLeave}
-                style={{ transition: "transform 0.3s ease-out" }}
-              >
+              <div>
                 {heroLogoSrc ? (
                   <Image
                     src={heroLogoSrc}
@@ -560,12 +553,7 @@ export default function CaseStudyLayout({
 
             {/* Right col — mockup, centred or bottom-anchored */}
             <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end" : "items-center"}`}>
-              <div
-                ref={headerPhoneRef}
-                onMouseMove={headerPhoneMove}
-                onMouseLeave={headerPhoneLeave}
-                style={{ transition: "transform 0.3s ease-out" }}
-              >
+              <div>
             {heroMockupSrc ? (
               <Image
                 src={heroMockupSrc}

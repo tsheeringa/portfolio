@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import ProjectCard from "./components/ProjectCard";
+import FadeUp from "./components/FadeUp";
+import HeroCTA from "./components/HeroCTA";
 
 export const metadata: Metadata = {
   title: "Tobias Heeringa — Product Designer",
@@ -102,13 +105,12 @@ function Hero() {
           >
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a mid-senior role where all three matter.
           </p>
-          <a
-            href="#projects"
+          <HeroCTA
             className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[rgba(252,207,154,0.2)] transition-colors"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Explore portfolio ↴
-          </a>
+          </HeroCTA>
         </div>
 
         {/* Right column: headshot anchored to bottom, fluid height */}
@@ -139,13 +141,12 @@ function Hero() {
           >
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a mid-senior role where all three matter.
           </p>
-          <a
-            href="#projects"
+          <HeroCTA
             className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Explore portfolio ↴
-          </a>
+          </HeroCTA>
         </div>
         <div className="flex justify-center items-end" style={{ height: "45vh" }}>
           <Image
@@ -163,81 +164,6 @@ function Hero() {
   );
 }
 
-function ProjectCard({
-  name,
-  description,
-  href,
-  bgSrc,
-  mockupSrc,
-  mockupBottomAnchor,
-  mockupInset = "5%",
-}: (typeof projects)[number]) {
-  return (
-    <div className="flex flex-col lg:flex-row gap-10 lg:gap-[100px] items-start lg:items-center w-full">
-      {bgSrc ? (
-        <div className="relative rounded-[32px] overflow-hidden shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]">
-          <Image
-            src={bgSrc}
-            alt=""
-            fill
-            unoptimized
-            className="object-cover object-center"
-          />
-          {mockupSrc && (
-            mockupBottomAnchor ? (
-              <div className="absolute inset-x-[5%] bottom-0 top-[5%]">
-                <Image
-                  src={mockupSrc}
-                  alt=""
-                  fill
-                  unoptimized
-                  className="object-contain object-bottom"
-                />
-              </div>
-            ) : (
-              <div className="absolute" style={{ inset: mockupInset }}>
-                <Image
-                  src={mockupSrc}
-                  alt=""
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              </div>
-            )
-          )}
-        </div>
-      ) : (
-        <div className="bg-[#717171] rounded-[32px] shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]" />
-      )}
-      <div className="flex flex-col gap-[48px] items-start flex-1 min-w-0">
-        <div className="flex flex-col gap-[16px] items-start w-full">
-          <h3
-            className="text-[#fccf9a] text-[32px] leading-normal font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)" }}
-          >
-            {name}
-          </h3>
-          <p
-            className="text-[#fff5ed] text-[28px] lg:text-[40px] leading-[1.4] font-light"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
-          >
-            {description}
-          </p>
-        </div>
-        <a
-          href={href}
-          className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
-          style={{ fontFamily: "var(--font-overused-grotesk)" }}
-        >
-          View Case Study
-        </a>
-      </div>
-    </div>
-  );
-}
-
-
 
 export default function Home() {
   return (
@@ -247,7 +173,7 @@ export default function Home() {
 
       <section id="projects" className="max-w-[1440px] mx-auto px-8 md:px-16 py-[150px]">
         <div className="flex flex-col items-center mb-[100px]">
-          <div className="w-fit flex flex-col gap-[16px]">
+          <FadeUp className="w-fit flex flex-col gap-[16px]">
             <p
               className="text-[#fff5ed] text-[20px] tracking-[4px] uppercase text-center whitespace-nowrap font-light"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
@@ -255,11 +181,13 @@ export default function Home() {
               Case Studies
             </p>
             <div className="h-px bg-[#fccf9a]/20" />
-          </div>
+          </FadeUp>
         </div>
         <div className="flex flex-col gap-[100px] lg:gap-[150px]">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} {...project} />
+          {projects.map((project, i) => (
+            <FadeUp key={project.id} delay={i * 100}>
+              <ProjectCard {...project} />
+            </FadeUp>
           ))}
         </div>
       </section>

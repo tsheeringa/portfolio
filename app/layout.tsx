@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Raleway } from "next/font/google";
 import "./globals.css";
+import PageTransition from "./components/PageTransition";
 
 const nyghtSerif = localFont({
   src: [
@@ -70,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${nyghtSerif.variable} ${raleway.variable} ${overusedGrotesk.variable}`}>
-        {children}
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );
