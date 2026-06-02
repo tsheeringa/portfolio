@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 54 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Figma Logo 1" clip-path="url(#clip0_0_1253)">
+<path id="Vector 426" d="M26.5 41V27L39 26.5C39.3333 26.5 40 26.8 40 28C30.8 28 28.1667 36.3333 28 40.5L26.5 41Z" fill="var(--fill-0, #FCCF9A)"/>
+<path id="path0_fill" d="M13.5025 55H25.9996V67.5C25.9996 74.3999 20.4005 80 13.5025 80C6.60455 79.9999 1.00541 74.3998 1.00541 67.5C1.00541 60.6002 6.60455 55.0001 13.5025 55Z" stroke="var(--stroke-0, #FCCF9A)" stroke-width="2"/>
+<path id="path1_fill" d="M13.5025 28H25.9996V53H13.5025C6.60455 52.9999 1.00541 47.3998 1.00541 40.5C1.00541 33.6002 6.60455 28.0001 13.5025 28Z" stroke="var(--stroke-0, #FCCF9A)" stroke-width="2"/>
+<path id="path1_fill_1_" d="M13.5023 1H25.9993V26H13.5023C6.60434 25.9999 1.0052 20.3998 1.0052 13.5C1.0052 6.60017 6.60434 1.00012 13.5023 1Z" stroke="var(--stroke-0, #FCCF9A)" stroke-width="2"/>
+<path id="path2_fill" d="M40.4971 1C47.3951 1 52.9941 6.6001 52.9941 13.5C52.9941 20.3999 47.3951 26 40.4971 26H28V1H40.4971Z" stroke="var(--stroke-0, #FCCF9A)" stroke-width="2"/>
+<path id="path3_fill" d="M40.4971 28C47.3951 28 52.9941 33.6001 52.9941 40.5C52.9941 47.3999 47.3951 53 40.4971 53C33.5991 52.9999 28 47.3998 28 40.5C28 33.6002 33.5991 28.0001 40.4971 28Z" stroke="var(--stroke-0, #FCCF9A)" stroke-width="2"/>
+</g>
+<defs>
+<clipPath id="clip0_0_1253">
+<rect width="54" height="81" fill="white"/>
+</clipPath>
+</defs>
+</svg>
