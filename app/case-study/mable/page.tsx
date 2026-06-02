@@ -16,8 +16,11 @@ export default function MablePage() {
   return (
     <CaseStudyLayoutV2
       title="Mable"
-      heroBgColor="#E87722"
-      heroMockupSrc="/images/mable/mable-hero-mockup.png"
+      heroBgSrc="/images/mable/mable-bg.webp"
+      heroLogoSrc="/images/mable/mable-logo.webp"
+      heroLogoLeft="clamp(40px, 17vw, 333px)"
+      heroLogoWidthStyle="clamp(120px, 14vw, 260px)"
+      heroMockupSrc="/images/mable/mable-hero-mockup.webp"
       heroMockupDesktopWidthStyle="clamp(240px, 26vw, 420px)"
       date="2025"
       client="Mable"
@@ -81,12 +84,12 @@ export default function MablePage() {
         label="Solution"
         heading="Simple component, big impact"
         body="The component allowed users to select their diagnoses, conditions or disabilities to show on their profile and display in job posts. Testing indicated that a simple list of chips would work best for users, with the ability to search working well for users who experience overwhelm. The feature was accessible and worked within the existing design system, making it easy to implement."
-        lightboxSrc="/images/mable/mable-solution.png"
+        lightboxSrc="/images/mable/mable-solution.webp"
         lightboxAlt="Mable diagnoses component in the web app"
       >
         <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "615 / 460" }}>
           <LightboxImage
-            src="/images/mable/mable-solution.png"
+            src="/images/mable/mable-solution.webp"
             alt="Mable diagnoses component in the web app"
             fill
             className="object-cover object-top"
@@ -128,12 +131,12 @@ export default function MablePage() {
         label="Reflection"
         heading="Knowing when to compromise"
         body="The component that was built didn't include all aspects of the design. While it could have been made even better for users, there was a business case for delivering quickly and moving on to the next issue. Learning to understand this compromise and prioritise the most important aspects of the design was a valuable skill I developed during this project."
-        lightboxSrc="/images/mable/mable-reflection.png"
+        lightboxSrc="/images/mable/mable-reflection.webp"
         lightboxAlt="Mable diagnoses component — partial implementation"
       >
         <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "615 / 447" }}>
           <LightboxImage
-            src="/images/mable/mable-reflection.png"
+            src="/images/mable/mable-reflection.webp"
             alt="Mable diagnoses component — partial implementation"
             fill
             className="object-cover object-top"
