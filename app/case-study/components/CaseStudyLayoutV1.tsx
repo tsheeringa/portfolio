@@ -402,8 +402,6 @@ export interface CaseStudyLayoutProps {
 
   // Metadata
   title: string;
-  workplace?: string;
-  client?: string;
   date: string;
 
   // Body content
@@ -456,8 +454,6 @@ export default function CaseStudyLayout({
   heroOverflow = "hidden",
   heroLogoMaxHeight,
   title,
-  workplace,
-  client,
   date,
   description,
   craftTags,
@@ -586,6 +582,16 @@ export default function CaseStudyLayout({
         </div>{/* end centred container */}
       </section>
 
+      <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
+        <a
+          href="/#projects"
+          className="text-[#fccf9a]/50 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
+          style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        >
+          ← All case studies
+        </a>
+      </div>
+
       {/* ── Section container ────────────────────────────────────────────── */}
       <div className="flex flex-col gap-[80px] lg:gap-[160px] items-center w-full pt-[40px] pb-[80px] md:py-[80px] lg:py-[160px] max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
 
@@ -608,18 +614,6 @@ export default function CaseStudyLayout({
               className="flex flex-wrap justify-start gap-[16px] md:gap-x-[36px] items-start py-[16px] pr-[16px]"
               style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
             >
-              {workplace && (
-                <div className="flex flex-col items-start">
-                  <p className="text-white text-[12px] leading-[22px]">Workplace</p>
-                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{workplace}</p>
-                </div>
-              )}
-              {client && (
-                <div className="flex flex-col items-start">
-                  <p className="text-white text-[12px] leading-[22px]">Client</p>
-                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{client}</p>
-                </div>
-              )}
               <div className="flex flex-col items-start">
                 <p className="text-white text-[12px] leading-[22px]">Date</p>
                 <p className="text-[#fccf9a] text-[16px] leading-[22px]">{date}</p>

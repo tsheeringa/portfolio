@@ -1,9 +1,9 @@
 "use client";
-import { type ReactNode, useRef, useCallback, useState } from "react";
+import { type ReactNode, useRef, useCallback } from "react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
-import Lightbox from "../../components/Lightbox";
+import LightboxImage from "../../components/LightboxImage";
 
 function useTilt(multiplier = 6) {
   const ref = useRef<HTMLDivElement>(null);
@@ -141,19 +141,14 @@ export function ContentRow({
   body,
   children,
   reversed = false,
-  lightboxSrc,
-  lightboxAlt = "",
 }: {
   label?: string;
   heading: string;
   body: string;
   children?: ReactNode;
   reversed?: boolean;
-  lightboxSrc?: string;
-  lightboxAlt?: string;
 }) {
   const { ref: tiltRef, handleMouseMove, handleMouseLeave } = useTilt();
-  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
@@ -181,14 +176,12 @@ export function ContentRow({
           ref={tiltRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          onClick={() => lightboxSrc && setLightboxOpen(true)}
           className="flex-1 w-full min-w-0"
-          style={{ transition: "transform 0.3s ease-out", cursor: lightboxSrc ? "zoom-in" : "default" }}
+          style={{ transition: "transform 0.3s ease-out" }}
         >
           {children ?? <ImagePlaceholder className="aspect-[4/3] rounded-[16px]" />}
         </div>
       </div>
-      {lightboxOpen && lightboxSrc && <Lightbox src={lightboxSrc} alt={lightboxAlt} onClose={() => setLightboxOpen(false)} />}
     </section>
   );
 }
@@ -234,7 +227,6 @@ export function ProcessStep({
   iconAlt?: string;
 }) {
   const { ref: imgRef, handleMouseMove, handleMouseLeave } = useTilt();
-  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <div className="flex flex-col gap-[24px]">
@@ -269,14 +261,12 @@ export function ProcessStep({
           ref={imgRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          onClick={() => setLightboxOpen(true)}
           className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden"
-          style={{ transition: "transform 0.3s ease-out", cursor: "zoom-in" }}
+          style={{ transition: "transform 0.3s ease-out" }}
         >
-          <Image src={imageSrc} alt={imageAlt ?? heading} fill unoptimized className="object-cover" />
+          <LightboxImage src={imageSrc} alt={imageAlt ?? heading} fill className="object-cover" />
         </div>
       )}
-      {lightboxOpen && imageSrc && <Lightbox src={imageSrc} alt={imageAlt ?? heading} onClose={() => setLightboxOpen(false)} />}
     </div>
   );
 }
@@ -310,8 +300,6 @@ export interface CaseStudyLayoutV2Props {
   // Metadata / title
   title: string;
   date: string;
-  client?: string;
-  workplace?: string;
 
   // Intro
   description: string;
@@ -350,8 +338,6 @@ export default function CaseStudyLayoutV2({
   heroLogoWidthStyle,
   title,
   date,
-  client,
-  workplace,
   description,
   craftTags = [],
   skillsTags = [],
@@ -454,6 +440,16 @@ export default function CaseStudyLayoutV2({
         </div>
       </section>
 
+      <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
+        <a
+          href="/#projects"
+          className="text-[#fccf9a]/50 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
+          style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        >
+          ← All case studies
+        </a>
+      </div>
+
       {/* ── Title / intro section ────────────────────────────────────────── */}
       <div className="flex flex-col gap-[80px] lg:gap-[160px] items-center w-full pt-[40px] pb-[80px] md:py-[80px] lg:py-[160px] max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
         <div className="flex flex-col gap-[32px] md:gap-[64px] items-start w-full">
@@ -474,18 +470,6 @@ export default function CaseStudyLayoutV2({
               className="flex flex-wrap justify-start gap-[16px] md:gap-x-[36px] items-start py-[16px] pr-[16px]"
               style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
             >
-              {workplace && (
-                <div className="flex flex-col items-start">
-                  <p className="text-white text-[12px] leading-[22px]">Workplace</p>
-                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{workplace}</p>
-                </div>
-              )}
-              {client && (
-                <div className="flex flex-col items-start">
-                  <p className="text-white text-[12px] leading-[22px]">Client</p>
-                  <p className="text-[#fccf9a] text-[16px] leading-[22px]">{client}</p>
-                </div>
-              )}
               <div className="flex flex-col items-start">
                 <p className="text-white text-[12px] leading-[22px]">Date</p>
                 <p className="text-[#fccf9a] text-[16px] leading-[22px]">{date}</p>

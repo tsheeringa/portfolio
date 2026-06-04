@@ -94,8 +94,6 @@ export default function ThriveByFivePage() {
       heroMockupMobileHeightStyle="clamp(200px, 36vh, 576px)"
       // Metadata
       title="Thrive By Five"
-      workplace="Two Bulls/Dept"
-      client="Minderoo Foundation"
       date="2023"
       // Content
       description="Re-designing the culturally adaptive parenting app Thrive by Five through onboarding UX, prototype development, motion design and product copywriting strategy"

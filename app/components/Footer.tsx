@@ -33,7 +33,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#fccf9a] text-[16px] hover:opacity-70 transition-opacity"
-                style={{ fontFamily: "var(--font-overused-grotesk)" }}
+                style={{ fontFamily: "var(--font-overused-grotesk)", textDecoration: "none", boxShadow: "none", textShadow: "none" }}
               >
                 LinkedIn
               </a>

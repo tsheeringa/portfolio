@@ -53,8 +53,9 @@ export default function TransluciaPage() {
       heroMockupWidth={620}
       heroMockupHeight={793}
       heroMockupDesktopWidthStyle="clamp(280px, 32.29vw, 620px)"
-      heroMockupDesktopLeft="clamp(400px, 50.47vw, 969px)"
       heroMockupMobileHeightStyle="clamp(160px, 30vh, 400px)"
+      heroMockupDesktopBottomAnchor
+      heroMockupMobileBottomAnchor
       heroOverflow="visible"
       title="Translucia"
       date="2022–23"
