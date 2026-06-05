@@ -32,7 +32,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 href="https://www.linkedin.com/in/tobias-heeringa/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#fccf9a] text-[16px] hover:opacity-70 transition-opacity"
+                className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
                 style={{ fontFamily: "var(--font-overused-grotesk)", textDecoration: "none", boxShadow: "none", textShadow: "none" }}
               >
                 LinkedIn
@@ -45,7 +45,9 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 Email
               </a>
               <a
-                href="#"
+                href="/Tobias-Heeringa-Product-Designer.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
                 style={{ fontFamily: "var(--font-overused-grotesk)" }}
               >
@@ -57,7 +59,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
             className="text-[#fccf9a]/30 text-[13px]"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
-            © Tobias Heeringa 2026
+            © Tobias Heeringa {new Date().getFullYear()}
           </p>
         </div>
 

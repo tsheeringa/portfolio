@@ -505,7 +505,7 @@ export default function CaseStudyLayout({
               height={heroMockupHeight}
               unoptimized
               priority
-              style={{ height: heroMockupMobileHeightStyle, width: "auto", ...(heroMockupMobileBottomAnchor ? {} : { objectFit: "contain" }) }}
+              style={{ height: heroMockupMobileHeightStyle, width: "auto", maxWidth: "90vw", objectFit: "contain" }}
             />
           ) : (
             <ImagePlaceholder
@@ -548,7 +548,7 @@ export default function CaseStudyLayout({
             </div>
 
             {/* Right col — mockup, centred or bottom-anchored */}
-            <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end" : "items-center"}`}>
+            <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end self-stretch" : "items-center"}`}>
               <div>
             {heroMockupSrc ? (
               <Image

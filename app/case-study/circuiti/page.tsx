@@ -81,6 +81,7 @@ export default function CircuitiPage() {
       beforeWorkSections={
         <iframe
           src="https://www.youtube.com/embed/VQ77hkaDRZs"
+          title="Circuiti product overview video"
           width="100%"
           style={{ aspectRatio: "16/9", border: "none" }}
           allowFullScreen

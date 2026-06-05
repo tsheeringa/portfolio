@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Raleway } from "next/font/google";
 import "./globals.css";
 import PageTransition from "./components/PageTransition";
+import AnnouncementBar from "./components/AnnouncementBar";
 
 const nyghtSerif = localFont({
   src: [
@@ -30,6 +31,7 @@ const overusedGrotesk = localFont({
     { path: "../fonts/OverusedGrotesk-Book.woff", weight: "300", style: "normal" },
   ],
   variable: "--font-overused-grotesk",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -43,14 +45,6 @@ export const metadata: Metadata = {
     description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
     url: "https://tobiasheeringa.com",
     siteName: "Tobias Heeringa",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Tobias Heeringa — Product Designer",
-      },
-    ],
     locale: "en_AU",
     type: "website",
   },
@@ -58,7 +52,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tobias Heeringa — Product Designer",
     description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
-    images: ["/og-image.png"],
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tobiasheeringa.com"),
 };
@@ -71,6 +64,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${nyghtSerif.variable} ${raleway.variable} ${overusedGrotesk.variable}`}>
+        <AnnouncementBar />
         <PageTransition>{children}</PageTransition>
       </body>
     </html>

@@ -63,15 +63,6 @@ export default function EcosystemPage() {
       brief="Devise a new business model for ag-tech startup Farmwall to continue its mission of promoting urban farming in Australia."
       process="Leading the creation of a 9 week educational program · Leading the production of graphic, video and written assets · Contributed to developing the business model of the product · Conducted ongoing user research and other UX methodology · Assisted in the marketing of the product"
       screenCards={screenCards}
-      // TODO: Uncomment the YouTube embed below when ready to display
-      // beforeWorkSections={
-      //   <iframe
-      //     src="https://www.youtube.com/embed/L5RCnZgeYYc"
-      //     width="100%"
-      //     style={{ aspectRatio: "16/9", border: "none" }}
-      //     allowFullScreen
-      //   />
-      // }
       workSections={workSections}
       nextProjectTitle="Homemade"
       nextProjectHref="/case-study/homemade"
