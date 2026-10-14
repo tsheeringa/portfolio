@@ -169,7 +169,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light flex-1" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-                As a Product Designer within Mable&apos;s Customer Experience Team, I am focused on driving design-led, customer-centric solutions that enhance user satisfaction and strengthen Mable&apos;s differentiation and growth. My role involves championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design.
+                As a Product Designer within Mable&apos;s Customer Experience Team, I was focused on driving design-led, customer-centric solutions that enhance user satisfaction and strengthen Mable&apos;s differentiation and growth. My role involved championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design.
               </p>
             </div>
 
@@ -181,7 +181,7 @@ export default function AboutPage() {
                 <Image src="/images/about/logo_circuiti.webp" alt="Circuiti" width={120} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
                   <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Senior Product &amp; Graphic Designer
+                    Product &amp; Digital Designer
                   </p>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     February 2024 – December 2025
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light flex-1" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-                As the Senior Product and Graphic Designer at Circuiti, I led the design and visual communication of innovative circular economy solutions, driving sustainable transformation for corporate clients. My role encompassed crafting intuitive digital platforms, impactful brand visuals, and data-driven design strategies that align with Circuiti&apos;s mission to eliminate waste streams.
+                As the Product and Digital Designer at Circuiti, I led the design and visual communication of innovative circular economy solutions, driving sustainable transformation for corporate clients. My role encompassed crafting intuitive digital platforms, impactful brand visuals, and data-driven design strategies that align with Circuiti&apos;s mission to eliminate waste streams.
               </p>
             </div>
 
