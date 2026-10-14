@@ -39,10 +39,10 @@ export const metadata: Metadata = {
     default: "Tobias Heeringa — Product Designer",
     template: "%s — Tobias Heeringa",
   },
-  description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+  description: "Melbourne-based Product Designer crafting impactful experiences for businesses and users.",
   openGraph: {
     title: "Tobias Heeringa — Product Designer",
-    description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+    description: "Melbourne-based Product Designer crafting impactful experiences for businesses and users.",
     url: "https://tobiasheeringa.com",
     siteName: "Tobias Heeringa",
     locale: "en_AU",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tobias Heeringa — Product Designer",
-    description: "Sydney-based Product Designer crafting impactful experiences for businesses and users.",
+    description: "Melbourne-based Product Designer crafting impactful experiences for businesses and users.",
   },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tobiasheeringa.com"),
 };

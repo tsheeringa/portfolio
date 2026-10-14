@@ -55,7 +55,7 @@ export default function AboutPage() {
                   lineHeight: 1.4,
                 }}
               >
-                I&apos;m a Melbourne based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 style={{
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
             <div className="flex flex-col gap-[20px] font-serif font-light text-[#fccf9a] tracking-[1px]">
               <h1 className="text-[30px] leading-[1.4]">
-                I&apos;m a Melbourne based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 className="text-[#fccf9a] text-[16px] leading-[1.8]"
