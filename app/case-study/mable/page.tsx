@@ -101,8 +101,8 @@ export default function MablePage() {
           <SectionLabel>Outcome</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[40px]">
             {[
-              { value: "2.8%", label: "Increase in support worker match rate" },
               { value: "91%", label: "Jobs posted with diagnoses included" },
+              { value: "2.8%", label: "Increase in job post completion" },
               { value: "4/4", label: "Positive user sentiment during testing" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-[16px] items-center text-center">
