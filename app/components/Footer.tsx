@@ -20,7 +20,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
             className="text-[#fccf9a]/50 text-[14px] tracking-[1px]"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
-            Product Designer — Sydney
+            Product Designer — Melbourne
           </p>
         </div>
 

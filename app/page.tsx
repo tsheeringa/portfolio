@@ -8,7 +8,7 @@ import HeroCTA from "./components/HeroCTA";
 
 export const metadata: Metadata = {
   title: "Tobias Heeringa — Product Designer",
-  description: "Sydney-based Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
+  description: "Melbourne-based Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
 };
 
 const projects = [

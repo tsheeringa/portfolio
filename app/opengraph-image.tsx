@@ -95,7 +95,7 @@ export default async function Image() {
               fontFamily: "sans-serif",
             }}
           >
-            Product Designer — Sydney
+            Product Designer — Melbourne
           </div>
         </div>
       </div>
