@@ -73,7 +73,7 @@ const projects = [
 
 function Hero() {
   return (
-    <section className="relative w-screen h-screen overflow-hidden">
+    <section className="relative w-full h-screen overflow-hidden">
       {/* Background — served as-is, no Next.js processing */}
       <Image
         src="/images/homepage_hero_background.webp"
