@@ -30,7 +30,7 @@ export default function AboutPage() {
       <Nav />
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
-      <section className="relative w-screen h-screen overflow-hidden">
+      <section className="relative w-screen min-h-screen overflow-hidden">
         <Image
           src="/images/about/about_bg.webp"
           alt=""
@@ -42,10 +42,10 @@ export default function AboutPage() {
 
         {/* Desktop */}
         <div
-          className="absolute inset-0 z-10 hidden md:grid"
+          className="relative z-10 hidden md:grid min-h-screen"
           style={{ gridTemplateColumns: "55fr 45fr" }}
         >
-          <div className="flex flex-col justify-center gap-[36px]" style={{ paddingLeft: "7vw" }}>
+          <div className="flex flex-col justify-center gap-[36px] pt-[160px] pb-[80px]" style={{ paddingLeft: "7vw" }}>
             <div className="flex flex-col gap-[24px] text-[#fccf9a]">
               <h1
                 style={{
@@ -57,16 +57,48 @@ export default function AboutPage() {
               >
                 I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
-              <p
-                style={{
-                  fontFamily: "var(--font-overused-grotesk)",
-                  fontWeight: 300,
-                  fontSize: "clamp(1rem, 1.5vw, 1.5rem)",
-                  lineHeight: "180%",
-                }}
-              >
-                My design is guided by a strong curiosity and desire to do great work. A capable generalist, I thrive on tackling diverse design challenges. Give me a problem, and I&apos;ll solve it efficiently, creatively, and with a sharp eye for detail. I&apos;m passionate about social impact and sustainability, and I bring a collaborative, respectful approach to every team I join.
-              </p>
+              <div className="flex flex-col gap-[16px]">
+                <p
+                  style={{
+                    fontFamily: "var(--font-overused-grotesk)",
+                    fontWeight: 300,
+                    fontSize: "clamp(1rem, 1.5vw, 1.5rem)",
+                    lineHeight: "180%",
+                  }}
+                >
+                  I&apos;m a Senior Product Designer delivering impactful work for businesses and users. I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. My career ambition is to influence positive social and environmental changes through great design.
+                </p>
+                <p
+                  style={{
+                    fontFamily: "var(--font-overused-grotesk)",
+                    fontWeight: 300,
+                    fontSize: "clamp(1rem, 1.5vw, 1.5rem)",
+                    lineHeight: "180%",
+                  }}
+                >
+                  I specialise in strategic UX/UI design craft and have 5+ years of experience across agency, startup, enterprise, and freelance environments. I&apos;m skilled in the full design process, from user research and wire-framing to high-fidelity prototyping, stakeholder management and delivery.
+                </p>
+                <p
+                  style={{
+                    fontFamily: "var(--font-overused-grotesk)",
+                    fontWeight: 300,
+                    fontSize: "clamp(1rem, 1.5vw, 1.5rem)",
+                    lineHeight: "180%",
+                  }}
+                >
+                  I&apos;m proficient in designing desktop and mobile web products and apps. I&apos;m highly capable with Figma and I have integrated AI tooling into my design workflow. I&apos;ve worked across Agile software delivery environments in collaboration with developers, product owners and executives.
+                </p>
+                <p
+                  style={{
+                    fontFamily: "var(--font-overused-grotesk)",
+                    fontWeight: 300,
+                    fontSize: "clamp(1rem, 1.5vw, 1.5rem)",
+                    lineHeight: "180%",
+                  }}
+                >
+                  I always aim to place user, business and development needs at the centre of my practice and I bring a collaborative, respectful approach to every team I join.
+                </p>
+              </div>
             </div>
           </div>
           <div className="relative flex items-end justify-center">
@@ -84,18 +116,38 @@ export default function AboutPage() {
         </div>
 
         {/* Mobile */}
-        <div className="absolute inset-0 z-10 flex flex-col md:hidden">
+        <div className="relative z-10 flex flex-col md:hidden min-h-screen">
           <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
             <div className="flex flex-col gap-[20px] font-serif font-light text-[#fccf9a] tracking-[1px]">
               <h1 className="text-[30px] leading-[1.4]">
                 I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
-              <p
-                className="text-[#fccf9a] text-[16px] leading-[1.8]"
-                style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
-              >
-                My design is guided by a strong curiosity and desire to do great work. A capable generalist, I thrive on tackling diverse design challenges. Give me a problem, and I&apos;ll solve it efficiently, creatively, and with a sharp eye for detail. I&apos;m passionate about social impact and sustainability, and I bring a collaborative, respectful approach to every team I join.
-              </p>
+              <div className="flex flex-col gap-[12px]">
+                <p
+                  className="text-[#fccf9a] text-[16px] leading-[1.8]"
+                  style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
+                >
+                  I&apos;m a Senior Product Designer delivering impactful work for businesses and users. I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. My career ambition is to influence positive social and environmental changes through great design.
+                </p>
+                <p
+                  className="text-[#fccf9a] text-[16px] leading-[1.8]"
+                  style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
+                >
+                  I specialise in strategic UX/UI design craft and have 5+ years of experience across agency, startup, enterprise, and freelance environments. I&apos;m skilled in the full design process, from user research and wire-framing to high-fidelity prototyping, stakeholder management and delivery.
+                </p>
+                <p
+                  className="text-[#fccf9a] text-[16px] leading-[1.8]"
+                  style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
+                >
+                  I&apos;m proficient in designing desktop and mobile web products and apps. I&apos;m highly capable with Figma and I have integrated AI tooling into my design workflow. I&apos;ve worked across Agile software delivery environments in collaboration with developers, product owners and executives.
+                </p>
+                <p
+                  className="text-[#fccf9a] text-[16px] leading-[1.8]"
+                  style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
+                >
+                  I always aim to place user, business and development needs at the centre of my practice and I bring a collaborative, respectful approach to every team I join.
+                </p>
+              </div>
             </div>
           </div>
           <div className="flex justify-center items-end" style={{ height: "45vh" }}>
