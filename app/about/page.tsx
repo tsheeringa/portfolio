@@ -197,7 +197,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light flex-1" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-                As a Product Designer within Mable&apos;s Customer Experience Team, I was focused on driving design-led, customer-centric solutions that enhance user satisfaction and strengthen Mable&apos;s differentiation and growth. My role involved championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design.
+                As a Product Designer within Mable&apos;s Customer Experience Team, I was focused on driving design-led, customer-centric solutions that enhanced user satisfaction and strengthened Mable&apos;s differentiation and growth. My role involved championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design. My focus was primarily across improving job posting and onboarding flows, as well as enhancing the information architecture of user dashboards and financial data.
               </p>
             </div>
 
