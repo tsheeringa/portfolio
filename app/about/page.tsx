@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Melbourne-based Product Designer with a passion for social impact, sustainability, and human-centred design.",
+  description: "Melbourne-based Senior Product Designer with a passion for social impact, sustainability, and human-centred design.",
 };
 
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
                   lineHeight: 1.4,
                 }}
               >
-                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 style={{
@@ -65,7 +65,7 @@ export default function AboutPage() {
                   lineHeight: "180%",
                 }}
               >
-                My design is guided by a strong curiosity and desire to do great work. A capable generalist, I thrive on tackling diverse design challenges. Give me a problem, and I&apos;ll solve it efficiently, creatively, and with a sharp eye for detail. I&apos;m passionate about social impact and sustainability, and I bring a collaborative, respectful approach to every team I join.
+                I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I specialise in strategic UX/UI design craft and always aim to place user, business and development needs at the centre of my practice. My ambition is to influence positive social and environmental changes through great design.
               </p>
             </div>
           </div>
@@ -88,13 +88,13 @@ export default function AboutPage() {
           <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
             <div className="flex flex-col gap-[20px] font-serif font-light text-[#fccf9a] tracking-[1px]">
               <h1 className="text-[30px] leading-[1.4]">
-                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 className="text-[#fccf9a] text-[16px] leading-[1.8]"
                 style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
               >
-                My design is guided by a strong curiosity and desire to do great work. A capable generalist, I thrive on tackling diverse design challenges. Give me a problem, and I&apos;ll solve it efficiently, creatively, and with a sharp eye for detail. I&apos;m passionate about social impact and sustainability, and I bring a collaborative, respectful approach to every team I join.
+                I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I specialise in strategic UX/UI design craft and always aim to place user, business and development needs at the centre of my practice. My ambition is to influence positive social and environmental changes through great design.
               </p>
             </div>
           </div>
@@ -155,6 +155,34 @@ export default function AboutPage() {
 
           <div className="flex flex-col gap-[60px]">
 
+            {/* Today */}
+            <div className="flex flex-col lg:flex-row gap-[24px] lg:gap-[80px] items-start">
+              <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
+                <Image src="/images/about/logo_today.webp" alt="Today" width={144} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
+                <div className="flex flex-col gap-[4px]">
+                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Senior Product Designer
+                  </p>
+                  <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                    August 2026 – Present
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-[16px] flex-1">
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  I&apos;m currently a Senior Product Designer at Today, a design and technology studio that partners with commercial, government and nonprofit organisations to create socially innovative products and services.
+                </p>
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  In this role, I&apos;m working with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spans public facing interactive web content that helps members understand how the policy changes affect them, through to internal member experiences that allow users to reduce the impact on their cover.
+                </p>
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  This has involved defining service direction with stakeholders, mapping user journeys and wireframes for concept testing with members, refining concepts into production-ready designs, and supporting the team through delivery.
+                </p>
+              </div>
+            </div>
+
+            <Divider />
+
             {/* Mable */}
             <div className="flex flex-col lg:flex-row gap-[24px] lg:gap-[80px] items-start">
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
@@ -169,7 +197,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light flex-1" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-                As a Product Designer within Mable&apos;s Customer Experience Team, I was focused on driving design-led, customer-centric solutions that enhance user satisfaction and strengthen Mable&apos;s differentiation and growth. My role involved championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design.
+                As a Product Designer within Mable&apos;s Customer Experience Team, I was focused on driving design-led, customer-centric solutions that enhanced user satisfaction and strengthened Mable&apos;s differentiation and growth. My role involved championing customer needs and applying high-level design disciplines, including User Experience &amp; Research (UX), User Interface Design (UI), and Service Design. My focus was primarily across improving job posting and onboarding flows, as well as enhancing the information architecture of user dashboards and financial data.
               </p>
             </div>
 

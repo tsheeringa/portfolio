@@ -20,7 +20,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
             className="text-[#fccf9a]/50 text-[14px] tracking-[1px]"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
-            Product Designer — Melbourne
+            Senior Product Designer — Melbourne
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 Email
               </a>
               <a
-                href="/Tobias-Heeringa-Product-Designer.pdf"
+                href="/Tobias-Heeringa-Senior-Product-Designer-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"

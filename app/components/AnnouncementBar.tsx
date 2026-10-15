@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 
 const BAR_HEIGHT = 36;
 const SESSION_KEY = "announcement-dismissed";
-// Only hide the bar once the user has actually scrolled past it
-const SCROLL_THRESHOLD = BAR_HEIGHT;
+// Hide the bar as soon as scrolling starts, in step with the nav's dark fade
+// (Nav shows it at scrollY > 0); otherwise the translucent bar sits over the fade.
+const SCROLL_THRESHOLD = 1;
 
 export default function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(true);

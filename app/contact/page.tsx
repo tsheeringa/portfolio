@@ -51,7 +51,7 @@ export default function ContactPage() {
             LinkedIn
           </a>
           <a
-            href="/Tobias-Heeringa-Product-Designer.pdf"
+            href="/Tobias-Heeringa-Senior-Product-Designer-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"

@@ -7,8 +7,8 @@ import FadeUp from "./components/FadeUp";
 import HeroCTA from "./components/HeroCTA";
 
 export const metadata: Metadata = {
-  title: "Tobias Heeringa — Product Designer",
-  description: "Melbourne-based Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
+  title: "Tobias Heeringa — Senior Product Designer",
+  description: "Melbourne-based Senior Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
 };
 
 const projects = [
@@ -99,14 +99,14 @@ function Hero() {
               Tobias Heeringa
             </h1>
             <h2 style={{ fontSize: "clamp(2.5rem, 5.5vw, 6rem)", lineHeight: 1.1 }}>
-              Product Designer
+              Senior Product Designer
             </h2>
           </div>
           <p
             className="text-[#fccf9a] text-[24px] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)", lineHeight: 1.8, maxWidth: "clamp(300px, 60vw, 782px)" }}
           >
-            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a mid-senior role where all three matter.
+            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
           <HeroCTA
             className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[rgba(252,207,154,0.2)] transition-colors"
@@ -116,8 +116,10 @@ function Hero() {
           </HeroCTA>
         </div>
 
-        {/* Right column: headshot anchored to bottom, fluid height */}
-        <div className="relative flex items-end justify-center">
+        {/* Right column: headshot anchored to bottom, sized by viewport height.
+            When the column is narrower than the photo, "safe center" pins it left
+            and it bleeds off the right edge; 156cqw caps the crop at ~25% of its width. */}
+        <div className="@container relative flex items-end" style={{ justifyContent: "safe center" }}>
           <Image
             src="/images/homepage_hero_headshot.webp"
             alt="Tobias Heeringa"
@@ -125,8 +127,8 @@ function Hero() {
             height={990}
             priority
             unoptimized
-            className="w-auto object-contain object-bottom"
-            style={{ height: "clamp(700px, 95vh, 1300px)" }}
+            className="w-auto max-w-none shrink-0 object-contain object-bottom"
+            style={{ height: "min(max(700px, 95vh), 1300px, 156cqw)" }}
           />
         </div>
       </div>
@@ -136,13 +138,13 @@ function Hero() {
         <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
           <div className="flex flex-col gap-2 font-serif font-light text-[#fccf9a] tracking-[1px]">
             <h1 className="text-[40px] leading-[1.1]">Tobias Heeringa</h1>
-            <h2 className="text-[52px] leading-[1.1]">Product Designer</h2>
+            <h2 className="text-[52px] leading-[1.1]">Senior Product Designer</h2>
           </div>
           <p
             className="text-[#fccf9a] text-[18px]"
             style={{ fontFamily: "var(--font-overused-grotesk)", lineHeight: 1.8, maxWidth: "100%" }}
           >
-            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a mid-senior role where all three matter.
+            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
           <HeroCTA
             className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
