@@ -30,7 +30,7 @@ export default function AboutPage() {
       <Nav />
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
-      <section className="relative w-screen h-screen overflow-hidden">
+      <section className="relative w-full h-screen overflow-hidden">
         <Image
           src="/images/about/about_bg.webp"
           alt=""
