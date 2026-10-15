@@ -173,7 +173,7 @@ export default function AboutPage() {
                   I&apos;m currently a Senior Product Designer at Today, a design and technology studio that partners with commercial, government and nonprofit organisations to create socially innovative products and services.
                 </p>
                 <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-                  In this role, I&apos;m working with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spans public facing interactive web content that helps members understand how the policy affects them, through to internal member experiences that allow users to reduce the impact on their cover.
+                  In this role, I&apos;m working with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spans public facing interactive web content that helps members understand how the policy changes affect them, through to internal member experiences that allow users to reduce the impact on their cover.
                 </p>
                 <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                   This has involved defining service direction with stakeholders, mapping user journeys and wireframes for concept testing with members, refining concepts into production-ready designs, and supporting the team through delivery.
