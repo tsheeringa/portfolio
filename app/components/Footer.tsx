@@ -45,7 +45,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 Email
               </a>
               <a
-                href="/Tobias-Heeringa-Product-Designer.pdf"
+                href="/Tobias-Heeringa-Senior-Product-Designer-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
