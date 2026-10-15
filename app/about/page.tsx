@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Melbourne-based Product Designer with a passion for social impact, sustainability, and human-centred design.",
+  description: "Melbourne-based Senior Product Designer with a passion for social impact, sustainability, and human-centred design.",
 };
 
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
                   lineHeight: 1.4,
                 }}
               >
-                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 style={{
@@ -88,7 +88,7 @@ export default function AboutPage() {
           <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
             <div className="flex flex-col gap-[20px] font-serif font-light text-[#fccf9a] tracking-[1px]">
               <h1 className="text-[30px] leading-[1.4]">
-                I&apos;m a Melbourne-based Product Designer crafting impactful experiences for businesses and users.
+                I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p
                 className="text-[#fccf9a] text-[16px] leading-[1.8]"
@@ -154,6 +154,34 @@ export default function AboutPage() {
           </div>
 
           <div className="flex flex-col gap-[60px]">
+
+            {/* Today */}
+            <div className="flex flex-col lg:flex-row gap-[24px] lg:gap-[80px] items-start">
+              <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
+                <Image src="/images/about/logo_today.webp" alt="Today" width={144} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
+                <div className="flex flex-col gap-[4px]">
+                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Senior Product Designer
+                  </p>
+                  <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                    August 2026 – Present
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-col gap-[16px] flex-1">
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  I&apos;m a Senior Product Designer at Today, a design and technology studio that partners with commercial, government and nonprofit organisations to create socially innovative products and services.
+                </p>
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  I&apos;m currently working with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spans public facing interactive web content that helps members understand how the changes affect them, through to internal member services experiences that allow the insurer to actively reduce costs for members.
+                </p>
+                <p className="text-[#fff5ed] text-[18px] leading-[1.8] font-light" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
+                  This has involved defining service direction with stakeholders, mapping user journeys and wireframes for concept testing with members, refining concepts into production-ready designs, and supporting the team through delivery.
+                </p>
+              </div>
+            </div>
+
+            <Divider />
 
             {/* Mable */}
             <div className="flex flex-col lg:flex-row gap-[24px] lg:gap-[80px] items-start">
