@@ -74,7 +74,7 @@ export default function CircuitiPage() {
         "Product strategy", "Stakeholder management",
       ]}
       brief="Circular economy startups struggle to make business connections with corporates, who also struggle to procure new sustainable suppliers efficiently. Circuiti existed to solve this, and we needed a digital MVP tool to support our work with clients and customers, meet grant needs, and showcase to investors and stakeholders."
-      process="I initiated market and product discovery before designing and deploying a live MVP. I lead everything from 0 to 1. I conducted competitor analysis and user research. I developed low to high fidelity prototypes in Figma and then built the MVP in Bubble.io."
+      process="I initiated market and product discovery before designing and deploying a live MVP. I led everything from 0 to 1. I conducted competitor analysis and user research. I developed low to high fidelity prototypes in Figma and then built the MVP in Bubble.io."
       outcome="The MVP contributed to a successful funding round that brought additional capital into the business. The product's development showcased Circuiti's vision and potential, reinforcing confidence in the company's direction."
       reflection="Leading a product from zero to one as a sole designer taught me to be adaptable. The biggest challenge was balancing stakeholder expectations, timeline, budget and business focus. If I were to do it again, I'd advocate to the Circuiti leadership to get early users onto the platform earlier."
       screenCards={screenCards}
