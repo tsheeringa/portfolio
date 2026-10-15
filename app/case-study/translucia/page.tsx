@@ -11,7 +11,7 @@ const screenCards: ScreenCardData[] = [];
 const workSections: WorkSectionData[] = [
   {
     heading: "Leading UX from concept to delivery.",
-    body: "Being responsible for UX decision making from the beginning to the end enabled me to maintain a constant and reassuring design presence for the team while also providing space to observe and learn. I lead UX by creating all low fidelity wireframes, analysing other metaverse platforms and concepting early iterations of website designs and user flows such as a wallet signup and character creation experience.",
+    body: "Being responsible for UX decision making from the beginning to the end enabled me to maintain a constant and reassuring design presence for the team while also providing space to observe and learn. I led UX by creating all low fidelity wireframes, analysing other metaverse platforms and concepting early iterations of website designs and user flows such as a wallet signup and character creation experience.",
     imageSrc: "/images/translucia/translucia-wireframes.webp",
     imageBg: "#1a1a1a",
   },

@@ -35,7 +35,7 @@ export default function HomemadePage() {
         "AI-assisted design",
         "Figma",
         "Claude Code",
-        "Wire-framing",
+        "Wireframing",
         "Prototyping",
         "Research",
         "Information architecture",
