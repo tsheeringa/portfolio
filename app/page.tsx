@@ -116,8 +116,10 @@ function Hero() {
           </HeroCTA>
         </div>
 
-        {/* Right column: headshot anchored to bottom, fluid height */}
-        <div className="relative flex items-end justify-center">
+        {/* Right column: headshot anchored to bottom, sized by viewport height.
+            When the column is narrower than the photo, "safe center" pins it left
+            and it bleeds off the right edge; 156cqw caps the crop at ~25% of its width. */}
+        <div className="@container relative flex items-end" style={{ justifyContent: "safe center" }}>
           <Image
             src="/images/homepage_hero_headshot.webp"
             alt="Tobias Heeringa"
@@ -125,8 +127,8 @@ function Hero() {
             height={990}
             priority
             unoptimized
-            className="w-auto object-contain object-bottom"
-            style={{ height: "clamp(700px, 95vh, 1300px)" }}
+            className="w-auto max-w-none shrink-0 object-contain object-bottom"
+            style={{ height: "min(max(700px, 95vh), 1300px, 156cqw)" }}
           />
         </div>
       </div>
