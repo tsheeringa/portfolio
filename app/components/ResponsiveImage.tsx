@@ -12,12 +12,18 @@ export default function ResponsiveImage({ priority, loading, alt, ...props }: Im
 
   if (!phoneSrc) return <Image priority={priority} loading={loading} alt={alt} {...props} />;
 
-  // `priority` would preload the full-size file on phones too, so load eagerly
-  // instead: the <picture> is in the initial HTML, so it's still found early.
+  // `priority` would preload the full-size file on phones too, so instead load
+  // eagerly at high priority: the <picture> is in the initial HTML, so the
+  // browser still finds it early and fetches the right size for the screen.
   return (
     <picture style={{ display: "contents" }}>
       <source media={PHONE_QUERY} srcSet={encodeURI(phoneSrc)} />
-      <Image loading={priority ? "eager" : loading} alt={alt} {...props} />
+      <Image
+        loading={priority ? "eager" : loading}
+        fetchPriority={priority ? "high" : props.fetchPriority}
+        alt={alt}
+        {...props}
+      />
     </picture>
   );
 }
