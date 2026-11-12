@@ -13,9 +13,7 @@ const withGrain = (grain: string): React.CSSProperties => ({
 
 const variants: [string, React.CSSProperties][] = [
   ["Live image (.webp)", { backgroundImage: 'url("/images/homemade/hm-hero-background.webp")', backgroundSize: "cover", backgroundPosition: "center" }],
-  ["SVG + grey grain", withGrain("grain-grey")],
-  ["SVG + subtle colour grain", withGrain("grain-subtle")],
-  ["SVG + Figma multitone grain", withGrain("grain-multitone")],
+  ["SVG + multitone grain (larger, stronger)", withGrain("grain")],
 ];
 
 const label = "text-[#fccf9a] text-[13px] tracking-[2px] uppercase mb-[8px]";
@@ -23,7 +21,7 @@ const label = "text-[#fccf9a] text-[13px] tracking-[2px] uppercase mb-[8px]";
 export default function GradientTest() {
   return (
     <main className="bg-[#00030c] text-[#fff5ed] min-h-screen px-6 md:px-16 py-[60px] flex flex-col gap-[56px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
-      <h1 className="text-[#fccf9a] text-[28px]" style={{ fontFamily: "var(--font-nyght-serif)" }}>Homemade gradient: live image vs SVG + grain options</h1>
+      <h1 className="text-[#fccf9a] text-[28px]" style={{ fontFamily: "var(--font-nyght-serif)" }}>Homemade gradient: live image vs SVG</h1>
 
       <section className="flex flex-col gap-[16px]">
         <p className={label}>Card size (600 × 378)</p>
