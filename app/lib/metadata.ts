@@ -35,6 +35,7 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    alternates: { canonical: path },
     openGraph: { ...baseOpenGraph, title: fullTitle, description, url: path, images: [shareImage] },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage] },
   };

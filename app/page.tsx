@@ -173,9 +173,32 @@ function Hero() {
 }
 
 
+// Structured data so search engines can show who Toby is (name, role, location, LinkedIn)
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Tobias Heeringa",
+  jobTitle: "Senior Product Designer",
+  url: "https://tobiasheeringa.com",
+  image: "https://tobiasheeringa.com/opengraph-image.png",
+  worksFor: { "@type": "Organization", name: "Today" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Melbourne",
+    addressRegion: "VIC",
+    addressCountry: "AU",
+  },
+  sameAs: ["https://www.linkedin.com/in/tobias-heeringa/"],
+  knowsAbout: ["Product design", "UX design", "UI design", "Service design", "User research"],
+};
+
 export default function Home() {
   return (
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
+      />
       <Nav />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <Hero />
