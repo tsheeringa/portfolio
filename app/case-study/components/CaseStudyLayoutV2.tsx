@@ -443,7 +443,7 @@ export default function CaseStudyLayoutV2({
       <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
         <a
           href="/#projects"
-          className="text-[#fccf9a]/50 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
+          className="text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           ← All case studies

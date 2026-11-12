@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import CaseStudyLayoutV1, {
   type ScreenCardData,
   type WorkSectionData,
@@ -31,10 +32,11 @@ const workSections: WorkSectionData[] = [
 ];
 
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Translucia",
   description: "A universe on a scale like no other — UX design for Translucia's metaverse entertainment platform.",
-};
+  path: "/case-study/translucia",
+});
 
 export default function TransluciaPage() {
   return (

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How I Rebuilt My Portfolio With Claude",
-  description:
-    "From a WordPress site to a high-fidelity portfolio built in Figma, coded with Claude and shipped on Cloudflare.",
-};
+  description: "From a WordPress site to a high-fidelity portfolio built in Figma, coded with Claude and shipped on Cloudflare.",
+  path: "/how-i-built-this",
+});
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch with Tobias Heeringa — open to new product design opportunities.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

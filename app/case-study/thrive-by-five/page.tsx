@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import CaseStudyLayout, {
   type ScreenCardData,
   type WorkSectionData,
 } from "../components/CaseStudyLayoutV1";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Thrive By Five",
   description: "Providing culturally relevant educational resources for parents of infant children.",
-};
+  path: "/case-study/thrive-by-five",
+});
 
 const screenCards: ScreenCardData[] = [
   {

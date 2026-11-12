@@ -17,7 +17,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
             Tobias Heeringa
           </p>
           <p
-            className="text-[#fccf9a]/50 text-[14px] tracking-[1px]"
+            className="text-[#fccf9a]/60 text-[14px] tracking-[1px]"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Senior Product Designer — Melbourne
@@ -56,7 +56,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
             </div>
           )}
           <p
-            className="text-[#fccf9a]/30 text-[13px]"
+            className="text-[#fccf9a]/60 text-[13px]"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             © Tobias Heeringa {new Date().getFullYear()}
