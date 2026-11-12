@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
+import ResponsiveImage from "../components/ResponsiveImage";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 
@@ -39,6 +40,7 @@ export default function AboutPage() {
           alt=""
           fill
           priority
+          fetchPriority="high"
           unoptimized
           className="object-cover object-center"
         />
@@ -73,7 +75,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative flex items-end justify-center">
-            <Image
+            <ResponsiveImage
               src="/images/about/about_hero.webp"
               alt="Tobias Heeringa"
               width={844}
@@ -102,7 +104,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="flex justify-center items-end" style={{ height: "45vh" }}>
-            <Image
+            <ResponsiveImage
               src="/images/about/about_hero.webp"
               alt="Tobias Heeringa"
               width={844}

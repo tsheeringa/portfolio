@@ -1,23 +1,28 @@
 "use client";
-import { motion, MotionConfig } from "framer-motion";
+import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { usePathname } from "next/navigation";
 
-// Fades each page in on arrival. There's deliberately no exit animation: with
-// client-side navigation the App Router swaps in the new page's content before
-// an exit could run, so the new page would fade out and then back in.
+// Fades each page in when navigating between pages (the "page-enter" animation
+// in globals.css). The first page load deliberately doesn't fade: Chrome holds
+// the first frame until something visible has painted, so starting the page at
+// (near-)zero opacity left phones on a white screen for ~2s and delayed LCP.
+// Keying on the pathname remounts the wrapper, so the fade replays on every
+// client-side navigation. There's no exit animation: the App Router swaps in
+// the new page before an exit could run.
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // Track whether we've navigated since the first load (updated during render,
+  // React's pattern for adjusting state when a value changes)
+  const [route, setRoute] = useState({ pathname, navigated: false });
+  if (route.pathname !== pathname) setRoute({ pathname, navigated: true });
+
   return (
-    // reducedMotion="user" drops movement (keeps fades) for visitors who prefer reduced motion
+    // reducedMotion="user" drops framer-motion movement (keeps fades) for visitors who prefer reduced motion
     <MotionConfig reducedMotion="user">
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-      >
+      <div key={pathname} className={route.navigated ? "page-enter" : undefined}>
         {children}
-      </motion.div>
+      </div>
     </MotionConfig>
   );
 }

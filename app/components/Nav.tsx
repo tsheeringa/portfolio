@@ -85,7 +85,8 @@ window.addEventListener("scroll", onScroll, { passive: true });
       {/* Persistent header bar — always on top */}
       <header
         className="fixed left-0 right-0 z-50 flex items-center justify-between px-4 md:px-16 py-5"
-        style={{ top: "var(--bar-height, 0px)", transition: "top 0.3s ease" }}
+        // transform rather than top so the slide is GPU-composited (smoother, no layout work)
+        style={{ top: 0, transform: "translateY(var(--bar-height, 0px))", transition: "transform 0.3s ease" }}
       >
         <div
           aria-hidden="true"

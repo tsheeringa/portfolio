@@ -4,6 +4,7 @@ import { type ReactNode, useRef, useCallback } from "react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
+import ResponsiveImage from "../../components/ResponsiveImage";
 import LightboxImage from "../../components/LightboxImage";
 import { prefersReducedMotion } from "../../lib/motion";
 
@@ -368,6 +369,7 @@ export default function CaseStudyLayoutV2({
             fill
             unoptimized
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
         ) : (
@@ -380,7 +382,7 @@ export default function CaseStudyLayoutV2({
         {/* Mobile: mockup only */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
           {heroMockupSrc ? (
-            <Image
+            <ResponsiveImage
               src={heroMockupSrc}
               alt={heroMockupAlt}
               width={heroMockupWidth}
@@ -419,7 +421,7 @@ export default function CaseStudyLayoutV2({
             {/* Right col — mockup, centred or bottom-anchored */}
             <div className={`flex justify-center ${heroMockupDesktopBottomAnchor ? "items-end self-stretch" : "items-center"}`}>
               {heroMockupSrc ? (
-                <Image
+                <ResponsiveImage
                   src={heroMockupSrc}
                   alt={heroMockupAlt}
                   width={heroMockupWidth}
@@ -527,7 +529,7 @@ export default function CaseStudyLayoutV2({
               className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
-              View Case Study
+              View Case Study<span className="sr-only">: {nextProjectTitle}</span>
             </Link>
           </div>
         </section>
