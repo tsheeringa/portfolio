@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -85,14 +86,14 @@ export default function ProjectCard({ name, description, href, bgSrc, mockupSrc,
             {description}
           </p>
         </div>
-        <a
+        <Link
           href={href}
           onClick={(e) => e.stopPropagation()}
           className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           View Case Study
-        </a>
+        </Link>
       </div>
     </div>
   );

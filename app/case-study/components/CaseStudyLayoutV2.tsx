@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { type ReactNode, useRef, useCallback } from "react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
@@ -444,13 +445,13 @@ export default function CaseStudyLayoutV2({
       </section>
 
       <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
-        <a
+        <Link
           href="/#projects"
           className="inline-block py-[4px] -my-[4px] text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           ← All case studies
-        </a>
+        </Link>
       </div>
 
       {/* ── Title / intro section ────────────────────────────────────────── */}
@@ -521,13 +522,13 @@ export default function CaseStudyLayoutV2({
                 {nextProjectTitle}
               </h2>
             </div>
-            <a
+            <Link
               href={nextProjectHref}
               className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
               View Case Study
-            </a>
+            </Link>
           </div>
         </section>
       )}

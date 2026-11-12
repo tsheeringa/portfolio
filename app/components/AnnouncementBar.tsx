@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const BAR_HEIGHT = 36;
@@ -79,13 +80,13 @@ export default function AnnouncementBar() {
         }}
       >
         This portfolio was designed by me and built using Claude —{" "}
-        <a
+        <Link
           href="/how-i-built-this"
           // Padding with matching negative margin enlarges the tap area without moving the text
           style={{ color: "#fccf9a", textDecoration: "underline", textUnderlineOffset: "3px", display: "inline-block", padding: "4px 2px", margin: "-4px -2px" }}
         >
           see how →
-        </a>
+        </Link>
       </p>
 
       <button
