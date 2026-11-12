@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "./lib/metadata";
 import Image from "next/image";
+import ResponsiveImage from "./components/ResponsiveImage";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ProjectCard from "./components/ProjectCard";
@@ -83,6 +84,7 @@ function Hero() {
         alt=""
         fill
         priority
+        fetchPriority="high"
         unoptimized
         className="object-cover object-center"
       />
@@ -123,7 +125,7 @@ function Hero() {
             When the column is narrower than the photo, "safe center" pins it left
             and it bleeds off the right edge; 156cqw caps the crop at ~25% of its width. */}
         <div className="@container relative flex items-end" style={{ justifyContent: "safe center" }}>
-          <Image
+          <ResponsiveImage
             src="/images/homepage_hero_headshot.webp"
             alt="Tobias Heeringa"
             width={844}
@@ -157,7 +159,7 @@ function Hero() {
           </HeroCTA>
         </div>
         <div className="flex justify-center items-end" style={{ height: "45vh" }}>
-          <Image
+          <ResponsiveImage
             src="/images/homepage_hero_headshot.webp"
             alt="Tobias Heeringa"
             width={844}

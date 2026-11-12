@@ -92,7 +92,7 @@ export default function ProjectCard({ name, description, href, bgSrc, mockupSrc,
           className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
-          View Case Study
+          View Case Study<span className="sr-only">: {name}</span>
         </Link>
       </div>
     </div>

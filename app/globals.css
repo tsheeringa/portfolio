@@ -25,6 +25,19 @@ h1, h2, h3 {
   box-sizing: border-box;
 }
 
+/* Page fade-in (PageTransition). Uses opacity and transform only, with no
+   fill-mode, so the page stays visible and nothing is left transformed afterwards. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.25s ease-out;
+}
+
 /* Visitors who ask for reduced motion: make transitions and animations
    effectively instant (fade-ups, hover lifts, nav fade). */
 @media (prefers-reduced-motion: reduce) {

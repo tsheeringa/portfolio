@@ -4,6 +4,7 @@ import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
+import ResponsiveImage from "../../components/ResponsiveImage";
 import { useRef, useCallback, useEffect, useState } from "react";
 import Lightbox from "../../components/Lightbox";
 import { useReducedMotion } from "framer-motion";
@@ -516,6 +517,7 @@ export default function CaseStudyLayout({
             fill
             unoptimized
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
         ) : (
@@ -528,7 +530,7 @@ export default function CaseStudyLayout({
         {/* Mobile: mockup only, centred or bottom-anchored */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
           {heroMockupSrc ? (
-            <Image
+            <ResponsiveImage
               src={heroMockupSrc}
               alt={heroMockupAlt}
               width={heroMockupWidth}
@@ -581,7 +583,7 @@ export default function CaseStudyLayout({
             <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end self-stretch" : "items-center"}`}>
               <div>
             {heroMockupSrc ? (
-              <Image
+              <ResponsiveImage
                 src={heroMockupSrc}
                 alt={heroMockupAlt}
                 width={heroMockupWidth}
@@ -712,7 +714,7 @@ export default function CaseStudyLayout({
               className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
-              View Case Study
+              View Case Study<span className="sr-only">: {nextProjectTitle}</span>
             </Link>
           </div>
         </section>
