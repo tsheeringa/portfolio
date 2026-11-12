@@ -7,14 +7,28 @@ export default function Lightbox({ src, alt, onClose }: { src: string; alt: stri
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onCloseRef.current(); };
+    // Move focus into the dialog, and back to whatever opened it on close
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+      // The close button is the only control, so keep Tab on it
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeRef.current?.focus();
+      }
+    };
     document.addEventListener("keydown", handleKey);
     // Lock body scroll
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
+      opener?.focus();
     };
   }, []);
 
@@ -25,6 +39,9 @@ export default function Lightbox({ src, alt, onClose }: { src: string; alt: stri
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
       onPointerDown={() => onCloseRef.current()}
+      role="dialog"
+      aria-modal="true"
+      aria-label={alt ? `Full size image: ${alt}` : "Full size image"}
       style={{
         position: "fixed",
         inset: 0,
@@ -46,7 +63,9 @@ export default function Lightbox({ src, alt, onClose }: { src: string; alt: stri
         style={{ maxWidth: "90vw", maxHeight: "90vh", objectFit: "contain", display: "block" }}
       />
       <button
-        onPointerDown={(e) => { e.stopPropagation(); onCloseRef.current(); }}
+        ref={closeRef}
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={() => onCloseRef.current()}
         aria-label="Close"
         style={{
           position: "absolute",

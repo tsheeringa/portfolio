@@ -57,7 +57,7 @@ export default function CircuitiPage() {
       heroLogoLeft="clamp(40px, 16.5vw, 316px)"
       heroLogoWidthStyle="clamp(200px, 25.3vw, 486px)"
       heroMockupSrc="/images/circuiti/circuiti_hero_image.webp"
-      heroMockupAlt="Circuiti platform mockup"
+      heroMockupAlt="Circuiti platform on a laptop, showing a welcome screen with a founding member badge for the Circular Economy Exchange."
       heroMockupWidth={1132}
       heroMockupHeight={723}
       heroMockupDesktopLeft="clamp(300px, 48.3vw, 928px)"

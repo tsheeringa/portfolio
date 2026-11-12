@@ -23,6 +23,7 @@ export default function MablePage() {
       heroLogoLeft="clamp(40px, 17vw, 333px)"
       heroLogoWidthStyle="clamp(180px, 20vw, 380px)"
       heroMockupSrc="/images/mable/mable-hero-mockup.webp"
+      heroMockupAlt="Mable on a phone, showing the “Diagnoses, conditions or disabilities” step with a search field and selectable condition tags."
       heroMockupDesktopWidthStyle="clamp(300px, 34vw, 520px)"
       heroMockupDesktopBottomAnchor
       heroMockupMobileBottomAnchor

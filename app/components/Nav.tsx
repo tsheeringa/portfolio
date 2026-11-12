@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 const links = ["Home", "About", "Contact"];
 
@@ -22,6 +23,9 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   // Fade-in after mount so CSS transition fires on first open
   useEffect(() => {
@@ -32,6 +36,35 @@ export default function Nav() {
     } else {
       setVisible(false);
     }
+  }, [open]);
+
+  // Keyboard support while the overlay is open: move focus into the menu,
+  // close on Escape (returning focus to the toggle) and keep Tab inside it.
+  useEffect(() => {
+    if (!open) return;
+    const links = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a") ?? []);
+    links()[0]?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = [toggleRef.current, ...links()].filter(Boolean) as HTMLElement[];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   // Lock body scroll while overlay is open
@@ -80,11 +113,12 @@ window.addEventListener("scroll", onScroll, { passive: true });
         </a>
 
         {/* Desktop: pill links */}
-        <nav className="hidden md:flex gap-4">
+        <nav aria-label="Main" className="hidden md:flex gap-4">
           {links.map((label) => (
             <a
               key={label}
               href={linkHrefs[label]}
+              aria-current={pathname === linkHrefs[label] ? "page" : undefined}
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
               className={desktopPillClass}
             >
@@ -95,17 +129,23 @@ window.addEventListener("scroll", onScroll, { passive: true });
 
         {/* Mobile: hamburger / close toggle — sits above overlay */}
         <button
+          ref={toggleRef}
           className="md:hidden text-[#fccf9a] p-2 text-2xl leading-none relative z-[60]"
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
-          {open ? "✕" : "☰"}
+          <span aria-hidden="true">{open ? "✕" : "☰"}</span>
         </button>
       </header>
 
       {/* Full-screen overlay — mobile only */}
       {open && (
-        <div
+        <nav
+          id="mobile-menu"
+          ref={menuRef}
+          aria-label="Main"
           className="md:hidden fixed inset-0 z-[55] flex flex-col items-center justify-center gap-8"
           style={{
             background: "rgba(10, 10, 10, 0.97)",
@@ -117,13 +157,14 @@ window.addEventListener("scroll", onScroll, { passive: true });
             <a
               key={label}
               href={linkHrefs[label]}
+              aria-current={pathname === linkHrefs[label] ? "page" : undefined}
               onClick={() => setOpen(false)}
               className="text-[#fccf9a] text-3xl font-light tracking-[3px] uppercase font-serif hover:opacity-70 transition-opacity"
             >
               {label}
             </a>
           ))}
-        </div>
+        </nav>
       )}
     </>
   );

@@ -44,7 +44,7 @@ export default function EcosystemPage() {
       heroLogoAlt="Ecosystem by Farmwall"
       heroLogoMaxHeight="440px"
       heroMockupSrc="/images/ecosystem/ecosystem%20hero%20image.webp"
-      heroMockupAlt="Ecosystem hero image"
+      heroMockupAlt="Ecosystem by Farmwall app on a phone, showing the community home page with an indoor growing setup and menu."
       heroMockupDesktopWidthStyle="312px"
       heroMockupDesktopLeft="calc(50% + clamp(80px, 9vw, 180px))"
       heroMockupDesktopBottomAnchor

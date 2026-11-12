@@ -177,17 +177,18 @@ export default function Home() {
   return (
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
       <Nav />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <Hero />
 
       <section id="projects" className="max-w-[1440px] mx-auto px-8 md:px-16 py-[150px]">
         <div className="flex flex-col items-center mb-[100px]">
           <FadeUp className="w-fit flex flex-col gap-[16px]">
-            <p
+            <h2
               className="text-[#fff5ed] text-[20px] tracking-[4px] uppercase text-center whitespace-nowrap font-light"
               style={{ fontFamily: "var(--font-overused-grotesk)" }}
             >
               Case Studies
-            </p>
+            </h2>
             <div className="h-px bg-[#fccf9a]/20" />
           </FadeUp>
         </div>
@@ -199,6 +200,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

@@ -40,6 +40,7 @@ export default function HowIBuiltThisPage() {
   return (
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
       <Nav />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="max-w-[860px] mx-auto px-6 md:px-10 pt-[140px] pb-[80px]">
@@ -237,6 +238,8 @@ export default function HowIBuiltThisPage() {
         </section>
 
       </article>
+
+      </main>
 
       <Footer />
     </div>

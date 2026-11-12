@@ -88,7 +88,7 @@ export default function ThriveByFivePage() {
       heroLogoLeft="clamp(40px, 16.5vw, 316px)"
       heroLogoWidthStyle="clamp(200px, 25.3vw, 486px)"
       heroMockupSrc="/images/thrive-by-five/tb5-hero-mockup.webp"
-      heroMockupAlt="Thrive by Five app mockup"
+      heroMockupAlt="Thrive By Five app on a phone, showing a completed “Nutritious meal times” activity with related topics such as caregiver health and relationships."
       heroMockupWidth={792}
       heroMockupHeight={533}
       heroMockupDesktopLeft="clamp(300px, 48.3vw, 928px)"

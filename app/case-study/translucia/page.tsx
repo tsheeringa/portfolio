@@ -51,7 +51,7 @@ export default function TransluciaPage() {
       heroLogoLeft="clamp(40px, 17.55vw, 337px)"
       heroLogoWidthStyle="clamp(180px, 21.82vw, 419px)"
       heroMockupSrc="/images/translucia/translucia-hero-mockup.webp"
-      heroMockupAlt="Translucia website mockup"
+      heroMockupAlt="Translucia website on a laptop, showing the illustrated Sky Island world with links to explore the platform."
       heroMockupWidth={620}
       heroMockupHeight={793}
       heroMockupDesktopWidthStyle="clamp(280px, 32.29vw, 620px)"

@@ -24,6 +24,7 @@ export default function HomemadePage() {
       heroLogoLeft="clamp(16px, 15.7vw, 301px)"
       heroLogoWidthStyle="clamp(180px, 32vw, 613px)"
       heroMockupSrc="/images/homemade/HM_mockup.webp"
+      heroMockupAlt="Homemade customer portal on a laptop, showing the Budget screen with a total across funding streams and individual budget balances."
       heroMockupWidth={743}
       heroMockupHeight={452}
       heroMockupDesktopLeft="calc(50% + clamp(20px, 2vw, 40px))"

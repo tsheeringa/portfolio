@@ -2,6 +2,7 @@
 
 import LightboxImage from "../../components/LightboxImage";
 import { useRef, useCallback } from "react";
+import { prefersReducedMotion } from "../../lib/motion";
 
 function useTilt(multiplier = 8) {
   const ref = useRef<HTMLDivElement>(null);
@@ -9,6 +10,7 @@ function useTilt(multiplier = 8) {
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!ref.current) return;
+      if (prefersReducedMotion()) return;
       if (window.innerWidth < 1024) return;
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       const rect = ref.current.getBoundingClientRect();
