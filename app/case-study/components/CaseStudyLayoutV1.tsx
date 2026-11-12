@@ -5,6 +5,8 @@ import Footer from "../../components/Footer";
 import Image from "next/image";
 import { useRef, useCallback, useEffect, useState } from "react";
 import Lightbox from "../../components/Lightbox";
+import { useReducedMotion } from "framer-motion";
+import { prefersReducedMotion } from "../../lib/motion";
 
 // ─── useTilt hook ─────────────────────────────────────────────────────────────
 
@@ -14,6 +16,7 @@ function useTilt(multiplier = 8) {
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!ref.current) return;
+      if (prefersReducedMotion()) return;
       if (window.innerWidth < 768) return;
       if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
       const rect = ref.current.getBoundingClientRect();
@@ -38,76 +41,95 @@ function useTilt(multiplier = 8) {
 
 function VideoPlayer({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  // "auto" follows the reduced-motion setting until the visitor presses play/pause
+  const [choice, setChoice] = useState<"auto" | "play" | "pause">("auto");
+  const [inView, setInView] = useState(false);
+  const playing = choice === "play" || (choice === "auto" && !reducedMotion);
+  // Only animate while playing and on screen; the loop resumes where it left off
+  const active = playing && inView;
+  const loop = useRef({ direction: 1 as 1 | -1, phase: 0 });
 
   useEffect(() => {
-    if (!videoRef.current) return;
     const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  // Scrubs forward through the video, holds for 2s, scrubs back, holds, repeats
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !active) return;
 
     video.muted = true;
     video.playsInline = true;
 
-    let rafId: number;
-    let timeoutId: ReturnType<typeof setTimeout>;
-    let mounted = true;
+    let rafId = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
     const FPS = 60;
     const BASE_STEP = Math.PI / (2 * FPS);
 
-    function startForward() {
-      if (!mounted) return;
-      let phase = 0;
-      const phaseStep = 1 / (FPS * video.duration);
-      const tick = () => {
-        if (!mounted) return;
-        phase = Math.min(1, phase + phaseStep);
-        video.currentTime = Math.min(
-          video.duration,
-          video.currentTime + BASE_STEP * Math.sin(phase * Math.PI)
-        );
-        if (phase >= 1) {
-          video.currentTime = video.duration;
-          timeoutId = setTimeout(() => { if (mounted) startReverse(); }, 2000);
-        } else {
-          rafId = requestAnimationFrame(tick);
-        }
-      };
-      rafId = requestAnimationFrame(tick);
-    }
+    const tick = () => {
+      if (stopped) return;
+      const state = loop.current;
+      state.phase = Math.min(1, state.phase + 1 / (FPS * video.duration));
+      const step = BASE_STEP * Math.sin(state.phase * Math.PI);
+      video.currentTime =
+        state.direction === 1
+          ? Math.min(video.duration, video.currentTime + step)
+          : Math.max(0, video.currentTime - step);
+      if (state.phase >= 1) {
+        video.currentTime = state.direction === 1 ? video.duration : 0;
+        state.phase = 0;
+        state.direction = state.direction === 1 ? -1 : 1;
+        timeoutId = setTimeout(() => { rafId = requestAnimationFrame(tick); }, 2000);
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
 
-    function startReverse() {
-      if (!mounted) return;
-      let phase = 0;
-      const phaseStep = 1 / (FPS * video.duration);
-      const tick = () => {
-        if (!mounted) return;
-        phase = Math.min(1, phase + phaseStep);
-        video.currentTime = Math.max(
-          0,
-          video.currentTime - BASE_STEP * Math.sin(phase * Math.PI)
-        );
-        if (phase >= 1) {
-          video.currentTime = 0;
-          timeoutId = setTimeout(() => { if (mounted) startForward(); }, 2000);
-        } else {
-          rafId = requestAnimationFrame(tick);
-        }
-      };
-      rafId = requestAnimationFrame(tick);
-    }
+    const start = () => { rafId = requestAnimationFrame(tick); };
+    if (video.readyState >= 1) start();
+    else video.addEventListener("loadedmetadata", start, { once: true });
 
-    const onMetadata = () => { video.currentTime = 0; startForward(); };
-    if (video.readyState >= 1) { onMetadata(); }
-    else { video.addEventListener("loadedmetadata", onMetadata, { once: true }); }
-
-    return () => { mounted = false; cancelAnimationFrame(rafId); clearTimeout(timeoutId); };
-  }, []);
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(timeoutId);
+      video.removeEventListener("loadedmetadata", start);
+    };
+  }, [active]);
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      preload="auto"
-      className="absolute inset-0 w-full h-full object-cover"
-    />
+    <>
+      <video
+        ref={videoRef}
+        src={src}
+        preload="auto"
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <button
+        onClick={() => setChoice(playing ? "pause" : "play")}
+        aria-label={playing ? "Pause animation" : "Play animation"}
+        className="absolute bottom-3 right-3 flex items-center justify-center w-[36px] h-[36px] rounded-full border border-[#fccf9a] bg-[rgba(0,3,12,0.6)] text-[#fccf9a] hover:bg-[rgba(0,3,12,0.8)] transition-colors"
+      >
+        {playing ? (
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <rect x="1.5" y="1" width="3" height="10" rx="0.5" />
+            <rect x="7.5" y="1" width="3" height="10" rx="0.5" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M2.5 1.2v9.6a.5.5 0 0 0 .77.42l7.4-4.8a.5.5 0 0 0 0-.84l-7.4-4.8a.5.5 0 0 0-.77.42Z" />
+          </svg>
+        )}
+      </button>
+    </>
   );
 }
 
@@ -305,7 +327,7 @@ function WorkRow({
   return (
     <div className="flex flex-col lg:flex-row items-start lg:items-center gap-[48px] lg:gap-[clamp(40px,5vw,110px)] w-full">
       <div className="flex flex-col gap-[36px] w-full lg:flex-1 min-w-0">
-        <h3
+        <h2
           className="text-[#fccf9a] leading-[1.5] font-light"
           style={{
             fontFamily: "var(--font-overused-grotesk)",
@@ -314,7 +336,7 @@ function WorkRow({
           }}
         >
           {heading}
-        </h3>
+        </h2>
         <p
           className="text-[#f2f2f2] text-[20px] leading-[1.6]"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
@@ -326,7 +348,6 @@ function WorkRow({
         ref={imageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        onClick={() => imageSrc && !videoSrc && setLightboxOpen(true)}
         className="w-full lg:w-[440px] lg:shrink-0 rounded-[16px] overflow-hidden"
         style={{
           background: imageBg ?? "#1a1a1a",
@@ -340,7 +361,14 @@ function WorkRow({
         {videoSrc ? (
           <VideoPlayer src={videoSrc} />
         ) : imageSrc ? (
-          <Image src={imageSrc} alt={heading} fill unoptimized className="object-cover" />
+          <>
+            <Image src={imageSrc} alt={heading} fill unoptimized className="object-cover" />
+            <button
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`View full size: ${heading}`}
+              style={{ position: "absolute", inset: 0, cursor: "zoom-in", background: "transparent", border: "none" }}
+            />
+          </>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
             <span
@@ -472,6 +500,9 @@ export default function CaseStudyLayout({
   return (
     <div className="bg-[#00030c] text-[#f2f2f2] min-h-screen">
 
+      <Nav />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+
       {/* ── Hero section ────────────────────────────────────────────────── */}
       <section
         className="relative bg-[#000b26]"
@@ -492,8 +523,6 @@ export default function CaseStudyLayout({
             style={{ backgroundColor: heroBgColor }}
           />
         )}
-
-        <Nav />
 
         {/* Mobile: mockup only, centred or bottom-anchored */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
@@ -585,7 +614,7 @@ export default function CaseStudyLayout({
       <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
         <a
           href="/#projects"
-          className="text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
+          className="inline-block py-[4px] -my-[4px] text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           ← All case studies
@@ -687,6 +716,8 @@ export default function CaseStudyLayout({
           </div>
         </section>
       )}
+
+      </main>
 
       <Footer />
     </div>

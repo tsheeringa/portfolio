@@ -59,6 +59,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${nyghtSerif.variable} ${raleway.variable} ${overusedGrotesk.variable}`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] bg-[#00030c] border border-[#fccf9a] rounded-[8px] px-[16px] py-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase"
+          style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        >
+          Skip to content
+        </a>
         <AnnouncementBar />
         <PageTransition>{children}</PageTransition>
       </body>

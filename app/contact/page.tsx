@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen flex flex-col">
       <Nav />
 
-      <main className="flex flex-1 flex-col items-center justify-center px-8 text-center gap-[48px] py-[120px]">
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center px-8 text-center gap-[48px] py-[120px] focus:outline-none">
         <div className="flex flex-col gap-[16px]">
           <h1
             className="text-[#fccf9a] font-light leading-[1.1]"

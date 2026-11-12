@@ -4,11 +4,13 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
 import LightboxImage from "../../components/LightboxImage";
+import { prefersReducedMotion } from "../../lib/motion";
 
 function useTilt(multiplier = 6) {
   const ref = useRef<HTMLDivElement>(null);
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
+    if (prefersReducedMotion()) return;
     if (window.innerWidth < 768) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -350,6 +352,9 @@ export default function CaseStudyLayoutV2({
   return (
     <div className="bg-[#00030c] text-[#f2f2f2] min-h-screen">
 
+      <Nav />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+
       {/* ── Hero section ────────────────────────────────────────────────── */}
       <section
         className="relative bg-[#000b26]"
@@ -370,8 +375,6 @@ export default function CaseStudyLayoutV2({
             style={{ backgroundColor: heroBgColor }}
           />
         )}
-
-        <Nav />
 
         {/* Mobile: mockup only */}
         <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
@@ -443,7 +446,7 @@ export default function CaseStudyLayoutV2({
       <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
         <a
           href="/#projects"
-          className="text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
+          className="inline-block py-[4px] -my-[4px] text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           ← All case studies
@@ -528,6 +531,8 @@ export default function CaseStudyLayoutV2({
           </div>
         </section>
       )}
+
+      </main>
 
       <Footer />
     </div>

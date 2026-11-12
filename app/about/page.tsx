@@ -13,12 +13,12 @@ export const metadata: Metadata = pageMetadata({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p
+    <h2
       className="text-[#fccf9a] text-[13px] tracking-[4px] uppercase"
-      style={{ fontFamily: "var(--font-overused-grotesk)" }}
+      style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 400 }}
     >
       {children}
-    </p>
+    </h2>
   );
 }
 
@@ -30,6 +30,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
       <Nav />
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section className="relative w-full h-screen overflow-hidden">
@@ -162,9 +163,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_today.webp" alt="Today" width={144} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Senior Product Designer
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Senior Product Designer<span className="sr-only">, Today</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     August 2026 – Present
                   </p>
@@ -190,9 +191,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_mable.png" alt="Mable" width={120} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Product Designer
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Product Designer<span className="sr-only">, Mable</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     October 2025 – April 2026
                   </p>
@@ -210,9 +211,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_circuiti.webp" alt="Circuiti" width={120} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Product &amp; Digital Designer
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Product &amp; Digital Designer<span className="sr-only">, Circuiti</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     February 2024 – December 2025
                   </p>
@@ -230,9 +231,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_twobulls.webp" alt="Two Bulls / DEPT®" width={160} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Product Designer
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Product Designer<span className="sr-only">, Two Bulls / DEPT®</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     March 2022 – August 2023
                   </p>
@@ -250,9 +251,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_farmwall.webp" alt="Farmwall" width={120} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Digital Designer
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Digital Designer<span className="sr-only">, Farmwall</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     February 2019 – March 2021
                   </p>
@@ -282,9 +283,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_rmit.webp" alt="RMIT" width={100} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Sustainability and Social Impact Strategy / User Experience Design / User Interface Design
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Sustainability and Social Impact Strategy / User Experience Design / User Interface Design<span className="sr-only">, RMIT</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     RMIT Online — 2021–2023
                   </p>
@@ -302,9 +303,9 @@ export default function AboutPage() {
               <div className="lg:w-[260px] shrink-0 flex flex-col gap-[16px]">
                 <Image src="/images/about/logo_aut.webp" alt="Auckland University of Technology" width={100} height={40} unoptimized className="h-[36px] w-auto object-contain object-left" />
                 <div className="flex flex-col gap-[4px]">
-                  <p className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
-                    Bachelor of Creative Technologies
-                  </p>
+                  <h3 className="text-[#fccf9a] text-[18px]" style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}>
+                    Bachelor of Creative Technologies<span className="sr-only">, Auckland University of Technology</span>
+                  </h3>
                   <p className="text-[#fff5ed]/50 text-[14px]" style={{ fontFamily: "var(--font-overused-grotesk)" }}>
                     Auckland University of Technology — 2015–2017
                   </p>
@@ -318,6 +319,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
     </div>

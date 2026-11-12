@@ -2,11 +2,13 @@
 import Image from "next/image";
 import { useRef, useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
+import { prefersReducedMotion } from "../lib/motion";
 
 function useTilt(multiplier = 5) {
   const ref = useRef<HTMLDivElement>(null);
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
+    if (prefersReducedMotion()) return;
     if (window.innerWidth < 768) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;

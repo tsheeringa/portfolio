@@ -1,12 +1,14 @@
 "use client";
 import { useRef, useCallback } from "react";
 import LightboxImage from "../../components/LightboxImage";
+import { prefersReducedMotion } from "../../lib/motion";
 
 function useTilt(multiplier = 6) {
   const ref = useRef<HTMLDivElement>(null);
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!ref.current) return;
+      if (prefersReducedMotion()) return;
       if (window.innerWidth < 768) return;
       const rect = ref.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;

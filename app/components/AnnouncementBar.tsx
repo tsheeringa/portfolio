@@ -81,7 +81,8 @@ export default function AnnouncementBar() {
         This portfolio was designed by me and built using Claude —{" "}
         <a
           href="/how-i-built-this"
-          style={{ color: "#fccf9a", textDecoration: "underline", textUnderlineOffset: "3px" }}
+          // Padding with matching negative margin enlarges the tap area without moving the text
+          style={{ color: "#fccf9a", textDecoration: "underline", textUnderlineOffset: "3px", display: "inline-block", padding: "4px 2px", margin: "-4px -2px" }}
         >
           see how →
         </a>
@@ -97,7 +98,12 @@ export default function AnnouncementBar() {
           background: "none",
           border: "none",
           cursor: "pointer",
-          padding: "4px",
+          width: "28px",
+          height: "28px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 0,
           flexShrink: 0,
           transition: "color 0.2s ease",
         }}
