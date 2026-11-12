@@ -2,3 +2,15 @@
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Security headers for static files (pages get these from next.config.ts)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Images keep their file names when replaced, so cache for a day and allow a
+# stale copy for a week while the new one is fetched in the background
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
