@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -101,7 +102,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
             pointerEvents: "none",
           }}
         />
-        <a href="/" className="relative z-[60] select-none">
+        <Link href="/" className="relative z-[60] select-none">
           <Image
             src="/images/portfolio_logo.svg"
             alt="Tobias Heeringa"
@@ -110,12 +111,12 @@ window.addEventListener("scroll", onScroll, { passive: true });
             priority
             unoptimized
           />
-        </a>
+        </Link>
 
         {/* Desktop: pill links */}
         <nav aria-label="Main" className="hidden md:flex gap-4">
           {links.map((label) => (
-            <a
+            <Link
               key={label}
               href={linkHrefs[label]}
               aria-current={pathname === linkHrefs[label] ? "page" : undefined}
@@ -123,7 +124,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
               className={desktopPillClass}
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -154,7 +155,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
           }}
         >
           {links.map((label) => (
-            <a
+            <Link
               key={label}
               href={linkHrefs[label]}
               aria-current={pathname === linkHrefs[label] ? "page" : undefined}
@@ -162,7 +163,7 @@ window.addEventListener("scroll", onScroll, { passive: true });
               className="text-[#fccf9a] text-3xl font-light tracking-[3px] uppercase font-serif hover:opacity-70 transition-opacity"
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
       )}

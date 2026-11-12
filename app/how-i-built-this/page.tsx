@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
@@ -228,13 +229,13 @@ export default function HowIBuiltThisPage() {
               The case studies show the design thinking behind the products I've built for clients.
             </p>
           </div>
-          <a
+          <Link
             href="/#projects"
             className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             View case studies
-          </a>
+          </Link>
         </section>
 
       </article>
