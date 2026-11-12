@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Melbourne-based Senior Product Designer with a passion for social impact, sustainability, and human-centred design.",
-};
+  path: "/about",
+});
 
 
 function SectionLabel({ children }: { children: React.ReactNode }) {

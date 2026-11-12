@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import CaseStudyLayoutV1, {
   type ScreenCardData,
   type WorkSectionData,
@@ -29,10 +30,11 @@ const workSections: WorkSectionData[] = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ecosystem by Farmwall",
   description: "Connecting people to nature through educational urban farming and regenerative agriculture content.",
-};
+  path: "/case-study/ecosystem",
+});
 
 export default function EcosystemPage() {
   return (

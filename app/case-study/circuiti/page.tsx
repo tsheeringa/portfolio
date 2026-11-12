@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = {
+import { pageMetadata } from "../../lib/metadata";
+export const metadata: Metadata = pageMetadata({
   title: "Circuiti",
   description: "Supporting circular economy solution procurement to eliminate waste and reduce emissions.",
-};
+  path: "/case-study/circuiti",
+});
 
 
 import CaseStudyLayoutV1, {

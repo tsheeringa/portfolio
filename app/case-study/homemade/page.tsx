@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import LightboxImage from "../../components/LightboxImage";
 import ComparisonGrid from "./ComparisonGrid";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Homemade",
   description: "Redesigning the Homemade customer portal to help older Australians understand their Support at Home funding.",
-};
+  path: "/case-study/homemade",
+});
 import CaseStudyLayoutV2, {
   SectionLabel,
   ContentRow,

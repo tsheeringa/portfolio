@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import CaseStudyLayoutV2, {
   SectionLabel,
   ContentRow,
@@ -7,10 +8,11 @@ import CaseStudyLayoutV2, {
 } from "../components/CaseStudyLayoutV2";
 import LightboxImage from "../../components/LightboxImage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mable",
   description: "Designing an inclusive component for capturing diagnoses, conditions or disabilities in the Mable onboarding and job post creation flow.",
-};
+  path: "/case-study/mable",
+});
 
 export default function MablePage() {
   return (

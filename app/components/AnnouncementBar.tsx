@@ -16,12 +16,7 @@ export default function AnnouncementBar() {
   useEffect(() => {
     const isDismissed = sessionStorage.getItem(SESSION_KEY) === "true";
     if (!isDismissed) {
-      // Reset scroll to top so the bar is always visible on fresh load
-      window.scrollTo(0, 0);
-
       setDismissed(false);
-      setScrolledPast(false);
-      document.documentElement.style.setProperty("--bar-height", `${BAR_HEIGHT}px`);
       requestAnimationFrame(() => setVisible(true));
     }
   }, []);
@@ -29,6 +24,8 @@ export default function AnnouncementBar() {
   useEffect(() => {
     if (dismissed) return;
 
+    // Follow the current scroll position rather than forcing the page to the
+    // top, so Back restores where the visitor was (e.g. the case study list).
     const onScroll = () => {
       const past = window.scrollY >= SCROLL_THRESHOLD;
       setScrolledPast(past);
@@ -38,6 +35,7 @@ export default function AnnouncementBar() {
       );
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [dismissed]);
@@ -93,7 +91,7 @@ export default function AnnouncementBar() {
         onClick={handleDismiss}
         aria-label="Dismiss announcement"
         style={{
-          color: "rgba(252, 207, 154, 0.4)",
+          color: "rgba(252, 207, 154, 0.6)",
           fontSize: "18px",
           lineHeight: 1,
           background: "none",
@@ -104,7 +102,7 @@ export default function AnnouncementBar() {
           transition: "color 0.2s ease",
         }}
         onMouseEnter={(e) => (e.currentTarget.style.color = "#fccf9a")}
-        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(252, 207, 154, 0.4)")}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(252, 207, 154, 0.6)")}
       >
         ×
       </button>

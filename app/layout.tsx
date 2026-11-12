@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "./lib/metadata";
 import localFont from "next/font/local";
 import { Raleway } from "next/font/google";
 import "./globals.css";
@@ -8,9 +9,7 @@ import AnnouncementBar from "./components/AnnouncementBar";
 const nyghtSerif = localFont({
   src: [
     { path: "../fonts/NyghtSerif-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/NyghtSerif-Regular.woff", weight: "400", style: "normal" },
     { path: "../fonts/NyghtSerif-Light.woff2", weight: "300", style: "normal" },
-    { path: "../fonts/NyghtSerif-Light.woff", weight: "300", style: "normal" },
   ],
   variable: "--font-nyght-serif",
   display: "swap",
@@ -26,9 +25,7 @@ const raleway = Raleway({
 const overusedGrotesk = localFont({
   src: [
     { path: "../fonts/OverusedGrotesk-Roman.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/OverusedGrotesk-Roman.woff", weight: "400", style: "normal" },
     { path: "../fonts/OverusedGrotesk-Book.woff2", weight: "300", style: "normal" },
-    { path: "../fonts/OverusedGrotesk-Book.woff", weight: "300", style: "normal" },
   ],
   variable: "--font-overused-grotesk",
   display: "swap",
@@ -43,10 +40,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tobias Heeringa — Senior Product Designer",
     description: "Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.",
-    url: "https://tobiasheeringa.com",
-    siteName: "Tobias Heeringa",
-    locale: "en_AU",
-    type: "website",
+    url: "/",
+    ...baseOpenGraph,
   },
   twitter: {
     card: "summary_large_image",

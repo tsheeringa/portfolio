@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "./lib/metadata";
 import Image from "next/image";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -6,10 +7,12 @@ import ProjectCard from "./components/ProjectCard";
 import FadeUp from "./components/FadeUp";
 import HeroCTA from "./components/HeroCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tobias Heeringa — Senior Product Designer",
   description: "Melbourne-based Senior Product Designer. Case studies across health tech, sustainability, entertainment, and social impact.",
-};
+  path: "/",
+  absoluteTitle: true,
+});
 
 const projects = [
   {
