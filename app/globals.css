@@ -26,10 +26,13 @@ h1, h2, h3 {
 }
 
 /* Page fade-in (PageTransition). Uses opacity and transform only, with no
-   fill-mode, so the page stays visible and nothing is left transformed afterwards. */
+   fill-mode, so the page stays visible and nothing is left transformed afterwards.
+   Starts at 0.01 rather than 0: Chrome doesn't count anything painted at opacity 0
+   towards Largest Contentful Paint, and a composited fade never repaints, so
+   starting at 0 meant the page had no LCP at all. 0.01 looks the same. */
 @keyframes page-enter {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(12px);
   }
 }
