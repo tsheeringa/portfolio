@@ -81,7 +81,7 @@ export default function ThriveByFivePage() {
     <CaseStudyLayout
       // Hero
       hero={{
-        bgSrc: "/images/thrive-by-five/tb5-bg.webp",
+        gradient: "Thrive By Five",
         logo: { src: "/images/thrive-by-five/tb5-logo.webp", alt: "Thrive by Five", width: 972, height: 461, w: 364 },
         mockup: {
           src: "/images/thrive-by-five/tb5-hero-mockup.webp",

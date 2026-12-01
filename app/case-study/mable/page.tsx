@@ -19,7 +19,7 @@ export default function MablePage() {
     <CaseStudyLayoutV2
       title="Mable"
       hero={{
-        bgSrc: "/images/mable/mable-bg.webp",
+        gradient: "Mable",
         logo: { src: "/images/mable/mable-logo.webp", alt: "", width: 671, height: 234, w: 379 },
         mockup: {
           src: "/images/mable/mable-hero-mockup.webp",

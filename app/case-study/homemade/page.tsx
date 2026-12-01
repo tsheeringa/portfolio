@@ -20,7 +20,7 @@ export default function HomemadePage() {
     <CaseStudyLayoutV2
       title="Homemade"
       hero={{
-        bgSrc: "/images/homemade/hm-hero-background.webp",
+        gradient: "Homemade",
         logo: { src: "/images/homemade/hm_logo.webp", alt: "", width: 920, height: 176, w: 512 },
         mockup: {
           src: "/images/homemade/HM_mockup.webp",

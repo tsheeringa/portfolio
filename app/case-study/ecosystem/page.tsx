@@ -40,7 +40,7 @@ export default function EcosystemPage() {
   return (
     <CaseStudyLayoutV1
       hero={{
-        bgSrc: "/images/ecosystem/ecosystem%20background.webp",
+        gradient: "Ecosystem",
         logo: { src: "/images/ecosystem/ecosystem%20logo.webp", alt: "Ecosystem by Farmwall", width: 462, height: 748, w: 198 },
         mockup: {
           src: "/images/ecosystem/ecosystem%20hero%20image.webp",
