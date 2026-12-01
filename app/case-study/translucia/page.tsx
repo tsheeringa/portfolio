@@ -5,7 +5,6 @@ import CaseStudyLayoutV1, {
   type WorkSectionData,
 } from "../components/CaseStudyLayoutV1";
 import WireframeStrip from "./WireframeStrip";
-import styles from "./translucia.module.css";
 
 const screenCards: ScreenCardData[] = [];
 
@@ -40,25 +39,19 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TransluciaPage() {
   return (
-    <div className={styles.wrapper}>
     <CaseStudyLayoutV1
-      heroBgSrc="/images/translucia/translucia-bg.webp"
-      heroBgColor="#040e31"
-      heroLogoSrc="/images/translucia/translucia-logo.webp"
-      heroLogoAlt="Translucia"
-      heroLogoWidth={419}
-      heroLogoHeight={184}
-      heroLogoLeft="clamp(40px, 17.55vw, 337px)"
-      heroLogoWidthStyle="clamp(180px, 21.82vw, 419px)"
-      heroMockupSrc="/images/translucia/translucia-hero-mockup.webp"
-      heroMockupAlt="Translucia website on a laptop, showing the illustrated Sky Island world with links to explore the platform."
-      heroMockupWidth={620}
-      heroMockupHeight={793}
-      heroMockupDesktopWidthStyle="clamp(280px, 32.29vw, 620px)"
-      heroMockupMobileHeightStyle="clamp(160px, 30vh, 400px)"
-      heroMockupDesktopBottomAnchor
-      heroMockupMobileBottomAnchor
-      heroOverflow="visible"
+      hero={{
+        bgSrc: "/images/translucia/translucia-bg.webp",
+        logo: { src: "/images/translucia/translucia-logo.webp", alt: "Translucia", width: 629, height: 276, w: 314.2 },
+        mockup: {
+          src: "/images/translucia/translucia-hero-mockup.webp",
+          alt: "Translucia website on a laptop, showing the illustrated Sky Island world with links to explore the platform.",
+          width: 1272,
+          height: 995,
+          desktop: { left: 27, w: 465, bottom: 0 },
+          mobile: { w: 317, bottom: 0 },
+        },
+      }}
       title="Translucia"
       date="2022–23"
       description="A metaverse universe on a scale like no other, Translucia aims to be the next frontier in digital entertainment through its expansive universe and bold storytelling."
@@ -84,6 +77,5 @@ export default function TransluciaPage() {
       nextProjectTitle="Ecosystem by Farmwall"
       nextProjectHref="/case-study/ecosystem"
     />
-    </div>
   );
 }

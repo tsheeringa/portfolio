@@ -80,20 +80,18 @@ export default function ThriveByFivePage() {
   return (
     <CaseStudyLayout
       // Hero
-      heroBgSrc="/images/thrive-by-five/tb5-bg.webp"
-      heroLogoSrc="/images/thrive-by-five/tb5-logo.webp"
-      heroLogoAlt="Thrive by Five"
-      heroLogoWidth={486}
-      heroLogoHeight={230}
-      heroLogoLeft="clamp(40px, 16.5vw, 316px)"
-      heroLogoWidthStyle="clamp(200px, 25.3vw, 486px)"
-      heroMockupSrc="/images/thrive-by-five/tb5-hero-mockup.webp"
-      heroMockupAlt="Thrive By Five app on a phone, showing a completed “Nutritious meal times” activity with related topics such as caregiver health and relationships."
-      heroMockupWidth={792}
-      heroMockupHeight={533}
-      heroMockupDesktopLeft="clamp(300px, 48.3vw, 928px)"
-      heroMockupDesktopWidthStyle="clamp(400px, 41.25vw, 792px)"
-      heroMockupMobileHeightStyle="clamp(200px, 36vh, 576px)"
+      hero={{
+        bgSrc: "/images/thrive-by-five/tb5-bg.webp",
+        logo: { src: "/images/thrive-by-five/tb5-logo.webp", alt: "Thrive by Five", width: 972, height: 461, w: 364 },
+        mockup: {
+          src: "/images/thrive-by-five/tb5-hero-mockup.webp",
+          alt: "Thrive By Five app on a phone, showing a completed “Nutritious meal times” activity with related topics such as caregiver health and relationships.",
+          width: 1706,
+          height: 1428,
+          desktop: { left: -13, w: 478, bottom: 0 },
+          mobile: { w: 336, bottom: 0 },
+        },
+      }}
       // Metadata
       title="Thrive By Five"
       date="2023"

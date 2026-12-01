@@ -26,6 +26,7 @@ const overusedGrotesk = localFont({
   src: [
     { path: "../fonts/OverusedGrotesk-Roman.woff2", weight: "400", style: "normal" },
     { path: "../fonts/OverusedGrotesk-Book.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/OverusedGrotesk-Bold.otf", weight: "700", style: "normal" },
   ],
   variable: "--font-overused-grotesk",
   display: "swap",

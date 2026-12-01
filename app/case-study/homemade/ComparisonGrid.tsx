@@ -40,7 +40,7 @@ function TiltCard({ src, caption }: { src: string; caption: string }) {
       className="flex flex-col gap-[16px]"
       style={{ transition: "transform 0.3s ease-out" }}
     >
-      <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "400 / 650" }}>
+      <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "400 / 650" }}>
         <LightboxImage
           src={src}
           alt={caption}
@@ -60,7 +60,7 @@ function TiltCard({ src, caption }: { src: string; caption: string }) {
 
 export default function ComparisonGrid() {
   return (
-    <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
+    <section className="w-full">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-[24px]">
         {items.map(({ src, caption }) => (
           <TiltCard key={caption} src={src} caption={caption} />

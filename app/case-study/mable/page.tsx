@@ -18,15 +18,18 @@ export default function MablePage() {
   return (
     <CaseStudyLayoutV2
       title="Mable"
-      heroBgSrc="/images/mable/mable-bg.webp"
-      heroLogoSrc="/images/mable/mable-logo.webp"
-      heroLogoLeft="clamp(40px, 17vw, 333px)"
-      heroLogoWidthStyle="clamp(180px, 20vw, 380px)"
-      heroMockupSrc="/images/mable/mable-hero-mockup.webp"
-      heroMockupAlt="Mable on a phone, showing the “Diagnoses, conditions or disabilities” step with a search field and selectable condition tags."
-      heroMockupDesktopWidthStyle="clamp(300px, 34vw, 520px)"
-      heroMockupDesktopBottomAnchor
-      heroMockupMobileBottomAnchor
+      hero={{
+        bgSrc: "/images/mable/mable-bg.webp",
+        logo: { src: "/images/mable/mable-logo.webp", alt: "", width: 671, height: 234, w: 379 },
+        mockup: {
+          src: "/images/mable/mable-hero-mockup.webp",
+          alt: "Mable on a phone, showing the “Diagnoses, conditions or disabilities” step with a search field and selectable condition tags.",
+          width: 921,
+          height: 909,
+          desktop: { left: -28.5, w: 460, bottom: -84 },
+          mobile: { w: 284.5, bottom: -30.8 },
+        },
+      }}
       date="2025"
       description="Designing an inclusive component for capturing diagnoses, conditions or disabilities in the Mable onboarding and job post creation flow, improving user retention."
       craftTags={[
@@ -61,7 +64,7 @@ export default function MablePage() {
       </ContentRow>
 
       {/* ── Process — 3-column grid ── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px] flex flex-col gap-[60px]">
+      <section className="w-full flex flex-col gap-[60px]">
         <SectionLabel>Process</SectionLabel>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-[48px] lg:gap-[60px]">
           <ProcessStep
@@ -88,7 +91,7 @@ export default function MablePage() {
         heading="Simple component, big impact"
         body="The component allowed users to select their diagnoses, conditions or disabilities to show on their profile and display in job posts. Testing indicated that a simple list of chips would work best for users, with the ability to search working well for users who experience overwhelm. The feature was accessible and worked within the existing design system, making it easy to implement."
       >
-        <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "615 / 460" }}>
+        <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "615 / 460" }}>
           <LightboxImage
             src="/images/mable/mable-solution.webp"
             alt="Mable diagnoses component in the web app"
@@ -99,7 +102,7 @@ export default function MablePage() {
       </ContentRow>
 
       {/* ── Outcome ── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
+      <section className="w-full">
         <div className="flex flex-col gap-[60px]">
           <SectionLabel>Outcome</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[40px]">
@@ -133,7 +136,7 @@ export default function MablePage() {
         heading="Knowing when to compromise"
         body="The component that was built didn't include all aspects of the design. While it could have been made even better for users, there was a business case for delivering quickly and moving on to the next issue. Learning to understand this compromise and prioritise the most important aspects of the design was a valuable skill I developed during this project."
       >
-        <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "615 / 447" }}>
+        <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "615 / 447" }}>
           <LightboxImage
             src="/images/mable/mable-reflection.webp"
             alt="Mable diagnoses component — partial implementation"

@@ -39,17 +39,18 @@ export const metadata: Metadata = pageMetadata({
 export default function EcosystemPage() {
   return (
     <CaseStudyLayoutV1
-      heroBgSrc="/images/ecosystem/ecosystem%20background.webp"
-      heroLogoSrc="/images/ecosystem/ecosystem%20logo.webp"
-      heroLogoAlt="Ecosystem by Farmwall"
-      heroLogoMaxHeight="440px"
-      heroMockupSrc="/images/ecosystem/ecosystem%20hero%20image.webp"
-      heroMockupAlt="Ecosystem by Farmwall app on a phone, showing the community home page with an indoor growing setup and menu."
-      heroMockupDesktopWidthStyle="312px"
-      heroMockupDesktopLeft="calc(50% + clamp(80px, 9vw, 180px))"
-      heroMockupDesktopBottomAnchor
-      heroMockupMobileBottomAnchor
-      heroOverflow="visible"
+      hero={{
+        bgSrc: "/images/ecosystem/ecosystem%20background.webp",
+        logo: { src: "/images/ecosystem/ecosystem%20logo.webp", alt: "Ecosystem by Farmwall", width: 462, height: 748, w: 198 },
+        mockup: {
+          src: "/images/ecosystem/ecosystem%20hero%20image.webp",
+          alt: "Ecosystem by Farmwall app on a phone, showing the community home page with an indoor growing setup and menu.",
+          width: 582,
+          height: 894,
+          desktop: { left: 94, w: 230, bottom: 0 },
+          mobile: { w: 158, bottom: 0 },
+        },
+      }}
       title="Ecosystem by Farmwall"
       date="2020"
       description="Connecting people to nature at home, school or work through an online community of educational urban farming and regenerative agriculture content."
