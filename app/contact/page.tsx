@@ -14,7 +14,7 @@ export default function ContactPage() {
     <div className="bg-[#00030c] text-[#fff5ed] min-h-screen flex flex-col">
       <Nav />
 
-      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center px-8 text-center gap-[48px] py-[120px] focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center text-center gap-[48px] py-[120px] focus:outline-none" style={{ paddingInline: "var(--page-margin)" }}>
         <div className="flex flex-col gap-[16px]">
           <h1
             className="text-[#fccf9a] font-light leading-[1.1]"
@@ -40,14 +40,14 @@ export default function ContactPage() {
         <div className="flex flex-wrap gap-[16px] justify-center">
           <a
             href="mailto:tsheeringa@gmail.com"
-            className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+            className="bg-[var(--button-fill)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[var(--button-fill-hover)] transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Email
           </a>
           <a
             href="https://www.linkedin.com/in/tobias-heeringa/"
-            className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+            className="bg-[var(--button-fill)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[var(--button-fill-hover)] transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             LinkedIn
@@ -56,7 +56,7 @@ export default function ContactPage() {
             href="/Tobias-Heeringa-Senior-Product-Designer-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+            className="bg-[var(--button-fill)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[var(--button-fill-hover)] transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Resume
