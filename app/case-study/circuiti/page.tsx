@@ -48,21 +48,18 @@ const workSections: WorkSectionData[] = [
 export default function CircuitiPage() {
   return (
     <CaseStudyLayoutV1
-      heroBgSrc="/images/circuiti/circuiti-background.webp"
-      heroBgColor="#0d1f0d"
-      heroLogoSrc="/images/circuiti/circuiti_hero_logo.webp"
-      heroLogoAlt="Circuiti"
-      heroLogoWidth={747}
-      heroLogoHeight={203}
-      heroLogoLeft="clamp(40px, 16.5vw, 316px)"
-      heroLogoWidthStyle="clamp(200px, 25.3vw, 486px)"
-      heroMockupSrc="/images/circuiti/circuiti_hero_image.webp"
-      heroMockupAlt="Circuiti platform on a laptop, showing a welcome screen with a founding member badge for the Circular Economy Exchange."
-      heroMockupWidth={1132}
-      heroMockupHeight={723}
-      heroMockupDesktopLeft="clamp(300px, 48.3vw, 928px)"
-      heroMockupDesktopWidthStyle="clamp(400px, 41.25vw, 792px)"
-      heroMockupMobileHeightStyle="clamp(200px, 36vh, 576px)"
+      hero={{
+        bgSrc: "/images/circuiti/circuiti-background.webp",
+        logo: { src: "/images/circuiti/circuiti_hero_logo.webp", alt: "Circuiti", width: 747, height: 203, w: 404.3 },
+        mockup: {
+          src: "/images/circuiti/circuiti_hero_image.webp",
+          alt: "Circuiti platform on a laptop, showing a welcome screen with a founding member badge for the Circular Economy Exchange.",
+          width: 1132,
+          height: 723,
+          desktop: { left: 0, w: 476, bottom: 23 },
+          mobile: { w: 304, bottom: 33 },
+        },
+      }}
       title="Circuiti"
       date="2025"
       briefLabel="Problem"

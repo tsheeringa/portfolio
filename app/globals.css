@@ -25,6 +25,53 @@ h1, h2, h3 {
   box-sizing: border-box;
 }
 
+/* Layout tokens: same names and values as the Figma "Spacing" variables
+   (mobile first; desktop values from 768px, page margin and section gap from 1024px). */
+:root {
+  --page-margin: 24px;
+  --section-gap: 100px;
+  --content-top: 24px;
+  --intro-gap: 20px;
+  --intro-block-gap: 20px;
+  --radius-image: 8px;
+  --hero-h: 300px;
+}
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 40px;
+    --content-top: 40px;
+    --intro-gap: 30px;
+    --intro-block-gap: 36px;
+    --radius-image: 16px;
+    /* 400px at 1440 × 800, 540px at 1920 × 1080 */
+    --hero-h: clamp(320px, 50vh, 720px);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 64px;
+    --section-gap: 160px;
+  }
+}
+
+/* Case study hero: every size and position is a Figma value (designed at a 400px hero
+   and a 648px column) multiplied by --u, so the layout keeps its proportions. --u is the
+   smaller of the hero-height scale and the column-width scale, so nothing outgrows its column. */
+.cs-hero {
+  height: var(--hero-h);
+  --u: min(calc(var(--hero-h) / 400), calc(min(100vw, 1920px) * 0.45 / 648));
+}
+
+/* Case study content: one wrapper sets the page margin and the gap between sections. */
+.cs-body {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--content-top) var(--page-margin) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
 /* Page fade-in between pages (PageTransition; not used on the first load).
    Uses opacity and transform only, with no fill-mode, so nothing is left
    transformed afterwards. */

@@ -2,14 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const BAR_HEIGHT = 36;
 const SESSION_KEY = "announcement-dismissed";
 // Hide the bar as soon as scrolling starts, in step with the nav's dark fade
 // (Nav shows it at scrollY > 0); otherwise the translucent bar sits over the fade.
 const SCROLL_THRESHOLD = 1;
+// The bar only shows on these pages; everywhere else the nav sits at the top.
+const BAR_PATHS = ["/", "/about"];
 
 export default function AnnouncementBar() {
+  const pathname = usePathname();
+  const onBarPage = BAR_PATHS.includes(pathname);
   const [dismissed, setDismissed] = useState(true);
   const [visible, setVisible] = useState(false);
   const [scrolledPast, setScrolledPast] = useState(false);
@@ -22,8 +27,13 @@ export default function AnnouncementBar() {
     }
   }, []);
 
+  // Pages without the bar: make sure the nav isn't pushed down (e.g. after leaving Home)
   useEffect(() => {
-    if (dismissed) return;
+    if (!onBarPage) document.documentElement.style.setProperty("--bar-height", "0px");
+  }, [onBarPage]);
+
+  useEffect(() => {
+    if (dismissed || !onBarPage) return;
 
     // Follow the current scroll position rather than forcing the page to the
     // top, so Back restores where the visitor was (e.g. the case study list).
@@ -39,7 +49,7 @@ export default function AnnouncementBar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [dismissed]);
+  }, [dismissed, onBarPage]);
 
   const handleDismiss = () => {
     sessionStorage.setItem(SESSION_KEY, "true");
@@ -48,7 +58,7 @@ export default function AnnouncementBar() {
     setTimeout(() => setDismissed(true), 300);
   };
 
-  if (dismissed) return null;
+  if (dismissed || !onBarPage) return null;
 
   return (
     <div

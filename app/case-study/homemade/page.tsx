@@ -19,19 +19,20 @@ export default function HomemadePage() {
   return (
     <CaseStudyLayoutV2
       title="Homemade"
-      heroBgSrc="/images/homemade/hm-hero-background.webp"
-      heroLogoSrc="/images/homemade/hm_logo.webp"
-      heroLogoLeft="clamp(16px, 15.7vw, 301px)"
-      heroLogoWidthStyle="clamp(180px, 32vw, 613px)"
-      heroMockupSrc="/images/homemade/HM_mockup.webp"
-      heroMockupAlt="Homemade customer portal on a laptop, showing the Budget screen with a total across funding streams and individual budget balances."
-      heroMockupWidth={743}
-      heroMockupHeight={452}
-      heroMockupDesktopLeft="calc(50% + clamp(20px, 2vw, 40px))"
-      heroMockupDesktopWidthStyle="clamp(320px, 38.7vw, 743px)"
-      heroMockupMobileHeightStyle="clamp(140px, 22vh, 300px)"
+      hero={{
+        bgSrc: "/images/homemade/hm-hero-background.webp",
+        logo: { src: "/images/homemade/hm_logo.webp", alt: "", width: 920, height: 176, w: 512 },
+        mockup: {
+          src: "/images/homemade/HM_mockup.webp",
+          alt: "Homemade customer portal on a laptop, showing the Budget screen with a total across funding streams and individual budget balances.",
+          width: 1115,
+          height: 678,
+          desktop: { left: 0, w: 492, bottom: 24 },
+          mobile: { w: 320, bottom: 34 },
+        },
+      }}
       date="2026"
-      description="Solving users platform comprehension and unblocking design for Homemade, a Support at Home provider connecting older Australians with flexible, in-home care."
+      description="Solving platform comprehension and unblocking design for Homemade, a Support at Home provider connecting older Australians with flexible, in-home care."
       craftTags={[
         "Desktop / Web",
         "UX/UI",
@@ -60,7 +61,7 @@ export default function HomemadePage() {
         heading="Users didn't understand their funding streams or how they were spent"
         body="The value proposition of Homemade is to help older Australians and their representatives access Support at Home funding. But users couldn't understand what funding they had or where it was going through the existing customer portal, generating avoidable failure demand for the business. Senior stakeholders were also misaligned on how to solve for it, causing an impact to the business. My task was to redesign the portal's information architecture to resolve the user confusion and unblock the team."
       >
-        <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "603 / 401" }}>
+        <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "603 / 401" }}>
           <LightboxImage
             src="/images/homemade/hm_problem.webp"
             alt="Older woman using laptop"
@@ -71,7 +72,7 @@ export default function HomemadePage() {
       </ContentRow>
 
       {/* ── Process — 3-column grid ── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px] flex flex-col gap-[60px]">
+      <section className="w-full flex flex-col gap-[60px]">
         <SectionLabel>Process</SectionLabel>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-[48px] lg:gap-[60px]">
           <ProcessStep
@@ -99,7 +100,7 @@ export default function HomemadePage() {
         body={`The solution centred on restructuring how funding information was surfaced and communicated throughout the platform, reducing cognitive load for users and putting the answers to the questions "How much funding do I have left?" and "Where is it being spent?" front and centre. Working from low to high fidelity, I developed a concept through multiple iterations and validation with senior stakeholders and internal SMEs.`}
       >
         <div className="flex flex-col gap-[16px]">
-          <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "600 / 664" }}>
+          <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "600 / 664" }}>
             <LightboxImage
               src="/images/homemade/hm_budget_summary_HiFi_v0.3.webp"
               alt="Budget summary hi-fi screen"
@@ -120,7 +121,7 @@ export default function HomemadePage() {
       <ComparisonGrid />
 
       {/* ── Outcome — text left, quote right ── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[100px]">
+      <section className="w-full">
         <div className="flex flex-col lg:flex-row gap-[60px] lg:gap-[100px] items-center">
           <div className="flex flex-col gap-[24px] flex-1">
             <SectionLabel>Outcome</SectionLabel>
@@ -152,7 +153,7 @@ export default function HomemadePage() {
         heading="Designing within constraints"
         body="This project demanded strong design conviction. As well as having to learn the complexities of the Support at Home scheme, the project's direction and priorities shifted frequently. Despite efforts to get user research on the agenda, it wasn't given the green light during the design phase. The experience sharpened how I'd advocate for research: earlier, and with a clearer case for the risk of skipping it."
       >
-        <div className="relative w-full rounded-[16px] overflow-hidden" style={{ aspectRatio: "616 / 428" }}>
+        <div className="relative w-full overflow-hidden" style={{ borderRadius: "var(--radius-image)", aspectRatio: "616 / 428" }}>
           <LightboxImage
             src="/images/homemade/hm_ongoing_services_reconcilled_hifi_v0.3.webp"
             alt="Ongoing services reconciliation hi-fi screen"

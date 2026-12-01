@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import Image from "next/image";
-import ResponsiveImage from "../../components/ResponsiveImage";
 import { useRef, useCallback, useEffect, useState } from "react";
 import Lightbox from "../../components/Lightbox";
 import { useReducedMotion } from "framer-motion";
 import { prefersReducedMotion } from "../../lib/motion";
+import { Hero, Intro, InfoItem, NextProject, imageRadius, type CaseStudyHero } from "./parts";
 
 // ─── useTilt hook ─────────────────────────────────────────────────────────────
 
@@ -135,101 +134,6 @@ function VideoPlayer({ src }: { src: string }) {
   );
 }
 
-// ─── ImagePlaceholder ─────────────────────────────────────────────────────────
-
-function ImagePlaceholder({
-  className = "",
-  label = "Image placeholder",
-  style,
-}: {
-  className?: string;
-  label?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <div
-      className={`bg-[#1a1a1a] border border-[#fccf9a]/20 flex items-center justify-center ${className}`}
-      style={style}
-    >
-      <span
-        className="text-[#fff5ed]/30 text-[12px] tracking-[2px] uppercase text-center px-4"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
-
-// ─── Tag ──────────────────────────────────────────────────────────────────────
-
-function Tag({ label, gold = false }: { label: string; gold?: boolean }) {
-  return (
-    <span
-      className={`border px-[15px] py-[5px] rounded-[20px] text-[14px] md:text-[16px] whitespace-nowrap ${
-        gold ? "border-[#fccf9a] text-[#fccf9a]" : "border-[#f2f2f2] text-[#f2f2f2]"
-      }`}
-      style={{ fontFamily: "var(--font-raleway)" }}
-    >
-      {label}
-    </span>
-  );
-}
-
-// ─── CategoriesContainer ──────────────────────────────────────────────────────
-
-function CategoriesContainer({
-  craftTags,
-  skillsTags,
-}: {
-  craftTags: string[];
-  skillsTags: string[];
-}) {
-  return (
-    <div className="flex flex-col gap-[16px] items-start w-full">
-      <div
-        className="flex items-start gap-[1rem] w-full"
-        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
-      >
-        <p className="text-[#fccf9a] text-[20px] leading-normal shrink-0" style={{ width: "60px" }}>Craft</p>
-        <div className="flex flex-wrap gap-[12px] items-start">
-          {craftTags.map((t) => <Tag key={t} label={t} gold />)}
-        </div>
-      </div>
-      <div
-        className="flex items-start gap-[1rem] w-full"
-        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
-      >
-        <p className="text-white text-[20px] leading-normal shrink-0" style={{ width: "60px" }}>Skills</p>
-        <div className="flex flex-wrap gap-[12px] items-start">
-          {skillsTags.map((t) => <Tag key={t} label={t} />)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── InfoPanel ────────────────────────────────────────────────────────────────
-
-function InfoPanel({ label, body }: { label: string; body: string }) {
-  return (
-    <div className="flex flex-col gap-[8px] items-start">
-      <p
-        className="text-[#fccf9a] text-[20px] leading-normal"
-        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 500 }}
-      >
-        {label}
-      </p>
-      <p
-        className="text-[#f2f2f2] text-[20px] leading-[1.74]"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
-      >
-        {body}
-      </p>
-    </div>
-  );
-}
-
 // ─── ScreenCard ───────────────────────────────────────────────────────────────
 
 export interface ScreenCardData {
@@ -249,7 +153,7 @@ function ScreenCard({
   width,
   height,
   bg,
-  borderRadius = "16px",
+  borderRadius = "var(--radius-image)",
   xlWidthClass = "xl:w-auto",
   imageSrc,
 }: ScreenCardData) {
@@ -291,7 +195,7 @@ function ScreenCard({
         style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "clamp(13px, 1.25vw, 16px)" }}
       >
         <p className="text-[#fccf9a]">{label}</p>
-        <p className="text-[#f2f2f2]">{caption}</p>
+        <p className="text-[#fff5ed]">{caption}</p>
       </div>
       {lightboxOpen && imageSrc && <Lightbox src={imageSrc} alt={label} onClose={() => setLightboxOpen(false)} />}
     </div>
@@ -340,7 +244,7 @@ function WorkRow({
           {heading}
         </h2>
         <p
-          className="text-[#f2f2f2] text-[20px] leading-[1.6]"
+          className="text-[#fff5ed] text-[20px] leading-[1.6]"
           style={{ fontFamily: "var(--font-overused-grotesk)" }}
         >
           {body}
@@ -350,8 +254,9 @@ function WorkRow({
         ref={imageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="w-full lg:w-[440px] lg:shrink-0 rounded-[16px] overflow-hidden"
+        className="w-full lg:w-[440px] lg:shrink-0 overflow-hidden"
         style={{
+          ...imageRadius,
           background: imageBg ?? "#1a1a1a",
           ...imageStyle,
           aspectRatio: "1 / 1",
@@ -392,43 +297,8 @@ function WorkRow({
 // ─── Prop types ───────────────────────────────────────────────────────────────
 
 export interface CaseStudyLayoutProps {
-  // Hero — background
-  // When heroBgSrc is provided it replaces the solid overlay entirely.
-  // When absent, heroBgColor is used as a soft-light overlay over the dark base.
-  heroBgSrc?: string;
-  heroBgColor?: string;
-
-  // Hero — logo (hidden on mobile). When heroLogoSrc is absent, an ImagePlaceholder is shown.
-  heroLogoSrc?: string;
-  heroLogoAlt?: string;
-  heroLogoWidth?: number;
-  heroLogoHeight?: number;
-  heroLogoLeft?: string;              // CSS left value for the outer positioning wrapper
-  heroLogoWidthStyle?: string;        // CSS width value applied via inline style on the <Image>
-  heroLogoPlaceholderLabel?: string;  // label shown inside the placeholder when no src
-
-  // Hero — phone mockup. When heroMockupSrc is absent, an ImagePlaceholder is shown.
-  heroMockupSrc?: string;
-  heroMockupAlt?: string;
-  heroMockupWidth?: number;
-  heroMockupHeight?: number;
-  // Desktop positioning and size
-  heroMockupDesktopLeft?: string;
-  heroMockupDesktopWidthStyle?: string;
-  // Mobile height (width: auto, objectFit: contain)
-  heroMockupMobileHeightStyle?: string;
-  // Optional transform applied to the desktop mockup (e.g. "rotate(-56.54deg)")
-  heroMockupDesktopTransform?: string;
-  heroMockupPlaceholderLabel?: string; // label shown inside the placeholder when no src
-  // When true, anchors the desktop mockup to bottom:0 instead of vertically centering it.
-  // Set heroOverflow="visible" alongside this to allow the image to bleed past the hero edges.
-  heroMockupDesktopBottomAnchor?: boolean;
-  heroMockupMobileBottomAnchor?: boolean;
-  // CSS overflow value for the hero <section>. Defaults to "hidden". Set to "visible" when
-  // using heroMockupDesktopBottomAnchor so the image can bleed into the section below.
-  heroOverflow?: string;
-  // CSS max-height for the logo <Image>. Width stays auto so it scales proportionally.
-  heroLogoMaxHeight?: string;
+  // Hero: background, logo and mockup with their Figma sizes and positions
+  hero: CaseStudyHero;
 
   // Metadata
   title: string;
@@ -461,28 +331,7 @@ export interface CaseStudyLayoutProps {
 // ─── CaseStudyLayout ─────────────────────────────────────────────────────────
 
 export default function CaseStudyLayout({
-  heroBgSrc,
-  heroBgColor = "#ff4afc",
-  heroLogoSrc,
-  heroLogoAlt = "",
-  heroLogoWidth = 500,
-  heroLogoHeight = 213,
-  heroLogoLeft = "clamp(40px, 17vw, 333px)",
-  heroLogoWidthStyle,
-  heroLogoPlaceholderLabel = "Logo placeholder",
-  heroMockupSrc,
-  heroMockupAlt = "",
-  heroMockupWidth = 260,
-  heroMockupHeight = 470,
-  heroMockupDesktopLeft = "calc(50% + clamp(160px, 18vw, 361px))",
-  heroMockupDesktopWidthStyle,
-  heroMockupMobileHeightStyle = "clamp(200px, 36vh, 576px)",
-  heroMockupDesktopTransform,
-  heroMockupPlaceholderLabel = "Mockup placeholder",
-  heroMockupDesktopBottomAnchor = false,
-  heroMockupMobileBottomAnchor = false,
-  heroOverflow = "hidden",
-  heroLogoMaxHeight,
+  hero,
   title,
   date,
   description,
@@ -500,179 +349,22 @@ export default function CaseStudyLayout({
   nextProjectHref = "#",
 }: CaseStudyLayoutProps) {
   return (
-    <div className="bg-[#00030c] text-[#f2f2f2] min-h-screen">
+    <div className="bg-[#00030c] text-[#fff5ed] min-h-screen">
 
       <Nav />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
-      {/* ── Hero section ────────────────────────────────────────────────── */}
-      <section
-        className="relative bg-[#000b26]"
-        style={{ minHeight: "clamp(250px, 45vh, 720px)", overflow: heroOverflow }}
-      >
-        {heroBgSrc ? (
-          <Image
-            src={heroBgSrc}
-            alt=""
-            fill
-            unoptimized
-            priority
-            fetchPriority="high"
-            className="object-cover object-center"
-          />
-        ) : (
-          <div
-            className="absolute inset-0 mix-blend-soft-light opacity-50"
-            style={{ backgroundColor: heroBgColor }}
-          />
-        )}
+      <Hero hero={hero} />
 
-        {/* Mobile: mockup only, centred or bottom-anchored */}
-        <div className={heroMockupMobileBottomAnchor ? "absolute bottom-0 left-1/2 -translate-x-1/2 md:hidden" : "absolute inset-0 flex items-center justify-center md:hidden"}>
-          {heroMockupSrc ? (
-            <ResponsiveImage
-              src={heroMockupSrc}
-              alt={heroMockupAlt}
-              width={heroMockupWidth}
-              height={heroMockupHeight}
-              unoptimized
-              priority
-              style={{ height: heroMockupMobileHeightStyle, width: "auto", maxWidth: "90vw", objectFit: "contain" }}
-            />
-          ) : (
-            <ImagePlaceholder
-              className="rounded-[32px]"
-              style={{
-                height: "clamp(200px, 36vh, 576px)",
-                aspectRatio: `${heroMockupWidth} / ${heroMockupHeight}`,
-                width: "auto",
-              }}
-              label={heroMockupPlaceholderLabel}
-            />
-          )}
-        </div>
-
-        {/* Desktop: logo + mockup, centred pair within max-width container */}
-        <div className="absolute inset-0 hidden md:flex items-center justify-center">
-          <div className="grid grid-cols-2 w-full max-w-[1920px] px-[5vw] h-full items-center">
-
-            {/* Left col — logo, vertically centred */}
-            <div className="flex items-center justify-center overflow-hidden">
-              <div>
-                {heroLogoSrc ? (
-                  <Image
-                    src={heroLogoSrc}
-                    alt={heroLogoAlt}
-                    width={heroLogoWidth}
-                    height={heroLogoHeight}
-                    unoptimized
-                    priority
-                    style={{ width: heroLogoWidthStyle ?? heroLogoWidth, height: "auto", maxHeight: "70%", ...(heroLogoMaxHeight ? { maxHeight: heroLogoMaxHeight, width: "auto" } : {}) }}
-                  />
-                ) : (
-                  <ImagePlaceholder
-                    className="rounded-[8px]"
-                    style={{ width: heroLogoWidth, height: heroLogoHeight }}
-                    label={heroLogoPlaceholderLabel}
-                  />
-                )}
-              </div>
-            </div>
-
-            {/* Right col — mockup, centred or bottom-anchored */}
-            <div className={`flex justify-center overflow-hidden ${heroMockupDesktopBottomAnchor ? "items-end self-stretch" : "items-center"}`}>
-              <div>
-            {heroMockupSrc ? (
-              <ResponsiveImage
-                src={heroMockupSrc}
-                alt={heroMockupAlt}
-                width={heroMockupWidth}
-                height={heroMockupHeight}
-                unoptimized
-                priority
-                style={{
-                  width: heroMockupDesktopWidthStyle ?? heroMockupWidth,
-                  height: "auto",
-                  ...(heroMockupDesktopTransform ? { transform: heroMockupDesktopTransform, transformOrigin: "center center" } : {}),
-                }}
-              />
-            ) : (
-              <ImagePlaceholder
-                className="rounded-[32px]"
-                style={{
-                  width: heroMockupWidth,
-                  height: heroMockupHeight,
-                  transform: heroMockupDesktopTransform ?? "rotate(-56.54deg)",
-                  transformOrigin: "center center",
-                }}
-                label={heroMockupPlaceholderLabel}
-              />
-            )}
+      <div className="cs-body">
+        <Intro title={title} date={date} description={description} craftTags={craftTags} skillsTags={skillsTags}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[36px] w-full">
+            <InfoItem label={briefLabel} body={brief} />
+            <InfoItem label="Process" body={process} />
+            {outcome && <InfoItem label="Outcome" body={outcome} />}
+            {reflection && <InfoItem label="Reflection" body={reflection} />}
           </div>
-          </div>{/* end right col */}
-          </div>{/* end grid */}
-        </div>{/* end centred container */}
-      </section>
-
-      <div className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[40px]">
-        <Link
-          href="/#projects"
-          className="inline-block py-[4px] -my-[4px] text-[#fccf9a]/60 text-[13px] tracking-[2px] uppercase hover:text-[#fccf9a] transition-colors"
-          style={{ fontFamily: "var(--font-overused-grotesk)" }}
-        >
-          ← All case studies
-        </Link>
-      </div>
-
-      {/* ── Section container ────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-[80px] lg:gap-[160px] items-center w-full pt-[40px] pb-[80px] md:py-[80px] lg:py-[160px] max-w-[1440px] mx-auto px-6 md:px-10 lg:px-[72px]">
-
-        {/* Title, metadata, description, categories, info panels */}
-        <div className="flex flex-col gap-[32px] md:gap-[64px] items-start w-full">
-
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-[18px] md:gap-[36px] w-full">
-            <h1
-              className="text-[#fccf9a] font-light shrink-0"
-              style={{
-                fontFamily: "var(--font-nyght-serif)",
-                fontSize: "clamp(32px, 4vw, 48px)",
-                lineHeight: 1.4,
-              }}
-            >
-              {title}
-            </h1>
-
-            <div
-              className="flex flex-wrap justify-start gap-[16px] md:gap-x-[36px] items-start py-[16px] pr-[16px]"
-              style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
-            >
-              <div className="flex flex-col items-start">
-                <p className="text-white text-[12px] leading-[22px]">Date</p>
-                <p className="text-[#fccf9a] text-[16px] leading-[22px]">{date}</p>
-              </div>
-            </div>
-          </div>
-
-          <p
-            className="text-[#f2f2f2] leading-[1.6] w-full"
-            style={{
-              fontFamily: "var(--font-overused-grotesk)",
-              fontWeight: 300,
-              fontSize: "clamp(24px, 3vw, 36px)",
-            }}
-          >
-            {description}
-          </p>
-
-          <CategoriesContainer craftTags={craftTags} skillsTags={skillsTags} />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[36px] gap-y-[36px] w-full">
-            <InfoPanel label={briefLabel} body={brief} />
-            <InfoPanel label="Process" body={process} />
-            {outcome && <InfoPanel label="Outcome" body={outcome} />}
-            {reflection && <InfoPanel label="Reflection" body={reflection} />}
-          </div>
-        </div>
+        </Intro>
 
         {/* Screen cards row */}
         {screenCards.length > 0 && (
@@ -689,36 +381,9 @@ export default function CaseStudyLayout({
         {workSections.map((section, i) => (
           <WorkRow key={i} {...section} />
         ))}
-      </div>
 
-      {nextProjectTitle && (
-        <section className="max-w-[1440px] mx-auto px-8 md:px-16 pt-[60px] pb-[120px]">
-          <div className="h-px bg-[#fccf9a]/20" />
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-[40px] pt-[80px]">
-            <div className="flex flex-col gap-[16px]">
-              <p
-                className="text-[#fccf9a]/60 text-[13px] tracking-[4px] uppercase"
-                style={{ fontFamily: "var(--font-overused-grotesk)" }}
-              >
-                Next project
-              </p>
-              <h2
-                className="text-[#fccf9a] font-light"
-                style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(28px, 3vw, 48px)" }}
-              >
-                {nextProjectTitle}
-              </h2>
-            </div>
-            <Link
-              href={nextProjectHref}
-              className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
-              style={{ fontFamily: "var(--font-overused-grotesk)" }}
-            >
-              View Case Study<span className="sr-only">: {nextProjectTitle}</span>
-            </Link>
-          </div>
-        </section>
-      )}
+        {nextProjectTitle && <NextProject title={nextProjectTitle} href={nextProjectHref} />}
+      </div>
 
       </main>
 
