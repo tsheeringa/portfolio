@@ -76,9 +76,8 @@ export default function AnnouncementBar() {
         borderBottom: "1px solid rgba(252, 207, 154, 0.2)",
         display: "flex",
         alignItems: "center",
-        paddingLeft: "1rem",
-        paddingRight: "1rem",
       }}
+      className="px-[8px] md:px-[16px]"
     >
       <p
         className="flex-1 text-center"
@@ -86,16 +85,17 @@ export default function AnnouncementBar() {
           fontFamily: "var(--font-overused-grotesk)",
           fontSize: "12px",
           letterSpacing: "0.5px",
-          color: "rgba(252, 207, 154, 0.85)",
+          color: "#fccf9a",
         }}
       >
-        This portfolio was designed by me and built using Claude —{" "}
+        Human designed &amp; AI deployed |{" "}
         <Link
           href="/how-i-built-this"
+          className="hover:underline underline-offset-[3px]"
           // Padding with matching negative margin enlarges the tap area without moving the text
-          style={{ color: "#fccf9a", textDecoration: "underline", textUnderlineOffset: "3px", display: "inline-block", padding: "4px 2px", margin: "-4px -2px" }}
+          style={{ color: "#fccf9a", display: "inline-block", padding: "4px 2px", margin: "-4px -2px" }}
         >
-          see how →
+          How I created my portfolio →
         </Link>
       </p>
 

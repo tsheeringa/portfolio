@@ -44,7 +44,7 @@ export default function HowIBuiltThisPage() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="max-w-[860px] mx-auto px-6 md:px-10 pt-[140px] pb-[80px]">
+      <section className="max-w-[860px] mx-auto px-[var(--page-margin)] pt-[140px] pb-[80px]">
         <div className="flex flex-col gap-[32px]">
           <SectionLabel>Behind the build</SectionLabel>
           <h1
@@ -57,7 +57,7 @@ export default function HowIBuiltThisPage() {
             Why I Rebuilt My Portfolio With Claude
           </h1>
           <div
-            className="flex flex-col gap-[20px] text-[#f2f2f2] leading-[1.75] font-light"
+            className="flex flex-col gap-[20px] text-[#fff5ed] leading-[1.75] font-light"
             style={{
               fontFamily: "var(--font-overused-grotesk)",
               fontSize: "clamp(18px, 2vw, 22px)",
@@ -83,12 +83,12 @@ export default function HowIBuiltThisPage() {
         </div>
       </section>
 
-      <div className="max-w-[860px] mx-auto px-6 md:px-10">
+      <div className="max-w-[860px] mx-auto px-[var(--page-margin)]">
         <Divider />
       </div>
 
       {/* ── Body ─────────────────────────────────────────────────────────── */}
-      <article className="max-w-[860px] mx-auto px-6 md:px-10 py-[80px] flex flex-col gap-[80px]">
+      <article className="max-w-[860px] mx-auto px-[var(--page-margin)] py-[80px] flex flex-col gap-[80px]">
 
         {/* 1 — Rebuild */}
         <section className="flex flex-col gap-[28px]">
@@ -100,7 +100,7 @@ export default function HowIBuiltThisPage() {
             How I improved the portfolio by migrating it
           </h2>
           <div
-            className="flex flex-col gap-[20px] text-[#f2f2f2] leading-[1.85] font-light"
+            className="flex flex-col gap-[20px] text-[#fff5ed] leading-[1.85] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "18px" }}
           >
             <p>
@@ -145,7 +145,7 @@ export default function HowIBuiltThisPage() {
             Building consistency and depth across the whole site
           </h2>
           <div
-            className="flex flex-col gap-[20px] text-[#f2f2f2] leading-[1.85] font-light"
+            className="flex flex-col gap-[20px] text-[#fff5ed] leading-[1.85] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "18px" }}
           >
             <p>
@@ -172,7 +172,7 @@ export default function HowIBuiltThisPage() {
             Fast deploys, fast site, future proof.
           </h2>
           <div
-            className="flex flex-col gap-[20px] text-[#f2f2f2] leading-[1.85] font-light"
+            className="flex flex-col gap-[20px] text-[#fff5ed] leading-[1.85] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "18px" }}
           >
             <p>
@@ -196,7 +196,7 @@ export default function HowIBuiltThisPage() {
             What I'd take into any product build from here
           </h2>
           <div
-            className="flex flex-col gap-[20px] text-[#f2f2f2] leading-[1.85] font-light"
+            className="flex flex-col gap-[20px] text-[#fff5ed] leading-[1.85] font-light"
             style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "18px" }}
           >
             <p>
@@ -223,7 +223,7 @@ export default function HowIBuiltThisPage() {
               See the work
             </p>
             <p
-              className="text-[#f2f2f2] leading-[1.6] font-light max-w-[400px]"
+              className="text-[#fff5ed] leading-[1.6] font-light max-w-[400px]"
               style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "18px" }}
             >
               The case studies show the design thinking behind the products I've built for clients.
@@ -231,7 +231,7 @@ export default function HowIBuiltThisPage() {
           </div>
           <Link
             href="/#projects"
-            className="bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[rgba(252,207,154,0.2)] transition-colors whitespace-nowrap"
+            className="bg-[var(--button-fill)] border border-[#fccf9a] px-[24px] py-[12px] rounded-[8px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase hover:bg-[var(--button-fill-hover)] transition-colors whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             View case studies

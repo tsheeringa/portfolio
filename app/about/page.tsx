@@ -118,8 +118,11 @@ export default function AboutPage() {
       </section>
 
 
+      {/* Sections: one wrapper sets the page margin and the gap between sections */}
+      <div className="max-w-[1440px] mx-auto py-[80px] flex flex-col" style={{ paddingInline: "var(--page-margin)", gap: "var(--section-gap)" }}>
+
       {/* ── TESTIMONIAL ───────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[80px]">
+      <section>
         <div className="flex flex-col md:flex-row gap-[48px] md:gap-[80px] items-start">
           <div className="flex flex-col gap-[32px] flex-1">
             <blockquote
@@ -151,7 +154,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── WORK EXPERIENCE ───────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[80px]">
+      <section>
         <div className="flex flex-col gap-[60px]">
           <div className="flex flex-col gap-[24px]">
             <SectionLabel>Work Experience</SectionLabel>
@@ -271,7 +274,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── EDUCATION ─────────────────────────────────────────────────────────── */}
-      <section className="max-w-[1440px] mx-auto px-8 md:px-16 py-[80px]">
+      <section>
         <div className="flex flex-col gap-[60px]">
           <div className="flex flex-col gap-[24px]">
             <SectionLabel>Education</SectionLabel>
@@ -321,6 +324,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      </div>
 
       </main>
 

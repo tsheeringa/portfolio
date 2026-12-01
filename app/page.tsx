@@ -114,7 +114,7 @@ function Hero() {
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
           <HeroCTA
-            className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[rgba(252,207,154,0.2)] transition-colors"
+            className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[var(--button-fill-hover)] transition-colors"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Explore portfolio ↴
@@ -152,7 +152,7 @@ function Hero() {
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
           <HeroCTA
-            className="self-start bg-[rgba(252,207,154,0.1)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
+            className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
             style={{ fontFamily: "var(--font-overused-grotesk)" }}
           >
             Explore portfolio ↴
@@ -205,7 +205,7 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
       <Hero />
 
-      <section id="projects" className="max-w-[1440px] mx-auto px-8 md:px-16 py-[150px]">
+      <section id="projects" className="max-w-[1440px] mx-auto py-[150px]" style={{ paddingInline: "var(--page-margin)" }}>
         <div className="flex flex-col items-center mb-[100px]">
           <FadeUp className="w-fit flex flex-col gap-[16px]">
             <h2
