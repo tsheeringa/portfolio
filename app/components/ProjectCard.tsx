@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import GradientBackground from "./GradientBackground";
+import type { GradientName } from "../lib/gradients";
 import { useRef, useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { prefersReducedMotion } from "../lib/motion";
@@ -27,13 +29,13 @@ export interface ProjectCardProps {
   name: string;
   description: string;
   href: string;
-  bgSrc?: string;
+  gradient?: GradientName;
   mockupSrc?: string;
   mockupBottomAnchor?: boolean;
   mockupInset?: string;
 }
 
-export default function ProjectCard({ name, description, href, bgSrc, mockupSrc, mockupBottomAnchor, mockupInset = "5%" }: ProjectCardProps) {
+export default function ProjectCard({ name, description, href, gradient, mockupSrc, mockupBottomAnchor, mockupInset = "5%" }: ProjectCardProps) {
   const router = useRouter();
   const { ref: tiltRef, handleMouseMove, handleMouseLeave: handleTiltLeave } = useTilt();
   const [pressed, setPressed] = useState(false);
@@ -47,7 +49,7 @@ export default function ProjectCard({ name, description, href, bgSrc, mockupSrc,
       onMouseUp={() => setPressed(false)}
       onMouseLeave={() => setPressed(false)}
     >
-      {bgSrc ? (
+      {gradient ? (
         <div
           ref={tiltRef}
           onMouseMove={handleMouseMove}
@@ -55,7 +57,7 @@ export default function ProjectCard({ name, description, href, bgSrc, mockupSrc,
           className="relative rounded-[32px] overflow-hidden shrink-0 w-full lg:w-[600px] h-[250px] lg:h-[378px]"
           style={{ transition: "transform 0.3s ease-out" }}
         >
-          <Image src={bgSrc} alt="" fill unoptimized className="object-cover object-center" />
+          <GradientBackground name={gradient} />
           {mockupSrc && (
             mockupBottomAnchor ? (
               <div className="absolute inset-x-[5%] bottom-0 top-[5%]">

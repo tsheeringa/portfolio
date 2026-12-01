@@ -41,7 +41,7 @@ export default function TransluciaPage() {
   return (
     <CaseStudyLayoutV1
       hero={{
-        bgSrc: "/images/translucia/translucia-bg.webp",
+        gradient: "Translucia",
         logo: { src: "/images/translucia/translucia-logo.webp", alt: "Translucia", width: 629, height: 276, w: 314.2 },
         mockup: {
           src: "/images/translucia/translucia-hero-mockup.webp",

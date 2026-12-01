@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../lib/metadata";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import GradientBackground from "../components/GradientBackground";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
@@ -11,7 +12,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#00030c] text-[#fff5ed] min-h-screen flex flex-col">
+    <div className="relative isolate bg-[#00030c] text-[#fff5ed] min-h-screen flex flex-col">
+      {/* Background: Figma Gradient/Contact, behind the whole page */}
+      <GradientBackground name="Contact" className="-z-10" />
       <Nav />
 
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center text-center gap-[48px] py-[120px] focus:outline-none" style={{ paddingInline: "var(--page-margin)" }}>

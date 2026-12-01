@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "./lib/metadata";
-import Image from "next/image";
+import GradientBackground from "./components/GradientBackground";
 import ResponsiveImage from "./components/ResponsiveImage";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -21,7 +21,7 @@ const projects = [
     name: "Homemade",
     description: "Helping older Australians make sense of their Support at Home care.",
     href: "/case-study/homemade",
-    bgSrc: "/images/homemade/hm-hero-background.webp",
+    gradient: "Homemade" as const,
     mockupSrc: "/images/homemade/HM_mockup.webp",
     mockupBottomAnchor: false,
     mockupInset: "14%",
@@ -31,7 +31,7 @@ const projects = [
     name: "Mable",
     description: "Customer experience design for disability support platform Mable.",
     href: "/case-study/mable",
-    bgSrc: "/images/mable/mable-bg.webp",
+    gradient: "Mable" as const,
     mockupSrc: "/images/mable/mable-hero-mockup.webp",
     mockupBottomAnchor: true,
   },
@@ -40,7 +40,7 @@ const projects = [
     name: "Circuiti",
     description: "Supporting circular economy solution procurement to eliminate waste and reduce emissions.",
     href: "/case-study/circuiti",
-    bgSrc: "/images/circuiti/circuiti-background.webp",
+    gradient: "Circuiti" as const,
     mockupSrc: "/images/circuiti/circuiti_hero_image.webp",
     mockupBottomAnchor: false,
     mockupInset: "14%",
@@ -50,7 +50,7 @@ const projects = [
     name: "Thrive By Five",
     description: "Providing culturally relevant educational resources for parents of infant children.",
     href: "/case-study/thrive-by-five",
-    bgSrc: "/images/thrive-by-five/tb5-bg.webp",
+    gradient: "Thrive By Five" as const,
     mockupSrc: "/images/thrive-by-five/tb5-hero-mockup.webp",
     mockupBottomAnchor: false,
   },
@@ -59,7 +59,7 @@ const projects = [
     name: "Translucia",
     description: "A universe on a scale like no other, the next frontier in digital entertainment.",
     href: "/case-study/translucia",
-    bgSrc: "/images/translucia/translucia-bg.webp",
+    gradient: "Translucia" as const,
     mockupSrc: "/images/translucia/translucia-hero-mockup.webp",
     mockupBottomAnchor: true,
   },
@@ -68,7 +68,7 @@ const projects = [
     name: "Ecosystem by Farmwall",
     description: "Connecting people to nature with educational urban farming and regenerative agriculture content.",
     href: "/case-study/ecosystem",
-    bgSrc: "/images/ecosystem/ecosystem%20background.webp",
+    gradient: "Ecosystem" as const,
     mockupSrc: "/images/ecosystem/ecosystem%20hero%20image.webp",
     mockupBottomAnchor: true,
   },
@@ -78,16 +78,8 @@ const projects = [
 function Hero() {
   return (
     <section className="relative w-full h-screen overflow-hidden">
-      {/* Background — served as-is, no Next.js processing */}
-      <Image
-        src="/images/homepage_hero_background.webp"
-        alt=""
-        fill
-        priority
-        fetchPriority="high"
-        unoptimized
-        className="object-cover object-center"
-      />
+      {/* Background: Figma Gradient/Home */}
+      <GradientBackground name="Home" />
 
       {/* Two-column grid — 45/55 split gives headshot more room */}
       <div

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/metadata";
 import Image from "next/image";
+import GradientBackground from "../components/GradientBackground";
 import ResponsiveImage from "../components/ResponsiveImage";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -35,15 +36,8 @@ export default function AboutPage() {
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section className="relative w-full h-screen overflow-hidden">
-        <Image
-          src="/images/about/about_bg.webp"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          unoptimized
-          className="object-cover object-center"
-        />
+        {/* Background: Figma Gradient/About */}
+        <GradientBackground name="About" />
 
         {/* Desktop */}
         <div

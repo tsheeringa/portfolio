@@ -49,7 +49,7 @@ export default function CircuitiPage() {
   return (
     <CaseStudyLayoutV1
       hero={{
-        bgSrc: "/images/circuiti/circuiti-background.webp",
+        gradient: "Circuiti",
         logo: { src: "/images/circuiti/circuiti_hero_logo.webp", alt: "Circuiti", width: 747, height: 203, w: 404.3 },
         mockup: {
           src: "/images/circuiti/circuiti_hero_image.webp",

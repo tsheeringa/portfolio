@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Grain overlay matching the Figma Noise effect on the Gradient components (multitone,
+     size 1.4 × 1.5, density 50%, opacity 30%), tuned by pixel comparison against Figma's own
+     render: ~49% of pixels changed, mean change ~3.4 levels, std ~6 (Figma: 48%, 3.1, 6.2).
+     Tiled at a fixed 200px so the grain looks the same on a small card and a full-width hero. -->
+<filter id="grain" x="0" y="0" width="200" height="200" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.71429 0.66667" stitchTiles="stitch" numOctaves="3" result="noise" seed="1648"/>
+<feComponentTransfer in="noise" result="coloredNoise">
+<feFuncR type="linear" slope="2" intercept="-0.5"/>
+<feFuncG type="linear" slope="2" intercept="-0.5"/>
+<feFuncB type="linear" slope="2" intercept="-0.5"/>
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
+</feComponentTransfer>
+<feComponentTransfer in="coloredNoise">
+<feFuncA type="table" tableValues="0 0.1"/>
+</feComponentTransfer>
+</filter>
+<rect width="200" height="200" filter="url(#grain)"/>
+</svg>

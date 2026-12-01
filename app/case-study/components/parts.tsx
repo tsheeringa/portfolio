@@ -7,6 +7,8 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import ResponsiveImage from "../../components/ResponsiveImage";
+import GradientBackground from "../../components/GradientBackground";
+import type { GradientName } from "../../lib/gradients";
 
 const grotesk = { fontFamily: "var(--font-overused-grotesk)" } as const;
 
@@ -23,7 +25,8 @@ export interface HeroImage {
 }
 
 export interface CaseStudyHero {
-  bgSrc: string;
+  /** Figma Gradient/<Page> component */
+  gradient: GradientName;
   logo: HeroImage & {
     /** Width on desktop at a 400px hero. The logo is centred in the left column. */
     w: number;
@@ -44,15 +47,7 @@ export function Hero({ hero }: { hero: CaseStudyHero }) {
   const centreOffset = mockup.desktop.left + mockup.desktop.w / 2 - 324;
   return (
     <section className="cs-hero relative overflow-hidden bg-[#000b26]">
-      <Image
-        src={hero.bgSrc}
-        alt=""
-        fill
-        unoptimized
-        priority
-        fetchPriority="high"
-        className="object-cover object-center"
-      />
+      <GradientBackground name={hero.gradient} />
 
       {/* Mobile: mockup only, centred */}
       <div
