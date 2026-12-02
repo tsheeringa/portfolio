@@ -53,6 +53,7 @@ const projects = [
     gradient: "Thrive By Five" as const,
     mockupSrc: "/images/thrive-by-five/tb5-hero-mockup.webp",
     mockupBottomAnchor: false,
+    mockupScale: 0.9,
   },
   {
     id: "translucia",
@@ -62,6 +63,7 @@ const projects = [
     gradient: "Translucia" as const,
     mockupSrc: "/images/translucia/translucia-hero-mockup.webp",
     mockupBottomAnchor: true,
+    mockupScale: 0.95,
   },
   {
     id: "ecosystem",

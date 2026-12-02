@@ -51,27 +51,33 @@ export interface HeroFrames {
 // count): mobile values below 768; the laptop frame scaled in proportion from 768 to
 // 1440; a straight blend from the laptop to the large-desktop frame from 1440 to 1920;
 // the large-desktop frame above that (the box stops growing at 1920, centred).
-function framesCss(cls: string, f: HeroFrames) {
+function framesCss(cls: string, f: HeroFrames, mockupRatio: number) {
   const scale = (v: number) => `calc(${v} * 100cqw / 1440)`;
   const blend = (l: number, xl: number) => `calc(${l}px + ${+(xl - l).toFixed(3)} * (100cqw - 1440px) / 480)`;
-  const box = (sel: string, b: HeroBox, fn: (k: keyof HeroBox) => string) =>
-    `.${cls} ${sel}{left:${fn("left")};top:${fn("top")};width:${fn("w")}}`;
+  // A mockup that ends on the hero's bottom edge in Figma is pinned to it, so sub-pixel
+  // rounding can't leave a sliver of background showing underneath.
+  const flush = (b: HeroBox, h: number) => Math.abs(h - (b.top + b.w * mockupRatio)) < 1.5;
+  const box = (sel: string, b: HeroBox, fn: (k: keyof HeroBox) => string, pinned = false) =>
+    `.${cls} ${sel}{left:${fn("left")};width:${fn("w")};${pinned ? "top:auto;bottom:0" : `top:${fn("top")};bottom:auto`}}`;
   const L = f.laptop, XL = f.large;
+  const pinMobile = flush(f.mobile.mockup, f.mobile.h);
+  const pinLaptop = flush(L.mockup, L.h);
+  const pinBoth = pinLaptop && flush(XL.mockup, XL.h);
   return (
     `.${cls}{container:${cls}/inline-size;position:relative;max-width:1920px;margin-inline:auto}` +
     `.${cls} .hf-h{height:${f.mobile.h}px}` +
     `.${cls} .hf-img{position:absolute}` +
     `.${cls} .hf-logo{display:none}` +
-    `.${cls} .hf-mock{left:50%;transform:translateX(-50%);top:${f.mobile.mockup.top}px;width:${f.mobile.mockup.w}px}` +
+    `.${cls} .hf-mock{left:50%;transform:translateX(-50%);${pinMobile ? "bottom:0" : `top:${f.mobile.mockup.top}px`};width:${f.mobile.mockup.w}px}` +
     `@container ${cls} (min-width:768px){` +
     `.${cls} .hf-h{height:${scale(L.h)}}.${cls} .hf-logo{display:block}.${cls} .hf-mock{transform:none}` +
     box(".hf-logo", L.logo, (k) => scale(L.logo[k])) +
-    box(".hf-mock", L.mockup, (k) => scale(L.mockup[k])) +
+    box(".hf-mock", L.mockup, (k) => scale(L.mockup[k]), pinLaptop) +
     `}` +
     `@container ${cls} (min-width:1440px){` +
     `.${cls} .hf-h{height:${blend(L.h, XL.h)}}` +
     box(".hf-logo", L.logo, (k) => blend(L.logo[k], XL.logo[k])) +
-    box(".hf-mock", L.mockup, (k) => blend(L.mockup[k], XL.mockup[k])) +
+    box(".hf-mock", L.mockup, (k) => blend(L.mockup[k], XL.mockup[k]), pinBoth) +
     `}`
   );
 }
@@ -82,7 +88,7 @@ function FramedHero({ hero, frames }: { hero: CaseStudyHero; frames: HeroFrames 
   return (
     <section className="relative overflow-hidden bg-[#000b26]">
       <GradientBackground name={hero.gradient} />
-      <style>{framesCss(cls, frames)}</style>
+      <style>{framesCss(cls, frames, mockup.height / mockup.width)}</style>
       <div className={cls}>
         <div className="hf-h" />
         <Image

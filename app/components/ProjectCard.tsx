@@ -33,9 +33,11 @@ export interface ProjectCardProps {
   mockupSrc?: string;
   mockupBottomAnchor?: boolean;
   mockupInset?: string;
+  /** Optional size tweak for the mockup inside the card (1 = fit the box) */
+  mockupScale?: number;
 }
 
-export default function ProjectCard({ name, description, href, gradient, mockupSrc, mockupBottomAnchor, mockupInset = "5%" }: ProjectCardProps) {
+export default function ProjectCard({ name, description, href, gradient, mockupSrc, mockupBottomAnchor, mockupInset = "5%", mockupScale = 1 }: ProjectCardProps) {
   const router = useRouter();
   const { ref: tiltRef, handleMouseMove, handleMouseLeave: handleTiltLeave } = useTilt();
   const [pressed, setPressed] = useState(false);
@@ -60,11 +62,11 @@ export default function ProjectCard({ name, description, href, gradient, mockupS
           <GradientBackground name={gradient} />
           {mockupSrc && (
             mockupBottomAnchor ? (
-              <div className="absolute inset-x-[5%] bottom-0 top-[5%]">
+              <div className="absolute inset-x-[5%] bottom-0 top-[5%]" style={{ transform: `scale(${mockupScale})`, transformOrigin: "bottom center" }}>
                 <Image src={mockupSrc} alt="" fill unoptimized className="object-contain object-bottom" />
               </div>
             ) : (
-              <div className="absolute" style={{ inset: mockupInset }}>
+              <div className="absolute" style={{ inset: mockupInset, transform: `scale(${mockupScale})` }}>
                 <Image src={mockupSrc} alt="" fill unoptimized className="object-contain" />
               </div>
             )
