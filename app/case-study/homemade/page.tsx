@@ -112,10 +112,7 @@ export default function HomemadePage() {
               className="object-cover object-top"
             />
           </div>
-          <p
-            className="text-[#fff5ed]/50 text-[13px] text-center tracking-[1px]"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
-          >
+          <p className="t-caption text-[#fff5ed]/50 text-center">
             New budget screen showing overall funding streams
           </p>
         </div>
@@ -129,16 +126,10 @@ export default function HomemadePage() {
         <div className="flex flex-col lg:flex-row gap-[60px] lg:gap-[100px] items-center">
           <div className="flex flex-col gap-[24px] flex-1">
             <SectionLabel>Outcome</SectionLabel>
-            <h2
-              className="text-[#fccf9a] leading-[1.2]"
-              style={{ fontSize: "clamp(24px, 2.5vw, 36px)", fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
-            >
+            <h2 className="t-heading-section text-[#fccf9a]">
               Clarity for users and confidence for stakeholders
             </h2>
-            <p
-              className="text-[#fff5ed] text-[18px] leading-[1.8] font-light"
-              style={{ fontFamily: "var(--font-overused-grotesk)" }}
-            >
+            <p className="t-body text-[#fff5ed]">
               By resolving key user problems that had blocked progress, I enabled senior stakeholders to move forward with high-level product decisions. The completed designs received sign-off and were handed to development, ready to build, bringing clearer, more transparent Support at Home budget management one step closer to the older Australians who need it.
             </p>
           </div>

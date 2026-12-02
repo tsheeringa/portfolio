@@ -56,8 +56,7 @@ function ImagePlaceholder({
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <p
-      className="text-[#fccf9a] text-[13px] tracking-[4px] uppercase"
-      style={{ fontFamily: "var(--font-overused-grotesk)" }}
+      className="t-label-small text-[#fccf9a]"
     >
       {children}
     </p>
@@ -93,14 +92,12 @@ export function ContentRow({
         <div className="flex flex-col gap-[28px] flex-1">
           {label && <SectionLabel>{label}</SectionLabel>}
           <h2
-            className="text-[#fccf9a] leading-[1.2]"
-            style={{ fontSize: "clamp(24px, 2.5vw, 36px)", fontFamily: "var(--font-overused-grotesk)", fontWeight: 300 }}
+            className="t-heading-section text-[#fccf9a]"
           >
             {heading}
           </h2>
           <p
-            className="text-[#fff5ed] text-[18px] leading-[1.8] font-light"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            className="t-body text-[#fff5ed]"
           >
             {body}
           </p>
@@ -129,14 +126,12 @@ export function Quote({
   return (
     <div className="flex flex-col gap-[20px] border-l-2 border-[#fccf9a]/40 pl-[32px] py-[8px]">
       <p
-        className="text-[#fff5ed] leading-[1.7] font-light"
-        style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(20px, 2.5vw, 28px)" }}
+        className="t-quote text-[#fff5ed]"
       >
         {text}
       </p>
       <p
-        className="text-[#fccf9a]/70 text-[14px] tracking-[1px]"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        className="t-footer-tagline text-[#fccf9a]/70"
       >
         {attribution}
       </p>
@@ -178,14 +173,12 @@ export function ProcessStep({
         </div>
       )}
       <h3
-        className="text-[#fccf9a] leading-[1.3]"
-        style={{ fontFamily: "var(--font-overused-grotesk)", fontWeight: 300, fontSize: "clamp(18px, 1.8vw, 24px)" }}
+        className="t-heading-sub text-[#fccf9a]"
       >
         {heading}
       </h3>
       <p
-        className="text-[#fff5ed] text-[16px] leading-[1.8] font-light"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
+        className="t-body-small text-[#fff5ed]"
       >
         {body}
       </p>

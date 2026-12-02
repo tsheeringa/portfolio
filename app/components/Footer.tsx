@@ -11,14 +11,12 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
         {/* Left — name + tagline */}
         <div className="flex flex-col gap-[8px]">
           <p
-            className="text-[#fccf9a] text-[20px] font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)" }}
+            className="t-footer-name text-[#fccf9a]"
           >
             Tobias Heeringa
           </p>
           <p
-            className="text-[#fccf9a]/60 text-[14px] tracking-[1px]"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            className="t-footer-tagline text-[#fccf9a]/60"
           >
             Senior Product Designer — Melbourne
           </p>
@@ -32,15 +30,14 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 href="https://www.linkedin.com/in/tobias-heeringa/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
-                style={{ fontFamily: "var(--font-overused-grotesk)", textDecoration: "none", boxShadow: "none", textShadow: "none" }}
+                className="t-link text-[#fccf9a]/70 hover:opacity-100 transition-opacity"
+                style={{ textDecoration: "none", boxShadow: "none", textShadow: "none" }}
               >
                 LinkedIn
               </a>
               <a
                 href="mailto:tsheeringa@gmail.com"
-                className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
-                style={{ fontFamily: "var(--font-overused-grotesk)" }}
+                className="t-link text-[#fccf9a]/70 hover:opacity-100 transition-opacity"
               >
                 Email
               </a>
@@ -48,16 +45,14 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
                 href="/Tobias-Heeringa-Senior-Product-Designer-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#fccf9a]/70 text-[16px] hover:opacity-100 transition-opacity"
-                style={{ fontFamily: "var(--font-overused-grotesk)" }}
+                className="t-link text-[#fccf9a]/70 hover:opacity-100 transition-opacity"
               >
                 Resume
               </a>
             </div>
           )}
           <p
-            className="text-[#fccf9a]/60 text-[13px]"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            className="t-caption text-[#fccf9a]/60"
           >
             © Tobias Heeringa {new Date().getFullYear()}
           </p>

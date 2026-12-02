@@ -48,10 +48,7 @@ function TiltCard({ src, caption }: { src: string; caption: string }) {
           className="object-cover object-top"
         />
       </div>
-      <p
-        className="text-[#fff5ed]/50 text-[13px] text-center tracking-[1px]"
-        style={{ fontFamily: "var(--font-overused-grotesk)" }}
-      >
+      <p className="t-caption text-[#fff5ed]/50 text-center">
         {caption}
       </p>
     </div>

@@ -126,8 +126,7 @@ export function BackLink() {
   return (
     <Link
       href="/#projects"
-      className="self-start inline-block py-[4px] -my-[4px] text-[#fccf9a]/60 text-[13px] leading-[19.5px] tracking-[4px] uppercase hover:text-[#fccf9a] transition-colors"
-      style={grotesk}
+      className="self-start inline-block py-[4px] -my-[4px] t-label-small text-[#fccf9a]/60 hover:text-[#fccf9a] transition-colors"
     >
       ← All case studies
     </Link>
@@ -196,10 +195,10 @@ export function TagGroups({ craftTags, skillsTags }: { craftTags: string[]; skil
 export function InfoItem({ label, body }: { label: string; body: string }) {
   return (
     <div className="flex flex-col gap-[8px] items-start">
-      <p className="text-[#fccf9a] text-[20px] leading-normal" style={{ ...grotesk, fontWeight: 400 }}>
+      <p className="t-body-large text-[#fccf9a]">
         {label}
       </p>
-      <p className="text-[#fff5ed] text-[20px] leading-[1.74]" style={grotesk}>
+      <p className="t-body-large text-[#fff5ed]">
         {body}
       </p>
     </div>
@@ -229,18 +228,16 @@ export function Intro({
       <div className="flex flex-col items-start w-full" style={{ gap: "var(--intro-block-gap)" }}>
         <div className="flex flex-col items-start">
           <h1
-            className="text-[#fccf9a] font-light text-[32px] leading-[48px] md:text-[48px] md:leading-[1.4]"
-            style={{ fontFamily: "var(--font-nyght-serif)" }}
+            className="t-heading-case-study text-[#fccf9a]"
           >
             {title}
           </h1>
-          <p className="text-[#fccf9a] text-[16px] leading-[24px] md:text-[20px]" style={{ ...grotesk, fontWeight: 300 }}>
+          <p className="t-meta-year text-[#fccf9a]">
             {date}
           </p>
         </div>
         <p
-          className="text-[#fff5ed] w-full"
-          style={{ ...grotesk, fontWeight: 300, fontSize: "clamp(20px, 2.5vw, 36px)", lineHeight: 1.4 }}
+          className="t-body-lead text-[#fff5ed] w-full"
         >
           {description}
         </p>
@@ -259,12 +256,11 @@ export function NextProject({ title, href }: { title: string; href: string }) {
       <div className="h-px bg-[#fccf9a]/20" />
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-[40px] pt-[80px]">
         <div className="flex flex-col gap-[16px]">
-          <p className="text-[#fccf9a]/60 text-[13px] tracking-[4px] uppercase" style={grotesk}>
+          <p className="t-label-small text-[#fccf9a]/60">
             Next project
           </p>
           <h2
-            className="text-[#fccf9a] font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(28px, 3vw, 48px)" }}
+            className="t-heading-next text-[#fccf9a]"
           >
             {title}
           </h2>
