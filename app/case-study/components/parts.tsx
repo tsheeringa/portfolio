@@ -37,11 +37,91 @@ export interface CaseStudyHero {
     /** Mobile (390 × 300 hero): width and gap below; always centred */
     mobile: { w: number; bottom: number };
   };
+  /** Framed heroes: exact Figma positions at three sizes (replaces the scaled layout above) */
+  frames?: HeroFrames;
+}
+
+/** An image's box inside the hero, in Figma px: left and top edge, width (height follows the file) */
+export interface HeroBox {
+  left: number;
+  top: number;
+  w: number;
+}
+
+/** Figma hero frames: mobile (390 wide), laptop (1440 wide) and large desktop (1920 wide) */
+export interface HeroFrames {
+  mobile: { h: number; mockup: HeroBox };
+  laptop: { h: number; logo: HeroBox; mockup: HeroBox };
+  large: { h: number; logo: HeroBox; mockup: HeroBox };
+}
+
+// Sizes follow the hero's own width (container query units, so the scrollbar doesn't
+// count): mobile values below 768; the laptop frame scaled in proportion from 768 to
+// 1440; a straight blend from the laptop to the large-desktop frame from 1440 to 1920;
+// the large-desktop frame above that (the box stops growing at 1920, centred).
+function framesCss(cls: string, f: HeroFrames) {
+  const scale = (v: number) => `calc(${v} * 100cqw / 1440)`;
+  const blend = (l: number, xl: number) => `calc(${l}px + ${+(xl - l).toFixed(3)} * (100cqw - 1440px) / 480)`;
+  const box = (sel: string, b: HeroBox, fn: (k: keyof HeroBox) => string) =>
+    `.${cls} ${sel}{left:${fn("left")};top:${fn("top")};width:${fn("w")}}`;
+  const L = f.laptop, XL = f.large;
+  return (
+    `.${cls}{container:${cls}/inline-size;position:relative;max-width:1920px;margin-inline:auto}` +
+    `.${cls} .hf-h{height:${f.mobile.h}px}` +
+    `.${cls} .hf-img{position:absolute}` +
+    `.${cls} .hf-logo{display:none}` +
+    `.${cls} .hf-mock{left:50%;transform:translateX(-50%);top:${f.mobile.mockup.top}px;width:${f.mobile.mockup.w}px}` +
+    `@container ${cls} (min-width:768px){` +
+    `.${cls} .hf-h{height:${scale(L.h)}}.${cls} .hf-logo{display:block}.${cls} .hf-mock{transform:none}` +
+    box(".hf-logo", L.logo, (k) => scale(L.logo[k])) +
+    box(".hf-mock", L.mockup, (k) => scale(L.mockup[k])) +
+    `}` +
+    `@container ${cls} (min-width:1440px){` +
+    `.${cls} .hf-h{height:${blend(L.h, XL.h)}}` +
+    box(".hf-logo", L.logo, (k) => blend(L.logo[k], XL.logo[k])) +
+    box(".hf-mock", L.mockup, (k) => blend(L.mockup[k], XL.mockup[k])) +
+    `}`
+  );
+}
+
+function FramedHero({ hero, frames }: { hero: CaseStudyHero; frames: HeroFrames }) {
+  const cls = `hf-${hero.gradient.replace(/\W/g, "").toLowerCase()}`;
+  const { logo, mockup } = hero;
+  return (
+    <section className="relative overflow-hidden bg-[#000b26]">
+      <GradientBackground name={hero.gradient} />
+      <style>{framesCss(cls, frames)}</style>
+      <div className={cls}>
+        <div className="hf-h" />
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          width={logo.width}
+          height={logo.height}
+          unoptimized
+          priority
+          className="hf-img hf-logo max-w-none h-auto"
+        />
+        <div className="hf-img hf-mock">
+          <ResponsiveImage
+            src={mockup.src}
+            alt={mockup.alt}
+            width={mockup.width}
+            height={mockup.height}
+            unoptimized
+            priority
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
+        </div>
+      </div>
+    </section>
+  );
 }
 
 const u = (n: number) => `calc(${n} * var(--u))`;
 
 export function Hero({ hero }: { hero: CaseStudyHero }) {
+  if (hero.frames) return <FramedHero hero={hero} frames={hero.frames} />;
   const { logo, mockup } = hero;
   // Centre of the mockup relative to the centre of its 648px column
   const centreOffset = mockup.desktop.left + mockup.desktop.w / 2 - 324;

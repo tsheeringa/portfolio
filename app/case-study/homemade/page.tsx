@@ -30,6 +30,12 @@ export default function HomemadePage() {
           desktop: { left: 0, w: 492, bottom: 24 },
           mobile: { w: 320, bottom: 34 },
         },
+        // Figma: Homemade / Mobile, Homemade / Desktop (laptop) and Homemade / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 35, top: 68, w: 320 } },
+          laptop: { h: 400, logo: { left: 210, top: 168, w: 441 }, mockup: { left: 739, top: 79, w: 463 } },
+          large: { h: 540, logo: { left: 301, top: 214, w: 588 }, mockup: { left: 996, top: 92, w: 617.3 } },
+        },
       }}
       date="2026"
       description="Solving platform comprehension and unblocking design for Homemade, a Support at Home provider connecting older Australians with flexible, in-home care."
