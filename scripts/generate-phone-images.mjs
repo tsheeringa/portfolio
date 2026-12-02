@@ -14,8 +14,8 @@ const root = new URL("../", import.meta.url);
 
 const images = [
   { src: "/images/homepage_hero_headshot.webp", width: 1080 },
-  { src: "/images/thrive-by-five/tb5-hero-mockup.webp", width: 1200 },
-  { src: "/images/translucia/translucia-hero-mockup.webp", width: 1040 },
+  { src: "/images/thrive-by-five/tb5-hero-mockup-trimmed.webp", width: 1200 },
+  { src: "/images/translucia/translucia-hero-mockup-trimmed.webp", width: 1040 },
   { src: "/images/about/about_hero.webp", width: 680 },
 ];
 

@@ -41,7 +41,7 @@ export default function EcosystemPage() {
     <CaseStudyLayoutV1
       hero={{
         gradient: "Ecosystem",
-        logo: { src: "/images/ecosystem/ecosystem%20logo.webp", alt: "Ecosystem by Farmwall", width: 346, height: 674 },
+        logo: { src: "/images/ecosystem/ecosystem-logo-trimmed.webp", alt: "Ecosystem by Farmwall", width: 346, height: 674 },
         mockup: {
           src: "/images/ecosystem/ecosystem%20hero%20image.webp",
           alt: "Ecosystem by Farmwall app on a phone, showing the community home page with an indoor growing setup and menu.",

@@ -82,9 +82,9 @@ export default function ThriveByFivePage() {
       // Hero
       hero={{
         gradient: "Thrive By Five",
-        logo: { src: "/images/thrive-by-five/tb5-logo.webp", alt: "Thrive by Five", width: 961, height: 459 },
+        logo: { src: "/images/thrive-by-five/tb5-logo-trimmed.webp", alt: "Thrive by Five", width: 961, height: 459 },
         mockup: {
-          src: "/images/thrive-by-five/tb5-hero-mockup.webp",
+          src: "/images/thrive-by-five/tb5-hero-mockup-trimmed.webp",
           alt: "Thrive By Five app on a phone, showing a completed “Nutritious meal times” activity with related topics such as caregiver health and relationships.",
           width: 1574,
           height: 1057,

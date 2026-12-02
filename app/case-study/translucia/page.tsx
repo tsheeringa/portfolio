@@ -42,9 +42,9 @@ export default function TransluciaPage() {
     <CaseStudyLayoutV1
       hero={{
         gradient: "Translucia",
-        logo: { src: "/images/translucia/translucia-logo.webp", alt: "Translucia", width: 629, height: 267 },
+        logo: { src: "/images/translucia/translucia-logo-trimmed.webp", alt: "Translucia", width: 629, height: 267 },
         mockup: {
-          src: "/images/translucia/translucia-hero-mockup.webp",
+          src: "/images/translucia/translucia-hero-mockup-trimmed.webp",
           alt: "Translucia website on a laptop, showing the illustrated Sky Island world with links to explore the platform.",
           width: 1109,
           height: 947,

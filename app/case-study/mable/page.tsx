@@ -20,9 +20,9 @@ export default function MablePage() {
       title="Mable"
       hero={{
         gradient: "Mable",
-        logo: { src: "/images/mable/mable-logo.webp", alt: "", width: 671, height: 187 },
+        logo: { src: "/images/mable/mable-logo-trimmed.webp", alt: "", width: 671, height: 187 },
         mockup: {
-          src: "/images/mable/mable-hero-mockup.webp",
+          src: "/images/mable/mable-hero-mockup-trimmed.webp",
           alt: "Mable on a phone, showing the “Diagnoses, conditions or disabilities” step with a search field and selectable condition tags.",
           width: 589,
           height: 895,

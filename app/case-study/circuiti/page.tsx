@@ -52,7 +52,7 @@ export default function CircuitiPage() {
         gradient: "Circuiti",
         logo: { src: "/images/circuiti/circuiti_hero_logo.webp", alt: "Circuiti", width: 747, height: 203 },
         mockup: {
-          src: "/images/circuiti/circuiti_hero_image.webp",
+          src: "/images/circuiti/circuiti-hero-trimmed.webp",
           alt: "Circuiti platform on a laptop, showing a welcome screen with a founding member badge for the Circular Economy Exchange.",
           width: 1111,
           height: 708,
