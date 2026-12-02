@@ -143,19 +143,19 @@ export default function AboutPage() {
                     Senior Product Designer<span className="sr-only">, Today</span>
                   </h3>
                   <p className="t-footer-tagline text-[#fff5ed]/50">
-                    August 2026 – Present
+                    August 2026 – November 2026
                   </p>
                 </div>
               </div>
               <div className="flex flex-col gap-[16px] flex-1">
                 <p className="t-body text-[#fff5ed]">
-                  I&apos;m currently a Senior Product Designer at Today, a design and technology studio that partners with commercial, government and nonprofit organisations to create socially innovative products and services.
+                  I was a Senior Product Designer at Today, a design and technology studio that partners with commercial, government and nonprofit organisations to create socially innovative products and services.
                 </p>
                 <p className="t-body text-[#fff5ed]">
-                  In this role, I&apos;m working with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spans public facing interactive web content that helps members understand how the policy changes affect them, through to internal member experiences that allow users to reduce the impact on their cover.
+                  In this role, I worked with one of Australia&apos;s largest private health insurers to help members navigate premium increases driven by government policy changes. The work spanned public facing interactive web content that helped members understand how the policy changes affected them, through to internal member experiences that allowed users to reduce the impact on their cover.
                 </p>
                 <p className="t-body text-[#fff5ed]">
-                  This has involved defining service direction with stakeholders, mapping user journeys and wireframes for concept testing with members, refining concepts into production-ready designs, and supporting the team through delivery.
+                  This involved defining service direction with stakeholders, mapping user journeys and wireframes for concept testing with members, refining concepts into production-ready designs, and supporting the team through delivery.
                 </p>
               </div>
             </div>
