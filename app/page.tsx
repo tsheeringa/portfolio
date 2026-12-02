@@ -183,7 +183,6 @@ const personSchema = {
   jobTitle: "Senior Product Designer",
   url: "https://tobiasheeringa.com",
   image: "https://tobiasheeringa.com/opengraph-image.png",
-  worksFor: { "@type": "Organization", name: "Today" },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Melbourne",
