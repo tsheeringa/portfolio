@@ -27,83 +27,97 @@ export interface HeroImage {
 export interface CaseStudyHero {
   /** Figma Gradient/<Page> component */
   gradient: GradientName;
-  logo: HeroImage & {
-    /** Width on desktop at a 400px hero. The logo is centred in the left column. */
-    w: number;
-  };
-  mockup: HeroImage & {
-    /** Desktop, at a 400px hero: left edge from the right column's left edge, width, gap below */
-    desktop: { left: number; w: number; bottom: number };
-    /** Mobile (390 × 300 hero): width and gap below; always centred */
-    mobile: { w: number; bottom: number };
-  };
+  logo: HeroImage;
+  mockup: HeroImage;
+  /** Exact Figma positions at mobile, laptop and large desktop (decision register §12) */
+  frames: HeroFrames;
 }
 
-const u = (n: number) => `calc(${n} * var(--u))`;
+/** An image's box inside the hero, in Figma px: left and top edge, width (height follows the file) */
+export interface HeroBox {
+  left: number;
+  top: number;
+  w: number;
+}
 
-export function Hero({ hero }: { hero: CaseStudyHero }) {
-  const { logo, mockup } = hero;
-  // Centre of the mockup relative to the centre of its 648px column
-  const centreOffset = mockup.desktop.left + mockup.desktop.w / 2 - 324;
+/** Figma hero frames: mobile (390 wide), laptop (1440 wide) and large desktop (1920 wide) */
+export interface HeroFrames {
+  mobile: { h: number; mockup: HeroBox };
+  laptop: { h: number; logo: HeroBox; mockup: HeroBox };
+  large: { h: number; logo: HeroBox; mockup: HeroBox };
+}
+
+// Sizes follow the hero's own width (container query units, so the scrollbar doesn't
+// count): mobile values below 768; the laptop frame scaled in proportion from 768 to
+// 1440; a straight blend from the laptop to the large-desktop frame from 1440 to 1920;
+// the large-desktop frame above that (the box stops growing at 1920, centred).
+function framesCss(cls: string, f: HeroFrames, mockupRatio: number) {
+  const scale = (v: number) => `calc(${v} * 100cqw / 1440)`;
+  const blend = (l: number, xl: number) => `calc(${l}px + ${+(xl - l).toFixed(3)} * (100cqw - 1440px) / 480)`;
+  // A mockup that ends on the hero's bottom edge in Figma is pinned to it, so sub-pixel
+  // rounding can't leave a sliver of background showing underneath.
+  const flush = (b: HeroBox, h: number) => Math.abs(h - (b.top + b.w * mockupRatio)) < 1.5;
+  const box = (sel: string, b: HeroBox, fn: (k: keyof HeroBox) => string, pinned = false) =>
+    `.${cls} ${sel}{left:${fn("left")};width:${fn("w")};${pinned ? "top:auto;bottom:0" : `top:${fn("top")};bottom:auto`}}`;
+  const L = f.laptop, XL = f.large;
+  const pinMobile = flush(f.mobile.mockup, f.mobile.h);
+  const pinLaptop = flush(L.mockup, L.h);
+  const pinBoth = pinLaptop && flush(XL.mockup, XL.h);
   return (
-    <section className="cs-hero relative overflow-hidden bg-[#000b26]">
-      <GradientBackground name={hero.gradient} />
+    `.${cls}{container:${cls}/inline-size;position:relative;max-width:1920px;margin-inline:auto}` +
+    `.${cls} .hf-h{height:${f.mobile.h}px}` +
+    `.${cls} .hf-img{position:absolute}` +
+    `.${cls} .hf-logo{display:none}` +
+    `.${cls} .hf-mock{left:50%;transform:translateX(-50%);${pinMobile ? "bottom:0" : `top:${f.mobile.mockup.top}px`};width:${f.mobile.mockup.w}px}` +
+    `@container ${cls} (min-width:768px){` +
+    `.${cls} .hf-h{height:${scale(L.h)}}.${cls} .hf-logo{display:block}.${cls} .hf-mock{transform:none}` +
+    box(".hf-logo", L.logo, (k) => scale(L.logo[k])) +
+    box(".hf-mock", L.mockup, (k) => scale(L.mockup[k]), pinLaptop) +
+    `}` +
+    `@container ${cls} (min-width:1440px){` +
+    `.${cls} .hf-h{height:${blend(L.h, XL.h)}}` +
+    box(".hf-logo", L.logo, (k) => blend(L.logo[k], XL.logo[k])) +
+    box(".hf-mock", L.mockup, (k) => blend(L.mockup[k], XL.mockup[k]), pinBoth) +
+    `}`
+  );
+}
 
-      {/* Mobile: mockup only, centred */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2 md:hidden"
-        style={{ bottom: mockup.mobile.bottom, width: mockup.mobile.w }}
-      >
-        <ResponsiveImage
-          src={mockup.src}
-          alt={mockup.alt}
-          width={mockup.width}
-          height={mockup.height}
+function FramedHero({ hero, frames }: { hero: CaseStudyHero; frames: HeroFrames }) {
+  const cls = `hf-${hero.gradient.replace(/\W/g, "").toLowerCase()}`;
+  const { logo, mockup } = hero;
+  return (
+    <section className="relative overflow-hidden bg-[#000b26]">
+      <GradientBackground name={hero.gradient} />
+      <style>{framesCss(cls, frames, mockup.height / mockup.width)}</style>
+      <div className={cls}>
+        <div className="hf-h" />
+        <Image
+          src={logo.src}
+          alt={logo.alt}
+          width={logo.width}
+          height={logo.height}
           unoptimized
           priority
-          style={{ width: "100%", height: "auto", display: "block" }}
+          className="hf-img hf-logo max-w-none h-auto"
         />
-      </div>
-
-      {/* Desktop: logo centred in the left column, mockup placed in the right column */}
-      <div className="absolute inset-0 hidden md:flex justify-center">
-        <div className="grid grid-cols-2 w-full max-w-[1920px] px-[5vw] h-full">
-          <div className="relative">
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              unoptimized
-              priority
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none"
-              style={{ width: u(logo.w), height: "auto" }}
-            />
-          </div>
-          <div className="relative">
-            <div
-              className="absolute -translate-x-1/2"
-              style={{
-                left: `calc(50% + ${u(centreOffset)})`,
-                bottom: u(mockup.desktop.bottom),
-                width: u(mockup.desktop.w),
-              }}
-            >
-              <ResponsiveImage
-                src={mockup.src}
-                alt={mockup.alt}
-                width={mockup.width}
-                height={mockup.height}
-                unoptimized
-                priority
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
-            </div>
-          </div>
+        <div className="hf-img hf-mock">
+          <ResponsiveImage
+            src={mockup.src}
+            alt={mockup.alt}
+            width={mockup.width}
+            height={mockup.height}
+            unoptimized
+            priority
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
         </div>
       </div>
     </section>
   );
+}
+
+export function Hero({ hero }: { hero: CaseStudyHero }) {
+  return <FramedHero hero={hero} frames={hero.frames} />;
 }
 
 // ─── Back link ────────────────────────────────────────────────────────────────
@@ -121,23 +135,22 @@ export function BackLink() {
 }
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
-// Tab-shaped pills: tags 2 / 20 / 20 / 2, titles mirrored. Padding 4 / 12 / 5 / 12.
+// Figma Tag pill: tab-shaped (tags 2 / 20 / 20 / 2, titles mirrored), padding 4 / 12 / 5 / 12.
+// Tags are outlined; the Craft / Skills title is filled with a dark Bold label.
 
 type TagStyle = "craft" | "skills";
 
-const tagColours: Record<TagStyle, { line: string; titleFill: string }> = {
-  craft: { line: "#fccf9a", titleFill: "rgba(252, 207, 154, 0.2)" },
-  skills: { line: "#fff5ed", titleFill: "rgba(255, 245, 237, 0.2)" },
-};
+const tagColour: Record<TagStyle, string> = { craft: "#fccf9a", skills: "#fff5ed" };
 
-const tagText = "text-[14px] leading-[21px] tracking-[1px] md:text-[16px] md:leading-[24px] md:tracking-normal";
+// Tag/Small 12 / 21 on mobile, Tag/Large 14 / 24 from 768
+const tagText = "text-[12px] leading-[21px] md:text-[14px] md:leading-[24px]";
 
 export function Tag({ label, kind }: { label: string; kind: TagStyle }) {
-  const c = tagColours[kind];
+  const c = tagColour[kind];
   return (
     <span
       className={`inline-block border pt-[4px] pb-[5px] px-[12px] rounded-[2px_20px_20px_2px] whitespace-nowrap ${tagText}`}
-      style={{ ...grotesk, fontWeight: 400, borderColor: c.line, color: c.line }}
+      style={{ ...grotesk, fontWeight: 400, borderColor: c, color: c }}
     >
       {label}
     </span>
@@ -145,11 +158,11 @@ export function Tag({ label, kind }: { label: string; kind: TagStyle }) {
 }
 
 export function TitleTag({ label, kind }: { label: string; kind: TagStyle }) {
-  const c = tagColours[kind];
+  const c = tagColour[kind];
   return (
     <span
       className={`inline-block shrink-0 border pt-[4px] pb-[5px] px-[12px] rounded-[20px_2px_2px_20px] whitespace-nowrap text-center md:w-[60px] md:px-0 ${tagText}`}
-      style={{ ...grotesk, fontWeight: 700, borderColor: c.line, color: c.line, background: c.titleFill }}
+      style={{ ...grotesk, fontWeight: 700, borderColor: c, background: c, color: "#00030c" }}
     >
       {label}
     </span>
@@ -157,16 +170,13 @@ export function TitleTag({ label, kind }: { label: string; kind: TagStyle }) {
 }
 
 function TagRow({ title, tags, kind }: { title: string; tags: string[]; kind: TagStyle }) {
+  // One wrapping row with the title first: 12 / 12 gaps on mobile, 10 / 10 from 768
   return (
-    // Mobile: the title is the first item in the wrapping row (12 / 12).
-    // Desktop: the title sits in its own 60px column, 20px gap, tags wrap at 10 / 10.
-    <div className="flex flex-wrap md:flex-nowrap gap-[12px] md:gap-[20px] items-start w-full">
+    <div className="flex flex-wrap gap-[12px] md:gap-[10px] items-start w-full">
       <TitleTag label={title} kind={kind} />
-      <div className="contents md:flex md:flex-wrap md:gap-[10px] md:flex-1 md:min-w-0">
-        {tags.map((t) => (
-          <Tag key={t} label={t} kind={kind} />
-        ))}
-      </div>
+      {tags.map((t) => (
+        <Tag key={t} label={t} kind={kind} />
+      ))}
     </div>
   );
 }

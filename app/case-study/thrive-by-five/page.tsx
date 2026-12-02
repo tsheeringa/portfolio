@@ -82,14 +82,18 @@ export default function ThriveByFivePage() {
       // Hero
       hero={{
         gradient: "Thrive By Five",
-        logo: { src: "/images/thrive-by-five/tb5-logo.webp", alt: "Thrive by Five", width: 972, height: 461, w: 364 },
+        logo: { src: "/images/thrive-by-five/tb5-logo.webp", alt: "Thrive by Five", width: 961, height: 459 },
         mockup: {
           src: "/images/thrive-by-five/tb5-hero-mockup.webp",
           alt: "Thrive By Five app on a phone, showing a completed “Nutritious meal times” activity with related topics such as caregiver health and relationships.",
-          width: 1706,
-          height: 1428,
-          desktop: { left: -13, w: 478, bottom: 0 },
-          mobile: { w: 336, bottom: 0 },
+          width: 1574,
+          height: 1057,
+        },
+        // Figma: Thrive By Five / Mobile, / Desktop (laptop) and / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 40, top: 61, w: 310 } },
+          laptop: { h: 400, logo: { left: 215.1, top: 113.9, w: 359.9 }, mockup: { left: 724.5, top: 52, w: 441 } },
+          large: { h: 540, logo: { left: 315.1, top: 155.2, w: 479.8 }, mockup: { left: 1011, top: 72.6, w: 588 } },
         },
       }}
       // Metadata

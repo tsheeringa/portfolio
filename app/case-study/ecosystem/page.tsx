@@ -41,14 +41,18 @@ export default function EcosystemPage() {
     <CaseStudyLayoutV1
       hero={{
         gradient: "Ecosystem",
-        logo: { src: "/images/ecosystem/ecosystem%20logo.webp", alt: "Ecosystem by Farmwall", width: 462, height: 748, w: 198 },
+        logo: { src: "/images/ecosystem/ecosystem%20logo.webp", alt: "Ecosystem by Farmwall", width: 346, height: 674 },
         mockup: {
           src: "/images/ecosystem/ecosystem%20hero%20image.webp",
           alt: "Ecosystem by Farmwall app on a phone, showing the community home page with an indoor growing setup and menu.",
           width: 582,
           height: 894,
-          desktop: { left: 94, w: 230, bottom: 0 },
-          mobile: { w: 158, bottom: 0 },
+        },
+        // Figma: Ecosystem by Farmwall / Mobile, / Desktop (laptop) and / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 116, top: 57, w: 158 } },
+          laptop: { h: 400, logo: { left: 340.9, top: 56.7, w: 148.3 }, mockup: { left: 810, top: 47, w: 230 } },
+          large: { h: 540, logo: { left: 491.1, top: 77.8, w: 197.7 }, mockup: { left: 1136.7, top: 69.3, w: 306.7 } },
         },
       }}
       title="Ecosystem by Farmwall"

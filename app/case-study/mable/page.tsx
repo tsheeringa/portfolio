@@ -20,14 +20,18 @@ export default function MablePage() {
       title="Mable"
       hero={{
         gradient: "Mable",
-        logo: { src: "/images/mable/mable-logo.webp", alt: "", width: 671, height: 234, w: 379 },
+        logo: { src: "/images/mable/mable-logo.webp", alt: "", width: 671, height: 187 },
         mockup: {
           src: "/images/mable/mable-hero-mockup.webp",
           alt: "Mable on a phone, showing the “Diagnoses, conditions or disabilities” step with a search field and selectable condition tags.",
-          width: 921,
-          height: 909,
-          desktop: { left: -28.5, w: 460, bottom: -84 },
-          mobile: { w: 284.5, bottom: -30.8 },
+          width: 589,
+          height: 895,
+        },
+        // Figma: Mable / Mobile, / Desktop (laptop) and / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 104, top: 56.8, w: 181.9 } },
+          laptop: { h: 400, logo: { left: 235.5, top: 147.3, w: 379 }, mockup: { left: 807.9, top: 36.5, w: 294.2 } },
+          large: { h: 540, logo: { left: 347.3, top: 199.7, w: 505.3 }, mockup: { left: 1123.9, top: 52, w: 392.2 } },
         },
       }}
       date="2025"

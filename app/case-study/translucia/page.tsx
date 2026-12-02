@@ -42,14 +42,18 @@ export default function TransluciaPage() {
     <CaseStudyLayoutV1
       hero={{
         gradient: "Translucia",
-        logo: { src: "/images/translucia/translucia-logo.webp", alt: "Translucia", width: 629, height: 276, w: 314.2 },
+        logo: { src: "/images/translucia/translucia-logo.webp", alt: "Translucia", width: 629, height: 267 },
         mockup: {
           src: "/images/translucia/translucia-hero-mockup.webp",
           alt: "Translucia website on a laptop, showing the illustrated Sky Island world with links to explore the platform.",
-          width: 1272,
-          height: 995,
-          desktop: { left: 27, w: 465, bottom: 0 },
-          mobile: { w: 317, bottom: 0 },
+          width: 1109,
+          height: 947,
+        },
+        // Figma: Translucia / Mobile, / Desktop (laptop) and / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 56.8, top: 64, w: 276.4 } },
+          laptop: { h: 400, logo: { left: 239, top: 136, w: 314.2 }, mockup: { left: 801.3, top: 53.6, w: 405.4 } },
+          large: { h: 540, logo: { left: 305.5, top: 181.1, w: 418.9 }, mockup: { left: 1074.5, top: 79, w: 541 } },
         },
       }}
       title="Translucia"
