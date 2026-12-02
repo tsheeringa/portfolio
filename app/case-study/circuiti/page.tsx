@@ -50,14 +50,18 @@ export default function CircuitiPage() {
     <CaseStudyLayoutV1
       hero={{
         gradient: "Circuiti",
-        logo: { src: "/images/circuiti/circuiti_hero_logo.webp", alt: "Circuiti", width: 747, height: 203, w: 404.3 },
+        logo: { src: "/images/circuiti/circuiti_hero_logo.webp", alt: "Circuiti", width: 747, height: 203 },
         mockup: {
           src: "/images/circuiti/circuiti_hero_image.webp",
           alt: "Circuiti platform on a laptop, showing a welcome screen with a founding member badge for the Circular Economy Exchange.",
-          width: 1132,
-          height: 723,
-          desktop: { left: 0, w: 476, bottom: 23 },
-          mobile: { w: 304, bottom: 33 },
+          width: 1111,
+          height: 708,
+        },
+        // Figma: Circuiti / Mobile, / Desktop (laptop) and / Large desktop heroes
+        frames: {
+          mobile: { h: 300, mockup: { left: 46, top: 76, w: 298.4 } },
+          laptop: { h: 400, logo: { left: 212.8, top: 145, w: 404.3 }, mockup: { left: 751.4, top: 71.2, w: 467.2 } },
+          large: { h: 540, logo: { left: 325.2, top: 197, w: 539.1 }, mockup: { left: 993.8, top: 81.5, w: 622.9 } },
         },
       }}
       title="Circuiti"

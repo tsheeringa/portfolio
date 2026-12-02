@@ -27,18 +27,10 @@ export interface HeroImage {
 export interface CaseStudyHero {
   /** Figma Gradient/<Page> component */
   gradient: GradientName;
-  logo: HeroImage & {
-    /** Width on desktop at a 400px hero. The logo is centred in the left column. */
-    w: number;
-  };
-  mockup: HeroImage & {
-    /** Desktop, at a 400px hero: left edge from the right column's left edge, width, gap below */
-    desktop: { left: number; w: number; bottom: number };
-    /** Mobile (390 × 300 hero): width and gap below; always centred */
-    mobile: { w: number; bottom: number };
-  };
-  /** Framed heroes: exact Figma positions at three sizes (replaces the scaled layout above) */
-  frames?: HeroFrames;
+  logo: HeroImage;
+  mockup: HeroImage;
+  /** Exact Figma positions at mobile, laptop and large desktop (decision register §12) */
+  frames: HeroFrames;
 }
 
 /** An image's box inside the hero, in Figma px: left and top edge, width (height follows the file) */
@@ -118,72 +110,8 @@ function FramedHero({ hero, frames }: { hero: CaseStudyHero; frames: HeroFrames 
   );
 }
 
-const u = (n: number) => `calc(${n} * var(--u))`;
-
 export function Hero({ hero }: { hero: CaseStudyHero }) {
-  if (hero.frames) return <FramedHero hero={hero} frames={hero.frames} />;
-  const { logo, mockup } = hero;
-  // Centre of the mockup relative to the centre of its 648px column
-  const centreOffset = mockup.desktop.left + mockup.desktop.w / 2 - 324;
-  return (
-    <section className="cs-hero relative overflow-hidden bg-[#000b26]">
-      <GradientBackground name={hero.gradient} />
-
-      {/* Mobile: mockup only, centred */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2 md:hidden"
-        style={{ bottom: mockup.mobile.bottom, width: mockup.mobile.w }}
-      >
-        <ResponsiveImage
-          src={mockup.src}
-          alt={mockup.alt}
-          width={mockup.width}
-          height={mockup.height}
-          unoptimized
-          priority
-          style={{ width: "100%", height: "auto", display: "block" }}
-        />
-      </div>
-
-      {/* Desktop: logo centred in the left column, mockup placed in the right column */}
-      <div className="absolute inset-0 hidden md:flex justify-center">
-        <div className="grid grid-cols-2 w-full max-w-[1920px] px-[5vw] h-full">
-          <div className="relative">
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              unoptimized
-              priority
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none"
-              style={{ width: u(logo.w), height: "auto" }}
-            />
-          </div>
-          <div className="relative">
-            <div
-              className="absolute -translate-x-1/2"
-              style={{
-                left: `calc(50% + ${u(centreOffset)})`,
-                bottom: u(mockup.desktop.bottom),
-                width: u(mockup.desktop.w),
-              }}
-            >
-              <ResponsiveImage
-                src={mockup.src}
-                alt={mockup.alt}
-                width={mockup.width}
-                height={mockup.height}
-                unoptimized
-                priority
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <FramedHero hero={hero} frames={hero.frames} />;
 }
 
 // ─── Back link ────────────────────────────────────────────────────────────────
@@ -201,23 +129,22 @@ export function BackLink() {
 }
 
 // ─── Tags ─────────────────────────────────────────────────────────────────────
-// Tab-shaped pills: tags 2 / 20 / 20 / 2, titles mirrored. Padding 4 / 12 / 5 / 12.
+// Figma Tag pill: tab-shaped (tags 2 / 20 / 20 / 2, titles mirrored), padding 4 / 12 / 5 / 12.
+// Tags are outlined; the Craft / Skills title is filled with a dark Bold label.
 
 type TagStyle = "craft" | "skills";
 
-const tagColours: Record<TagStyle, { line: string; titleFill: string }> = {
-  craft: { line: "#fccf9a", titleFill: "rgba(252, 207, 154, 0.2)" },
-  skills: { line: "#fff5ed", titleFill: "rgba(255, 245, 237, 0.2)" },
-};
+const tagColour: Record<TagStyle, string> = { craft: "#fccf9a", skills: "#fff5ed" };
 
-const tagText = "text-[14px] leading-[21px] tracking-[1px] md:text-[16px] md:leading-[24px] md:tracking-normal";
+// Tag/Small 12 / 21 on mobile, Tag/Large 14 / 24 from 768
+const tagText = "text-[12px] leading-[21px] md:text-[14px] md:leading-[24px]";
 
 export function Tag({ label, kind }: { label: string; kind: TagStyle }) {
-  const c = tagColours[kind];
+  const c = tagColour[kind];
   return (
     <span
       className={`inline-block border pt-[4px] pb-[5px] px-[12px] rounded-[2px_20px_20px_2px] whitespace-nowrap ${tagText}`}
-      style={{ ...grotesk, fontWeight: 400, borderColor: c.line, color: c.line }}
+      style={{ ...grotesk, fontWeight: 400, borderColor: c, color: c }}
     >
       {label}
     </span>
@@ -225,11 +152,11 @@ export function Tag({ label, kind }: { label: string; kind: TagStyle }) {
 }
 
 export function TitleTag({ label, kind }: { label: string; kind: TagStyle }) {
-  const c = tagColours[kind];
+  const c = tagColour[kind];
   return (
     <span
       className={`inline-block shrink-0 border pt-[4px] pb-[5px] px-[12px] rounded-[20px_2px_2px_20px] whitespace-nowrap text-center md:w-[60px] md:px-0 ${tagText}`}
-      style={{ ...grotesk, fontWeight: 700, borderColor: c.line, color: c.line, background: c.titleFill }}
+      style={{ ...grotesk, fontWeight: 700, borderColor: c, background: c, color: "#00030c" }}
     >
       {label}
     </span>
@@ -237,16 +164,13 @@ export function TitleTag({ label, kind }: { label: string; kind: TagStyle }) {
 }
 
 function TagRow({ title, tags, kind }: { title: string; tags: string[]; kind: TagStyle }) {
+  // One wrapping row with the title first: 12 / 12 gaps on mobile, 10 / 10 from 768
   return (
-    // Mobile: the title is the first item in the wrapping row (12 / 12).
-    // Desktop: the title sits in its own 60px column, 20px gap, tags wrap at 10 / 10.
-    <div className="flex flex-wrap md:flex-nowrap gap-[12px] md:gap-[20px] items-start w-full">
+    <div className="flex flex-wrap gap-[12px] md:gap-[10px] items-start w-full">
       <TitleTag label={title} kind={kind} />
-      <div className="contents md:flex md:flex-wrap md:gap-[10px] md:flex-1 md:min-w-0">
-        {tags.map((t) => (
-          <Tag key={t} label={t} kind={kind} />
-        ))}
-      </div>
+      {tags.map((t) => (
+        <Tag key={t} label={t} kind={kind} />
+      ))}
     </div>
   );
 }
