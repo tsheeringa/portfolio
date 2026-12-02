@@ -83,13 +83,15 @@ function Hero() {
       {/* Background: Figma Gradient/Home */}
       <GradientBackground name="Home" />
 
-      {/* Headshot (Figma Home / Desktop and Large desktop): bottom-anchored, centred at 82.5% of
-          the width. 836 tall at 1440 wide, 1046 at 1920 (scaled below 1440, blended between).
-          Above 1920 it fills 95% of the screen height (the width term stops applying), so big
-          monitors get a big photo. Never taller than 95vh, so the head stays clear of the nav. */}
+      {/* Headshot (Figma Home / Desktop and Large desktop), on the bottom edge.
+          Height: 836 at 1440 wide, 1046 at 1920 (scaled below 1440, blended between); above
+          1920 it fills 95% of the screen height. Never taller than 95vh, so the head stays
+          clear of the nav.
+          Position: at 1440 it hangs 105px off the right edge (centred in Figma's photo
+          column); by 1920 it's flush right (Large desktop), and stays flush above that. */}
       <div
         className="absolute bottom-0 z-0 hidden md:block"
-        style={{ left: "82.5%", transform: "translateX(-50%)" }}
+        style={{ right: "calc(-1 * max(0px, min(7.2917cqw, 105px - (100cqw - 1440px) * 0.21875)))" }}
       >
         <ResponsiveImage
           src="/images/homepage_hero_headshot.webp"
