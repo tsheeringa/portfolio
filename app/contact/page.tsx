@@ -32,7 +32,7 @@ export default function ContactPage() {
         </div>
 
         <p
-          className="t-body-feature text-[#fff5ed]/70 max-w-[560px]"
+          className="t-body-feature text-[#fccf9a] max-w-[560px]"
         >
           I&apos;m currently open to new opportunities. I do my best work for organisations that care about people, planet and impact. Feel free to reach out.
         </p>
