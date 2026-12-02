@@ -50,7 +50,8 @@ export default function AboutPage() {
                 style={{
                   fontFamily: "var(--font-nyght-serif)",
                   fontWeight: 300,
-                  fontSize: "clamp(2rem, 4vw, 3.75rem)",
+                  // Figma Display/About: 52 at 1440, 58 at 1920 (scaled below 1440, blended between)
+                  fontSize: "clamp(2rem, min(3.6111vw, 34px + 1.25vw), 58px)",
                   lineHeight: 1.4,
                 }}
               >
@@ -86,7 +87,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 z-10 flex flex-col md:hidden">
           <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
             <div className="flex flex-col gap-[20px] font-serif font-light text-[#fccf9a] tracking-[1px]">
-              <h1 className="text-[30px] leading-[1.4]">
+              <h1 className="text-[28px] leading-[1.4]">
                 I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p

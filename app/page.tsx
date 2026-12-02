@@ -79,11 +79,30 @@ const projects = [
 
 function Hero() {
   return (
-    <section className="relative w-full h-screen overflow-hidden">
+    <section className="@container relative w-full h-screen overflow-hidden">
       {/* Background: Figma Gradient/Home */}
       <GradientBackground name="Home" />
 
-      {/* Two-column grid — 45/55 split gives headshot more room */}
+      {/* Headshot (Figma Home / Desktop and Large desktop): bottom-anchored, centred at 82.5% of
+          the width. 836 tall at 1440 wide, 1046 at 1920 (scaled below 1440, blended between),
+          never taller than 95% of the screen so short windows keep the head clear of the nav. */}
+      <div
+        className="absolute bottom-0 z-0 hidden md:block"
+        style={{ left: "82.5%", transform: "translateX(-50%)" }}
+      >
+        <ResponsiveImage
+          src="/images/homepage_hero_headshot.webp"
+          alt="Tobias Heeringa"
+          width={844}
+          height={990}
+          priority
+          unoptimized
+          className="block w-auto max-w-none"
+          style={{ height: "min(58.0556cqw, 836px + (100cqw - 1440px) * 0.4375, 1046px, 95vh)" }}
+        />
+      </div>
+
+      {/* Text column (the headshot is positioned on its own above) */}
       <div
         className="absolute inset-0 z-10 hidden md:grid"
         style={{ gridTemplateColumns: "45fr 55fr" }}
@@ -113,22 +132,6 @@ function Hero() {
           >
             Explore portfolio ↴
           </HeroCTA>
-        </div>
-
-        {/* Right column: headshot anchored to bottom, sized by viewport height.
-            When the column is narrower than the photo, "safe center" pins it left
-            and it bleeds off the right edge; 156cqw caps the crop at ~25% of its width. */}
-        <div className="@container relative flex items-end" style={{ justifyContent: "safe center" }}>
-          <ResponsiveImage
-            src="/images/homepage_hero_headshot.webp"
-            alt="Tobias Heeringa"
-            width={844}
-            height={990}
-            priority
-            unoptimized
-            className="w-auto max-w-none shrink-0 object-contain object-bottom"
-            style={{ height: "min(max(700px, 95vh), 1300px, 156cqw)" }}
-          />
         </div>
       </div>
 
