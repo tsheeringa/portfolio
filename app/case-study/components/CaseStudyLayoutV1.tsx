@@ -190,10 +190,7 @@ function ScreenCard({
           </span>
         )}
       </button>
-      <div
-        className="flex flex-col items-center text-center leading-[1.7] w-full"
-        style={{ fontFamily: "var(--font-overused-grotesk)", fontSize: "clamp(13px, 1.25vw, 16px)" }}
-      >
+      <div className="t-card-caption flex flex-col items-center text-center w-full">
         <p className="text-[#fccf9a]">{label}</p>
         <p className="text-[#fff5ed]">{caption}</p>
       </div>
@@ -206,7 +203,6 @@ function ScreenCard({
 
 export interface WorkSectionData {
   heading: string;
-  headingSize?: number;
   body: string;
   imageLabel?: string;
   imageBg?: string;
@@ -218,7 +214,6 @@ export interface WorkSectionData {
 
 function WorkRow({
   heading,
-  headingSize = 36,
   body,
   imageLabel = "Image placeholder",
   imageBg,
@@ -233,20 +228,10 @@ function WorkRow({
   return (
     <div className="flex flex-col lg:flex-row items-start lg:items-center gap-[48px] lg:gap-[clamp(40px,5vw,110px)] w-full">
       <div className="flex flex-col gap-[36px] w-full lg:flex-1 min-w-0">
-        <h2
-          className="text-[#fccf9a] leading-[1.5] font-light"
-          style={{
-            fontFamily: "var(--font-overused-grotesk)",
-            fontWeight: 300,
-            fontSize: `clamp(24px, ${headingSize / 16}rem, ${headingSize}px)`,
-          }}
-        >
+        <h2 className="t-heading-section text-[#fccf9a]">
           {heading}
         </h2>
-        <p
-          className="text-[#fff5ed] text-[20px] leading-[1.6]"
-          style={{ fontFamily: "var(--font-overused-grotesk)" }}
-        >
+        <p className="t-body-large text-[#fff5ed]">
           {body}
         </p>
       </div>

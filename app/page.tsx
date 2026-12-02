@@ -115,17 +115,17 @@ function Hero() {
           className="flex flex-col justify-center gap-[36px]"
           style={{ paddingLeft: "7vw" }}
         >
-          <div className="flex flex-col gap-3 font-serif font-light text-[#fccf9a] tracking-[1px] whitespace-nowrap">
-            <h1 style={{ fontSize: "clamp(2rem, 3.5vw, 4rem)", lineHeight: 1.1 }}>
+          <div className="flex flex-col gap-3 text-[#fccf9a] whitespace-nowrap">
+            <h1 className="t-display-name">
               Tobias Heeringa
             </h1>
-            <h2 style={{ fontSize: "clamp(2.5rem, 5.5vw, 6rem)", lineHeight: 1.1 }}>
+            <h2 className="t-display-title">
               Senior Product Designer
             </h2>
           </div>
           <p
-            className="text-[#fccf9a] text-[24px] font-light"
-            style={{ fontFamily: "var(--font-overused-grotesk)", lineHeight: 1.8, maxWidth: "clamp(300px, 60vw, 782px)" }}
+            className="t-body-intro text-[#fccf9a]"
+            style={{ maxWidth: "clamp(300px, 60vw, 782px)" }}
           >
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
@@ -141,13 +141,12 @@ function Hero() {
       {/* Mobile: single-column stack */}
       <div className="absolute inset-0 z-10 flex flex-col md:hidden">
         <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
-          <div className="flex flex-col gap-2 font-serif font-light text-[#fccf9a] tracking-[1px]">
-            <h1 className="text-[40px] leading-[1.1]">Tobias Heeringa</h1>
-            <h2 className="text-[52px] leading-[1.1]">Senior Product Designer</h2>
+          <div className="flex flex-col gap-2 text-[#fccf9a]">
+            <h1 className="t-display-name">Tobias Heeringa</h1>
+            <h2 className="t-display-title">Senior Product Designer</h2>
           </div>
           <p
-            className="text-[#fccf9a] text-[18px]"
-            style={{ fontFamily: "var(--font-overused-grotesk)", lineHeight: 1.8, maxWidth: "100%" }}
+            className="t-body-intro text-[#fccf9a]"
           >
             I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
           </p>
@@ -209,8 +208,7 @@ export default function Home() {
         <div className="flex flex-col items-center mb-[100px]">
           <FadeUp className="w-fit flex flex-col gap-[16px]">
             <h2
-              className="text-[#fff5ed] text-[20px] tracking-[4px] uppercase text-center whitespace-nowrap font-light"
-              style={{ fontFamily: "var(--font-overused-grotesk)" }}
+              className="t-label-section text-[#fff5ed] text-center whitespace-nowrap"
             >
               Case Studies
             </h2>

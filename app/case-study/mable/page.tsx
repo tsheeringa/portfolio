@@ -116,16 +116,10 @@ export default function MablePage() {
               { value: "4/4", label: "Positive user sentiment during testing" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col gap-[16px] items-center text-center">
-                <p
-                  className="text-[#fccf9a] font-light leading-[1]"
-                  style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(48px, 6vw, 96px)" }}
-                >
+                <p className="t-stat text-[#fccf9a]">
                   {value}
                 </p>
-                <p
-                  className="text-[#fff5ed]/50 text-[15px] tracking-[1px]"
-                  style={{ fontFamily: "var(--font-overused-grotesk)" }}
-                >
+                <p className="t-footer-tagline text-[#fff5ed]/50">
                   {label}
                 </p>
               </div>

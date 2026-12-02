@@ -20,22 +20,19 @@ export default function ContactPage() {
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center text-center gap-[48px] py-[120px] focus:outline-none" style={{ paddingInline: "var(--page-margin)" }}>
         <div className="flex flex-col gap-[16px]">
           <h1
-            className="text-[#fccf9a] font-light leading-[1.1]"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(40px, 6vw, 96px)" }}
+            className="t-display-page text-[#fccf9a]"
           >
             Ready to chat?
           </h1>
           <p
-            className="text-[#fff5ed] font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(24px, 3vw, 48px)" }}
+            className="t-heading-next text-[#fff5ed]"
           >
             Let&apos;s talk business.
           </p>
         </div>
 
         <p
-          className="text-[#fff5ed]/70 text-[18px] leading-[1.8] font-light max-w-[560px]"
-          style={{ fontFamily: "var(--font-overused-grotesk)" }}
+          className="t-body-feature text-[#fff5ed]/70 max-w-[560px]"
         >
           I&apos;m currently open to new opportunities. I do my best work for organisations that care about people, planet and impact. Feel free to reach out.
         </p>

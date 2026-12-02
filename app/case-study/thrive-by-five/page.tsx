@@ -68,7 +68,6 @@ const workSections: WorkSectionData[] = [
   },
   {
     heading: "Devising a copy strategy to align external contributors",
-    headingSize: 32,
     body: "Facing an issue of external partners creating unsuitable activity copy and content, the client needed a unified approach to align tone, brand and product intention. So I led the creation of a copy strategy document, functioning as a reference for every section of copy in the app. The copy strategy was adopted by the client as a reference for onboarding external contributors.",
     imageLabel: "Copy strategy mockup",
     imageBg: "linear-gradient(to bottom, #704f98, #a53485)",

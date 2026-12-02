@@ -18,14 +18,12 @@ export default function NotFound() {
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col items-center justify-center px-8 text-center gap-[48px] py-[120px] focus:outline-none">
         <div className="flex flex-col gap-[16px]">
           <h1
-            className="text-[#fccf9a] font-light leading-[1.1]"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(40px, 6vw, 96px)" }}
+            className="t-display-page text-[#fccf9a]"
           >
             Page not found
           </h1>
           <p
-            className="text-[#fff5ed] font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)", fontSize: "clamp(24px, 3vw, 48px)" }}
+            className="t-heading-next text-[#fff5ed]"
           >
             This page doesn&apos;t exist or has moved.
           </p>

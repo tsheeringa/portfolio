@@ -78,14 +78,12 @@ export default function ProjectCard({ name, description, href, gradient, mockupS
       <div className="flex flex-col gap-[48px] items-start flex-1 min-w-0">
         <div className="flex flex-col gap-[16px] items-start w-full">
           <h3
-            className="text-[#fccf9a] text-[32px] leading-normal font-light"
-            style={{ fontFamily: "var(--font-nyght-serif)" }}
+            className="t-heading-card text-[#fccf9a]"
           >
             {name}
           </h3>
           <p
-            className="text-[#fff5ed] text-[28px] lg:text-[40px] leading-[1.4] font-light"
-            style={{ fontFamily: "var(--font-overused-grotesk)" }}
+            className="t-body-card text-[#fff5ed]"
           >
             {description}
           </p>
