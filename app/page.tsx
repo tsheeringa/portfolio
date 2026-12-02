@@ -84,8 +84,9 @@ function Hero() {
       <GradientBackground name="Home" />
 
       {/* Headshot (Figma Home / Desktop and Large desktop): bottom-anchored, centred at 82.5% of
-          the width. 836 tall at 1440 wide, 1046 at 1920 (scaled below 1440, blended between),
-          never taller than 95% of the screen so short windows keep the head clear of the nav. */}
+          the width. 836 tall at 1440 wide, 1046 at 1920 (scaled below 1440, blended between).
+          Above 1920 it fills 95% of the screen height (the width term stops applying), so big
+          monitors get a big photo. Never taller than 95vh, so the head stays clear of the nav. */}
       <div
         className="absolute bottom-0 z-0 hidden md:block"
         style={{ left: "82.5%", transform: "translateX(-50%)" }}
@@ -98,7 +99,7 @@ function Hero() {
           priority
           unoptimized
           className="block w-auto max-w-none"
-          style={{ height: "min(58.0556cqw, 836px + (100cqw - 1440px) * 0.4375, 1046px, 95vh)" }}
+          style={{ height: "min(58.0556cqw, 836px + (100cqw - 1440px) * 0.4375 + max(0px, 100cqw - 1920px) * 10, 95vh)" }}
         />
       </div>
 
