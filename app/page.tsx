@@ -127,7 +127,7 @@ function Hero() {
             className="t-body-intro text-[#fccf9a]"
             style={{ maxWidth: "clamp(300px, 60vw, 782px)" }}
           >
-            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m currently open to full-time, contract or freelance opportunities in purpose-driven sectors.
+            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m open to full-time, contract or freelance opportunities in purpose-driven sectors.
           </p>
           <HeroCTA
             className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[var(--button-fill-hover)] transition-colors"
@@ -149,7 +149,7 @@ function Hero() {
           <p
             className="t-body-intro text-[#fccf9a]"
           >
-            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m currently open to full-time, contract or freelance opportunities in purpose-driven sectors.
+            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m open to full-time, contract or freelance opportunities in purpose-driven sectors.
           </p>
           <HeroCTA
             className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
