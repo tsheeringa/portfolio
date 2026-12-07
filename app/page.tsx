@@ -79,7 +79,7 @@ const projects = [
 
 function Hero() {
   return (
-    <section className="@container relative w-full h-screen overflow-hidden">
+    <section className="@container relative w-full h-[900px] md:h-screen overflow-hidden">
       {/* Background: Figma Gradient/Home */}
       <GradientBackground name="Home" />
 
@@ -127,7 +127,7 @@ function Hero() {
             className="t-body-intro text-[#fccf9a]"
             style={{ maxWidth: "clamp(300px, 60vw, 782px)" }}
           >
-            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
+            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m currently open to full-time, contract or freelance opportunities in purpose-driven sectors.
           </p>
           <HeroCTA
             className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[16px] tracking-[2.4px] uppercase whitespace-nowrap hover:bg-[var(--button-fill-hover)] transition-colors"
@@ -138,7 +138,8 @@ function Hero() {
         </div>
       </div>
 
-      {/* Mobile: single-column stack */}
+      {/* Mobile (Figma Home / Mobile): 900 tall; text from 96, photo 380 tall below it,
+          cropped by the hero edge */}
       <div className="absolute inset-0 z-10 flex flex-col md:hidden">
         <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
           <div className="flex flex-col gap-2 text-[#fccf9a]">
@@ -148,7 +149,7 @@ function Hero() {
           <p
             className="t-body-intro text-[#fccf9a]"
           >
-            I design and deliver impactful digital products. I care about user experience, business outcomes, and the craft in between. I&apos;m looking for a role where all three matter.
+            I design and deliver impactful digital products where user experience, business outcomes, and the craft in between all matter. I&apos;m currently open to full-time, contract or freelance opportunities in purpose-driven sectors.
           </p>
           <HeroCTA
             className="self-start bg-[var(--button-fill)] border border-[#fccf9a] rounded-[8px] px-[24px] py-[12px] text-[#fccf9a] text-[14px] tracking-[2.4px] uppercase whitespace-nowrap"
@@ -157,7 +158,7 @@ function Hero() {
             Explore portfolio ↴
           </HeroCTA>
         </div>
-        <div className="flex justify-center items-end" style={{ height: "45vh" }}>
+        <div className="flex justify-center items-end h-[380px] shrink-0">
           <ResponsiveImage
             src="/images/homepage_hero_headshot.webp"
             alt="Tobias Heeringa"
