@@ -32,7 +32,7 @@ export default function AboutPage() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
-      <section className="relative w-full h-screen overflow-hidden">
+      <section className="relative w-full h-[900px] md:h-screen overflow-hidden">
         {/* Background: Figma Gradient/About */}
         <GradientBackground name="About" />
 
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p className="t-body-feature">
-                I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I specialise in strategic UX/UI design craft and always aim to place user, business and development needs at the centre of my practice. My ambition is to influence positive social and environmental changes through great design.
+                My specialisation is in health-tech, sustainability and social impact, using strategic UX/UI design to solve complex problems and shape product outcomes. I bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I always place user, business and technical needs at the centre of my practice.
               </p>
             </div>
           </div>
@@ -65,19 +65,20 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Mobile */}
+        {/* Mobile (Figma About / Mobile): 900 tall; text centred in the top 660, photo
+            414 tall with its bottom 84px cropped by the hero edge */}
         <div className="absolute inset-0 z-10 flex flex-col md:hidden">
-          <div className="flex flex-col justify-center gap-6 flex-1 px-8 pt-24">
+          <div className="flex flex-col justify-center h-[660px] shrink-0 px-8 pt-16">
             <div className="flex flex-col gap-[20px] text-[#fccf9a]">
               <h1 className="t-display-about">
                 I&apos;m a Melbourne-based Senior Product Designer crafting impactful experiences for businesses and users.
               </h1>
               <p className="t-body-feature">
-                I help bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I specialise in strategic UX/UI design craft and always aim to place user, business and development needs at the centre of my practice. My ambition is to influence positive social and environmental changes through great design.
+                My specialisation is in health-tech, sustainability and social impact, using strategic UX/UI design to solve complex problems and shape product outcomes. I bring clarity to confusing problem spaces, guided by my strong curiosity and sharp eye for detail. I always place user, business and technical needs at the centre of my practice.
               </p>
             </div>
           </div>
-          <div className="flex justify-center items-end" style={{ height: "45vh" }}>
+          <div className="flex justify-center items-end h-[324px] shrink-0">
             <ResponsiveImage
               src="/images/about/about_hero.webp"
               alt="Tobias Heeringa"
@@ -85,7 +86,7 @@ export default function AboutPage() {
               height={990}
               priority
               unoptimized
-              className="w-auto object-contain object-bottom h-full"
+              className="w-auto max-w-none shrink-0 object-contain object-bottom h-[414px]"
             />
           </div>
         </div>
