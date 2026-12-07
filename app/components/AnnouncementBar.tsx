@@ -11,10 +11,12 @@ const SESSION_KEY = "announcement-dismissed";
 const SCROLL_THRESHOLD = 1;
 // The bar only shows on these pages; everywhere else the nav sits at the top.
 const BAR_PATHS = ["/", "/about"];
+// Off while the "How I built this" article is being rewritten. Set to true to bring it back.
+const ENABLED = false;
 
 export default function AnnouncementBar() {
   const pathname = usePathname();
-  const onBarPage = BAR_PATHS.includes(pathname);
+  const onBarPage = ENABLED && BAR_PATHS.includes(pathname);
   const [dismissed, setDismissed] = useState(true);
   const [visible, setVisible] = useState(false);
   const [scrolledPast, setScrolledPast] = useState(false);
