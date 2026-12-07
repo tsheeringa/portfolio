@@ -34,7 +34,7 @@ export default function ContactPage() {
         <p
           className="t-body-feature text-[#fccf9a] max-w-[28.25em]"
         >
-          I&apos;m currently open to full-time, contract or freelance opportunities, solving rewarding problems for people and businesses.<br className="hidden md:inline" /> Please reach out, let&apos;s discuss how I can help.
+          I&apos;m open to full-time, contract or freelance opportunities, solving rewarding problems for people and businesses. Please reach out, let&apos;s discuss how I can help.
         </p>
 
         <div className="flex flex-wrap gap-[16px] justify-center">
