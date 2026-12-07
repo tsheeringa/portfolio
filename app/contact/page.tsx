@@ -32,7 +32,7 @@ export default function ContactPage() {
         </div>
 
         <p
-          className="t-body-feature text-[#fccf9a] max-w-[610px]"
+          className="t-body-feature text-[#fccf9a] max-w-[28.25em]"
         >
           I&apos;m currently open to full-time, contract or freelance opportunities, solving rewarding problems for people and businesses.<br className="hidden md:inline" /> Please reach out, let&apos;s discuss how I can help.
         </p>
