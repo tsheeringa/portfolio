@@ -237,7 +237,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <p className="t-body text-[#fff5ed] flex-1">
-                As Digital Designer at Farmwall, I developed diverse communication and educational materials, including graphics, digital media, photos, videos, and copy. I also led Farmwall&apos;s online urban farming courses and community, curating written and video educational content and hosting numerous educational videos and live webinars.
+                As Digital Designer at Farmwall, I developed diverse communication and educational materials, including graphics, digital media, photos, videos, and copy. I also led the concept, user research and launch of Ecosystem, a new digital product and online learning community created as part of Farmwall&apos;s pivot during the pandemic, curating its written and video educational content and hosting numerous educational videos and live webinars.
               </p>
             </div>
 
