@@ -162,7 +162,7 @@ const doc = new Document({
       // ── PROFESSIONAL SUMMARY ──────────────────────────────────────────────
       sectionHeading("Professional Summary"),
       body(
-        "Senior Product Designer with 5+ years of experience delivering UX/UI solutions across agency, startup, enterprise, and freelance environments. Skilled in the full design process, from user research and wireframing to high-fidelity prototyping and stakeholder management. Experienced in mobile and desktop web products, design systems, and integrating AI tooling into design workflows.",
+        "Senior Product Designer with 6 years of product design experience delivering UX/UI solutions across agency, startup, enterprise, and freelance environments. Skilled in the full design process, from user research and wireframing to high-fidelity prototyping and stakeholder management. Experienced in mobile and desktop web products, design systems, and integrating AI tooling into design workflows.",
         { before: 80, after: 100 }
       ),
 
@@ -246,7 +246,7 @@ const doc = new Document({
         { before: 0, after: 60 }
       ),
       bullet("Created graphics, photography, video, and written copy for website, social media, and marketing campaigns"),
-      bullet("Led and curated Farmwall's online urban farming courses and community on Ecosystem by Farmwall"),
+      bullet("Led the concept, user research and launch of Ecosystem, a new digital product and online learning community created as part of Farmwall's pivot during the pandemic"),
       bullet("Produced and edited video lessons and hosted regular live webinars"),
 
       // ── SKILLS ───────────────────────────────────────────────────────────
